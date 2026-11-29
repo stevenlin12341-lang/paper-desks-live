@@ -536,6 +536,23 @@ h1{text-transform:none;letter-spacing:0}
 #banner.open{display:block;-webkit-line-clamp:unset}
 footer{font-size:11px}
 @media(max-width:560px){.wrap{padding:12px}.big{font-size:30px}.card{padding:12px}.oc .g{font-size:12.5px}}
+
+.tpi-gauges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 14px}
+@media(min-width:720px){.tpi-gauges{grid-template-columns:repeat(4,1fr);gap:10px}}
+.tpi-gauges.ratios{grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.tpi-gauges.ratios{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.tpi-gauges.ratios{grid-template-columns:repeat(5,1fr)}}
+.tpi-h{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin:16px 0 8px;font-weight:700}
+.tpi-rank{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.tpi-ri{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#0b0e14}
+.tpi-ri.top{border-color:#22c55e66}
+.tpi-rn{font-weight:700;width:1.6em;color:var(--mu)}
+.tpi-rc{font-weight:700}
+.tpi-rw{margin-left:auto;font-size:12px;color:var(--mu);text-align:right}
+.tpi-chg{font-size:11px;font-weight:600;height:14px;line-height:14px;color:var(--mu)}
+.tpi-chg.up{color:var(--up)}
+.tpi-chg.dn{color:var(--dn)}
+.tpi-note{margin-top:12px;line-height:1.45}
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./codex.html">CODEX</a></nav>
 
@@ -544,7 +561,7 @@ footer{font-size:11px}
  <button type="button" id="v-paper">Paper</button>
  <button type="button" id="v-dca">Cicilan BTC</button>
  <button type="button" id="v-bitget">🔐 Bitget</button>
- <button type="button" id="v-institusi">Institusi</button>
+ <button type="button" id="v-tpi">TPI</button>
  <button type="button" id="v-meme" hidden>Memecoin</button>
  <button type="button" id="v-real" hidden>Target $37</button>
  <button type="button" id="v-signals" hidden>Semua sinyal</button>
@@ -574,7 +591,7 @@ footer{font-size:11px}
 <section id="dcasec" hidden></section>
 <section id="memesec" hidden></section>
 <section id="bitgetsec" hidden></section>
-<section id="institusisec" hidden></section>
+<section id="tpisec" hidden></section>
 <footer id="foot">Simulasi, bukan uang sungguhan. Tidak ada kunci, tidak ada order dari halaman ini.</footer>
 </div>
 <div id="lb" class="lb"><a class="lbopen" id="lbnew" href="#" target="_blank" rel="noopener">Buka ↗</a><button type="button" class="lbx" id="lbx" aria-label="Close">×</button><img class="lbimg" id="lbi" alt="Analisis"></div>
@@ -586,10 +603,11 @@ const WALLETS_FALLBACK=[{name:"Steven",address:"0x74e44d14C66F407278d4B1E5e8453c
 const WALLET_FALLBACK=WALLETS_FALLBACK[0].address;
 let D=null,TWX=null,OWN=null,LIVE={},HLMIDS={},WALLET_LIVE=null,WALLETS_LIVE={},dfilter="all";
 let marksAt=0,walletAt=0,marksSrc="",marksN=0,liveFail=false,marksBusy=false,walletBusy=false;
-let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","institusi"];
-  const q=(new URLSearchParams(location.search).get("tab")||"").toLowerCase();if(ok.indexOf(q)>=0){localStorage.setItem("deskHomeV1","1");localStorage.setItem("deskView",q);return q}
+let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi"];
+  let q=(new URLSearchParams(location.search).get("tab")||"").toLowerCase();if(q==="institusi")q="tpi";
+  if(ok.indexOf(q)>=0){localStorage.setItem("deskHomeV1","1");localStorage.setItem("deskView",q);return q}
   if(!localStorage.getItem("deskHomeV1")){localStorage.setItem("deskHomeV1","1");return"home"}
-  const v=localStorage.getItem("deskView");return ok.indexOf(v)>=0?v:"home"}catch(e){return"home"}})();
+  let v=localStorage.getItem("deskView");if(v==="institusi")v="tpi";return ok.indexOf(v)>=0?v:"home"}catch(e){return"home"}})();
 if(!SHOW_HL_WALLETS&&(VIEW==="steven"||VIEW==="russel"))VIEW="home";
 const isWalletView=()=>VIEW==="steven"||VIEW==="russel";
 const walletViewName=()=>VIEW==="steven"?"Steven":VIEW==="russel"?"Russel":"";
@@ -1824,7 +1842,7 @@ function skGauge(opt){const v=opt.v,na=v==null||isNaN(Number(v)),lo=opt.lo!=null
  </svg>`;
  return `<div class="sk-gauge" title="${esc(opt.tip||opt.name||"")}">
   <div class="sk-name">${esc(opt.name)}</div>
-  ${skRoc(n,opt.prev)}${face}
+  ${opt.chgMode==="tpi"?tpiChgLabel({change:opt.change,value:n,prev:opt.prev}):skRoc(n,opt.prev)}${face}
   <div class="sk-val" style="color:${st.fg}">${na?"N/A":ownF(opt.show!=null?opt.show:n)}</div>
   <div class="sk-st">${esc(st.t)}</div></div>`}
 function skPairRow(opt){const v=opt.v,na=v==null||isNaN(Number(v)),n=na?null:Math.max(-1,Math.min(1,Number(v)));
@@ -1891,7 +1909,7 @@ function homeMoreLinks(){const M=D.meme||{},memeLive=M.status==="live",copyPause
   <button type="button" class="home-go" onclick="setView('real')">Target $37${copyPaused?" (dijeda)":""}</button>
   <button type="button" class="home-go" onclick="setView('signals')">Semua sinyal</button>
   <button type="button" class="home-go" onclick="setView('trend')">Tes tren</button>
-  <button type="button" class="home-go" onclick="setView('institusi')">Institusi</button>
+  <button type="button" class="home-go" onclick="setView('tpi')">TPI</button>
  </div></details>`}
 function syncTabVisibility(){const memeLive=!!(D&&D.meme&&D.meme.status==="live");
  const show={"v-meme":memeLive||VIEW==="meme","v-real":VIEW==="real","v-signals":VIEW==="signals","v-trend":VIEW==="trend","v-steven":!!(SHOW_HL_WALLETS&&VIEW==="steven"),"v-russel":!!(SHOW_HL_WALLETS&&VIEW==="russel")};
@@ -2161,219 +2179,102 @@ function renderBitget(){const sec=$("bitgetsec");if(!sec)return;
  bgLiveStart();paintBgLive()}
 setInterval(()=>{if(VIEW==="bitget"&&bgKeyHex())bgFetch()},60000);
 /* BITGET-VIEW-END */
-/* INST-VIEW-START (Grok Bot). Public institutional indicators only. No API keys, no orders from this page. */
-let INST=null,INST_ERR="",INST_BUSY=false;
-async function fetchInstitusi(){if(INST_BUSY)return INST;INST_BUSY=true;
- try{const r=await fetch("data/institusi.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);INST=await r.json();INST_ERR=""}
- catch(e){INST_ERR="Gagal memuat data institusi.";if(!INST)INST={ok:false}}
- finally{INST_BUSY=false;if(VIEW==="institusi")render()}
- return INST}
-function instNA(v){return v==null||v===""||(typeof v==="number"&&!isFinite(v))}
-function instJt(n,signed){if(instNA(n))return"N/A";const a=Math.abs(n),s=n<0?"−":(signed&&n>0?"+":"");
- const body=a>=100?a.toLocaleString("en-US",{maximumFractionDigits:0}):a.toLocaleString("en-US",{minimumFractionDigits:a<10?1:0,maximumFractionDigits:1});
- return s+"$"+body+" juta"}
-function instPct(n,d){if(instNA(n))return"N/A";const x=Number(n),s=x<0?"−":(x>0?"+":"");return s+Math.abs(x).toFixed(d==null?2:d)+"%"}
-function instUsd(n){if(instNA(n))return"N/A";if(Math.abs(n)>=1e6)return instJt(n/1e6,false);return"$"+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:0})}
-function instNum(n,d){if(instNA(n))return"N/A";return Number(n).toLocaleString("en-US",{maximumFractionDigits:d==null?2:d})}
-function instFlow(n){if(instNA(n))return"N/A";const a=Math.abs(n),s=n<0?"−":(n>0?"+":"");
- return s+a.toLocaleString("en-US",{minimumFractionDigits:a>=100?0:1,maximumFractionDigits:a>=100?0:1})}
-function instWhen(t){if(!t)return"N/A";return String(t).replace(/ WIB$/,"").replace(/ \d{4}, /,", ")}
-function instCls(n){return instNA(n)||n===0?"mu":(n>0?"up":"dn")}
-function instVClass(v){return v==="BULLISH"?"b-bull":v==="BEARISH"?"b-bear":"b-neut"}
-function instVColor(v){return v==="BULLISH"?"var(--up)":v==="BEARISH"?"var(--dn)":"var(--wa)"}
-function instBadge(v){const lab=v||"N/A";return`<span class="badge ${instVClass(v)}">${esc(lab)}</span>`}
-function instFlag(c){
-  if(c.flag==="open")return`terbuka ${(c.side||"").toLowerCase()}${c.desk?" · "+c.desk:""}`;
-  if(c.flag==="recent")return`baru ${(c.side||"").toLowerCase()}${c.desk?" · "+c.desk:""}${c.when?" · "+c.when:""}`;
-  return"";
-}
-function instBits(c){
-  const bits=[];
-  if(!instNA(c.etf_total))bits.push("ETF "+instJt(c.etf_total,true));
-  if(!instNA(c.premium))bits.push("prem "+instPct(c.premium,2));
-  if(!instNA(c.pc_oi))bits.push("P/C "+instNum(c.pc_oi,2));
-  return bits.length?bits.join(" · "):"N/A";
-}
-function instCoinCard(c,hi){
-  const flag=instFlag(c);
-  return`<div class="card" style="padding:10px 12px;${hi?"border-left:3px solid var(--ac);":""}">
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-      <b style="font-size:15px">${esc(c.ticker)}</b>${instBadge(c.verdict)}
-      ${flag?`<span class="sub">${esc(flag)}</span>`:""}
-    </div>
-    <div class="sub" style="margin-top:4px">${esc(instBits(c))}</div>
-   </div>`}
-function instEtfTable(E,cols){
-  if(!E||!E.ok||!(E.days||[]).length)return"";
-  const use=cols.filter(f=>(E.funds||[]).indexOf(f)>=0);
-  const head=`<tr><th>Tanggal</th>${use.map(f=>`<th>${esc(f)}</th>`).join("")}<th>Total</th></tr>`;
-  const rows=(E.days||[]).map(d=>{
-    const cells=use.map(f=>{const v=d.funds&&d.funds[f];return`<td class="${instCls(v)}">${instFlow(v)}</td>`}).join("");
-    return`<tr><td>${esc(d.date||"N/A")}</td>${cells}<td class="${instCls(d.total)}"><b>${instFlow(d.total)}</b></td></tr>`}).join("");
-  return`<div class="tw" style="margin-top:8px"><table>${head}${rows}</table></div>`}
-function instShadowBits(n,cl,win,loss,sumR,empty){
-  if(!n)return empty;
-  if(!cl)return `${n} diblok, masih terbuka semua — belum ada hasil menang/kalah.`;
-  const sum=instNA(sumR)?"N/A":((sumR>0?"+":"")+Number(sumR).toFixed(2)+"R");
-  return `${n} diblok · yang sudah selesai: ${win||0} menang / ${loss||0} kalah · sum R ${sum}.`;
-}
-function instShadowLine(S){
-  const sh=S||{};
-  const body=instShadowBits(sh.n_blocked||0,sh.closed||0,sh.win,sh.loss,sh.sum_R,"Baru jalan, belum ada trade yang diblok.");
-  const cot=sh.cot||{}, st=cot.state||{};
-  const cotBody=instShadowBits(cot.n_blocked||0,cot.closed||0,cot.win,cot.loss,cot.sum_R,"Belum ada trade yang diblok aturan COT.");
-  const th=st.threshold||cot.threshold||400;
-  const now=st.read?` ${st.read}`:"";
-  const cotLine=`<div class="note" style="margin-top:6px"><b>Aturan COT (bayangan).</b> ${esc(cotBody)}${esc(now)} Long diblok kalau hedge fund nambah short ≥ ${th} kontrak vs minggu lalu dan putusan BEARISH; short diblok kalau hedge fund kurangi short ≥ ${th} dan putusan BULLISH. Tidak jalan dari COT sendirian. Hasilnya dicatat terpisah sampai evaluasi 5 Des.</div>`;
-  return`<div class="note" style="margin-top:10px"><b>Filter institusi (bayangan).</b> ${esc(body)} Tidak mengubah trade live sampai evaluasi 5 Des. Long diblok kalau institusi BEARISH, short diblok kalau BULLISH.</div>${cotLine}`;
-}
-function instMoney(n,signed){if(instNA(n))return"N/A";const a=Math.abs(n),s=n<0?"−":(signed&&n>0?"+":"");
- if(a>=1e9)return s+"$"+(a/1e9).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" miliar";
- if(a>=1e6)return s+"$"+(a/1e6).toLocaleString("en-US",{minimumFractionDigits:a>=1e8?0:1,maximumFractionDigits:a>=1e8?0:1})+" juta";
- if(a>=1e3)return s+"$"+a.toLocaleString("en-US",{maximumFractionDigits:0});
- return s+"$"+a.toLocaleString("en-US",{maximumFractionDigits:0})}
-function instInt(n,signed){if(instNA(n))return"N/A";const s=n<0?"−":(signed&&n>0?"+":"");return s+Math.abs(n).toLocaleString("en-US",{maximumFractionDigits:0})}
-function instChg(n){return instInt(n,true)}
-function instCotCard(C){
-  if(!C||!C.ok){
-    const err=C&&(C.stale_error||C.error);
-    return`<div class="card" style="padding:10px 12px"><b>Hedge fund (COT CFTC)</b><p class="sub" style="margin:6px 0 0">N/A${err?" · sumber gagal":""}. Laporan posisi hedge fund di futures CME, rilis tiap minggu.</p></div>`;
-  }
-  const row=(x,label)=>{
-    if(!x||!x.ok)return`<div style="margin-top:8px"><b>${esc(label)}</b> <span class="mu">N/A</span></div>`;
-    const chg=instNA(x.net_chg)?"":` <span class="${instCls(x.net_chg)}">(${instChg(x.net_chg)} vs minggu lalu)</span>`;
-    return`<div style="margin-top:8px">
-      <div><b>${esc(label)}</b> net ${instInt(x.net,true)} kontrak${chg}</div>
-      ${x.read?`<div class="sub">${esc(x.read)}</div>`:""}
-     </div>`;
-  };
-  const btc=C.btc||{},eth=C.eth||{},mic=C.btc_micro||{};
-  const am=[];
-  if(btc.ok&&!instNA(btc.am_net))am.push("BTC net "+instInt(btc.am_net,true));
-  if(eth.ok&&!instNA(eth.am_net))am.push("ETH net "+instInt(eth.am_net,true));
-  const micro=mic.ok?`<div class="sub" style="margin-top:4px">Micro BTC: net ${instInt(mic.net,true)} kontrak${instNA(mic.net_chg)?"":" ("+instChg(mic.net_chg)+")"}</div>`:"";
-  const dt=C.report_date||btc.date||eth.date||"N/A";
-  return`<div class="card" style="padding:10px 12px">
-    <b>Hedge fund (COT CFTC)</b>
-    <div class="sub">Laporan ${esc(dt)} · TFF, futures only · sumber <a href="${esc(C.source_url||"https://publicreporting.cftc.gov/resource/gpe5-46if")}" target="_blank" rel="noopener">CFTC</a>${C.cached&&C.stale?" · data cache":""}</div>
-    ${row(btc,"BTC")}${row(eth,"ETH")}
-    ${am.length?`<div class="sub" style="margin-top:8px">Asset manager: ${esc(am.join(" · "))}</div>`:""}
-    ${micro}
-    <p class="note" style="margin:8px 0 0">${esc(C.caveat||"Short hedge fund sering dipakai buat hedge ETF (basis trade), jadi bukan sinyal jual murni.")}</p>
-   </div>`;
-}
-function inst13fCard(F){
-  const title="Hedge fund 13F (telat ~45 hari)";
-  if(!F||!F.ok){
-    return`<details class="more" style="margin-top:14px"><summary>${title}</summary><p class="sub">N/A. Laporan kuartalan ke SEC, biasanya telat sekitar 45 hari. Tidak masuk putusan institusi.</p></details>`;
-  }
-  const fundRow=f=>{
-    if(!f)return"";
-    if(!f.ok)return`<div class="it"><div class="h"><b>${esc(f.name||"N/A")}</b></div><div class="r mu">N/A</div></div>`;
-    const bit=(sum,chgU,chgP,chgS,lab)=>{
-      const empty=!sum||((!sum.shares||sum.shares===0)&&instNA(sum.value_usd));
-      if(empty)return`<span class="mu">${lab} tidak pegang</span>`;
-      const val=instNA(sum.value_usd)?(instInt(sum.shares,false)+" saham"):instMoney(sum.value_usd,false);
-      let chg="";
-      if(!instNA(chgP)&&Math.abs(chgP)<400)chg=` <span class="${instCls(chgP)}">${instPct(chgP,0)}</span>`;
-      else if(!instNA(chgU))chg=` <span class="${instCls(chgU)}">${instMoney(chgU,true)}</span>`;
-      else if(!instNA(chgS))chg=` <span class="${instCls(chgS)}">${instChg(chgS)} saham</span>`;
-      const ticks=(sum.tickers||[]).join(", ");
-      return`<span>${lab} ${val}${chg}${ticks?` <span class="mu">(${esc(ticks)})</span>`:""}</span>`;
-    };
-    const when=f.period_label||f.period||"";
-    return`<div class="it"><div class="h"><b>${esc(f.name)}</b>${when?` <span class="mu">per ${esc(when)}</span>`:""}</div>
-      <div class="r">${bit(f.btc,f.btc_chg_usd,f.btc_chg_pct,f.btc_chg_shares,"BTC ETF")} · ${bit(f.eth,f.eth_chg_usd,f.eth_chg_pct,f.eth_chg_shares,"ETH ETF")}</div></div>`;
-  };
-  const funds=(F.funds||[]).map(fundRow).join("");
-  const S=F.strategy||{};
-  let strat="";
-  if(!S||S.ok===false){
-    strat=`<p class="sub" style="margin-top:8px"><b>Strategy</b> (bukan 13F): N/A</p>`;
-  }else if(S.ok){
-    const chg=instNA(S.chg_90d)?"":` <span class="${instCls(S.chg_90d)}">(${instChg(S.chg_90d)} BTC dalam 90 hari)</span>`;
-    strat=`<p class="sub" style="margin-top:8px"><b>Strategy</b> (bukan 13F): ${instInt(S.btc,false)} BTC${chg}. Sumber <a href="${esc(S.source_url||"https://www.strategy.com/ledger")}" target="_blank" rel="noopener">laporan perusahaan</a> lewat CoinGecko.</p>`;
-  }
-  const per=F.period_label||F.period||"";
-  return`<details class="more" style="margin-top:14px"><summary>${title}</summary>
-    <p class="sub">${esc(F.note||"Laporan kuartalan, biasanya telat sekitar 45 hari. Bukan data real-time, tidak masuk putusan institusi.")}${per?" Posisi per "+esc(per)+".":""}</p>
-    <div class="feed">${funds||'<p class="sub">N/A</p>'}</div>
-    ${strat}
-   </details>`;
-}
-function renderInstitusi(){const sec=$("institusisec");if(!sec)return;
+/* TPI-VIEW-START (Grok Bot). Public Binance klines only. No API keys, no orders from this page. */
+let TPI=null,TPI_ERR="",TPI_BUSY=false;
+async function fetchTpi(){if(TPI_BUSY)return TPI;TPI_BUSY=true;
+ try{const r=await fetch("data/tpi.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);TPI=await r.json();TPI_ERR=""}
+ catch(e){TPI_ERR="Gagal memuat data TPI.";if(!TPI)TPI={ok:false}}
+ finally{TPI_BUSY=false;if(VIEW==="tpi")render()}
+ return TPI}
+function tpiChgLabel(obj){const c=obj&&obj.change,v=obj&&obj.value,p=obj&&obj.prev;
+ if(!c)return`<div class="tpi-chg">—</div>`;
+ if(c==="no_change")return`<div class="tpi-chg">Tanpa perubahan</div>`;
+ const d=(v!=null&&p!=null&&!isNaN(Number(v))&&!isNaN(Number(p)))?(Number(v)-Number(p)):null;
+ const ds=d==null?"":((d>0?"+":"")+d.toFixed(2).replace(".",","));
+ const tone=d==null?"":d>0?"up":"dn";
+ return`<div class="tpi-chg ${tone}">Berubah${ds?" · "+ds:""}</div>`}
+function tpiGauge(id,name,obj,tip,extra){obj=obj||{};
+ return skGauge(Object.assign({id,name,v:obj.value,prev:obj.prev,change:obj.change,chgMode:"tpi",tip:tip||name},extra||{}))}
+function tpiComp(obj){const c=obj&&obj.components;if(!c)return"";
+ const rows=Object.keys(c).map(k=>{const v=c[k],cls=v>0?"up":v<0?"dn":"mu";const lab=v>0?"+1":v<0?"−1":"0";
+  return`<div class="it"><div class="h"><b>${esc(k)}</b> <span class="${cls}">${lab}</span></div></div>`}).join("");
+ return rows}
+function renderTpi(){const sec=$("tpisec");if(!sec)return;
  ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
- if($("cdstrip"))$("cdstrip").hidden=true;
  sec.hidden=false;
- $("htitle").innerHTML=`Jejak institusi <span class="badge">Data publik</span>`;
- $("foot").innerHTML="Data publik, bisa telat, bukan info orang dalam real-time, dan bukan saran. Filter institusi hanya bayangan. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.";
- const I=INST,right=$("upd")&&$("upd").parentElement;if(right)right.hidden=false;
- if(!I){
-  $("tot").hidden=false;$("totsub").hidden=false;
-  $("tot").textContent=INST_ERR?"N/A":"memuat…";
-  $("totsub").textContent=INST_ERR||"Mengambil data publik…";
-  $("upd")&&($("upd").textContent="");
-  sec.innerHTML=`<div class="card"><p class="sub">${esc(INST_ERR||"Memuat data institusi…")}</p></div>`;
-  if(!INST_BUSY)fetchInstitusi();
+ $("htitle").innerHTML=`TPI <span class="badge">Tren</span>`;
+ $("foot").innerHTML="Data publik Binance, bukan saran. TPI hanya referensi bayangan sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.";
+ if($("tot"))$("tot").hidden=false;if($("totsub"))$("totsub").hidden=false;
+ const T=TPI;
+ if(!T||T.ok===false){
+  $("tot").textContent="—";
+  $("totsub").textContent=TPI_ERR||"Memuat data TPI…";
+  if($("upd"))$("upd").textContent="";
+  if($("livest"))$("livest").innerHTML="";
+  sec.innerHTML=`<div class="card"><p class="sub">${esc(TPI_ERR||"Memuat data TPI…")}</p></div>`;
+  if(!TPI_BUSY)fetchTpi();
   return}
- const V=I.verdict||"N/A",reason=I.verdict_reason||"Data belum cukup.";
- $("tot").hidden=false;$("totsub").hidden=false;
- $("tot").innerHTML=`<span style="color:${instVColor(I.verdict)}">${esc(V)}</span>`;
- $("totsub").textContent=reason;
- if($("upd"))$("upd").textContent=I.updated?"Diperbarui "+I.updated:"";
+ const S=T.summary||{},rg=T.regime||{},lt=T.ltpi||{},mt=T.mtpi||{},tr=T.trash_tpi||{};
+ const expo=S.exposure||"N/A";
+ const expoFg=expo==="RISK ON"?"var(--up)":expo==="RISK OFF"?"var(--dn)":"var(--wa)";
+ const lev=S.leverage==="permissible"?"leverage boleh":S.leverage==="impermissible"?"leverage tidak boleh":"N/A";
+ const dom=T.dominant||S.dominant||"N/A";
+ $("tot").textContent=dom;
+ $("totsub").textContent="Koin paling dominan · "+expo+" · "+lev;
+ if($("upd"))$("upd").textContent=T.generated?"Diperbarui "+T.generated:"";
  if($("livest"))$("livest").innerHTML="";
-
- const etfs=I.etfs||(I.etf?{BTC:I.etf}:{}),prems=I.premiums||{},opts=I.options||I.deribit&&{BTC:I.deribit}||{};
- const btcE=etfs.BTC||{},btcP=prems.BTC||I.premium||{},btcO=opts.BTC||{};
- const etfLab=(btcE.latest_date||"").replace(/ \d{4}$/,"");
- const kpis=`<div class="kpis" style="grid-template-columns:repeat(3,1fr);gap:8px">
-   <div class="kpi"><div class="v ${instCls(btcE.latest_total)}">${btcE.ok?instJt(btcE.latest_total,true):"N/A"}</div><div class="l">ETF BTC${etfLab?" · "+etfLab:""}</div></div>
-   <div class="kpi"><div class="v ${instCls(btcP.pct)}">${btcP.ok||!instNA(btcP.pct)?instPct(btcP.pct,2):"N/A"}</div><div class="l">Coinbase premium</div></div>
-   <div class="kpi"><div class="v">${btcO.ok&&!instNA(btcO.pc_oi)?instNum(btcO.pc_oi,2):"N/A"}</div><div class="l">Put/call BTC (OI)</div></div>
-  </div>`;
-
- const coins=I.coins||[];
- const hi=coins.filter(c=>c.flag==="open"||c.flag==="recent");
- const rest=coins.filter(c=>c.flag!=="open"&&c.flag!=="recent");
- const hiHtml=hi.length?`<h3 style="margin:16px 0 4px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em">Koin yang baru kita trade</h3>${hi.map(c=>instCoinCard(c,true)).join("")}`:"";
- const pinned=new Set(["BTC","ETH","SOL"]);
- const loud=rest.filter(c=>pinned.has(c.ticker)||(c.verdict&&c.verdict!=="NETRAL"));
- const quiet=rest.filter(c=>loud.indexOf(c)<0);
- const restHtml=(loud.length||quiet.length)?`<h3 style="margin:16px 0 4px;font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em">Koin desk lain</h3>${loud.map(c=>instCoinCard(c,false)).join("")}${quiet.length?`<details class="more" style="margin-top:10px"><summary>Yang datanya tipis / netral (${quiet.length})</summary>${quiet.map(c=>instCoinCard(c,false)).join("")}</details>`:""}`:'<p class="sub">Tidak ada data institusi untuk koin desk lain.</p>';
-
- const etfDetails=["BTC","ETH","SOL"].map(a=>{
-   const E=etfs[a];if(!E||!E.ok)return"";
-   const cols=a==="BTC"?["IBIT","FBTC","ARKB","GBTC"]:((E.funds||[]).slice(0,4));
-   return`<div style="margin-top:10px"><b>${esc(a)}</b> <span class="sub">total ${instJt(E.latest_total,true)} · ${esc(E.latest_date||"")} · sumber <a href="${esc(E.source_url||"#")}" target="_blank" rel="noopener">Farside</a></span>${instEtfTable(E,cols)}</div>`;
+ const rgState=rg.state?{t:rg.state==="TRENDING"?"Trending":"Mean-reverting",fg:rg.state==="TRENDING"?"var(--ac)":"var(--wa)"}:{t:"N/A",fg:"var(--mu)"};
+ const mtTip="Tren BTC menengah. Rata-rata TPI 4 jam"+(mt.parts&&mt.parts["12h"]?" dan 12 jam":"")+".";
+ const gauges=`<div class="tpi-gauges">`
+  +tpiGauge("LTPI","L-TPI",lt,"Tren BTC jangka panjang (candle harian).")
+  +tpiGauge("MTPI","M-TPI",mt,mtTip)
+  +tpiGauge("TRASH","TRASH TPI",tr,"Keranjang altcoin sama rata (4 jam).")
+  +tpiGauge("REG","Rezim BTC",rg,"Trending atau bolak-balik (mean-reverting).",{state:rgState,grad:'<stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#60a5fa"/>'})
+  +`</div>`;
+ const ranks=T.ranking||[];
+ const rankHtml=ranks.length?`<div class="tpi-rank">${ranks.map(r=>{
+  const top=r.rank===1?" top":"";
+  return`<div class="tpi-ri${top}"><span class="tpi-rn">${r.rank}</span><span class="tpi-rc">${esc(r.coin)}</span><span class="tpi-rw">${r.wins} dari ${r.played} rasio · skor ${ownF(r.score)}</span></div>`}).join("")}</div>`:'<p class="sub">Peringkat belum tersedia.</p>';
+ const ORDER=[["ETHBTC","ETH","BTC"],["SOLETH","SOL","ETH"],["SOLBTC","SOL","BTC"],
+  ["SUIBTC","SUI","BTC"],["SUIETH","SUI","ETH"],["SUISOL","SUI","SOL"],
+  ["DOGEBTC","DOGE","BTC"],["DOGEETH","DOGE","ETH"],["DOGESOL","DOGE","SOL"],
+  ["XRPBTC","XRP","BTC"],["XRPETH","XRP","ETH"],["XRPSOL","XRP","SOL"],
+  ["HYPEBTC","HYPE","BTC"],["HYPEETH","HYPE","ETH"],["HYPESOL","HYPE","SOL"]];
+ const pm={};(T.pairs||[]).forEach(x=>pm[x.pair]=x);
+ const ratioG=ORDER.map(([pair,a,b])=>{
+  const o=pm[pair]||{pair,a,b,value:null};
+  return tpiGauge(pair,a+"/"+b,o,"TPI rasio "+a+" terhadap "+b+" (4 jam).");
  }).join("");
- const sideLab=s=>s==="buy"?"beli":s==="sell"?"jual":"N/A";
- const typLab=t=>t==="call"?"call (naik)":t==="put"?"put (turun)":"N/A";
- const blks=(btcO.blocks||[]).map(b=>{
-   const sideCls=b.side==="buy"?"up":b.side==="sell"?"dn":"mu";
-   const sz=instNA(b.size_btc)?"N/A":(instNum(b.size_btc,1)+" BTC")+(instNA(b.notional_usd)?"":" · "+instUsd(b.notional_usd));
-   return`<div class="it"><div class="h"><b class="${sideCls}">${esc(sideLab(b.side))}</b> <span>${esc(typLab(b.type))}</span> <span>strike ${instNA(b.strike)?"N/A":"$"+instNum(b.strike,0)}</span> <span class="mu">${esc(b.expiry_label||b.expiry||"N/A")}</span></div><div class="r">${sz} · ${esc(instWhen(b.t))}</div></div>`}).join("");
- const how=`<p class="sub" style="margin:8px 0 0;line-height:1.45">Cara baca: ETF plus = uang institusi masuk (fund beli koin itu). Premium plus = harga Coinbase lebih mahal, biasanya tekanan beli AS. Rasio put/call di atas 1 = lebih banyak put (jaga kalau turun); di bawah 1 = lebih banyak call. Kalau datanya tipis, koin ditandai NETRAL atau dilewati.</p>`;
- const details=`<details class="more" style="margin-top:14px"><summary>Detail angka</summary>
-   ${etfDetails||'<p class="sub">Data ETF tidak tersedia.</p>'}
-   ${blks?`<h3 style="margin:14px 0 6px;font-size:13px">Blok opsi BTC (≥ ${btcO.block_min_btc||25} BTC)</h3><div class="feed">${blks}</div>`:""}
-   ${how}
-  </details>`;
-
- sec.innerHTML=`<div class="card">${kpis}</div>
-  ${instCotCard(I.cot)}
-  ${instShadowLine(I.shadow)}
-  ${hiHtml}${restHtml}
-  ${inst13fCard(I.filings_13f)}
-  ${details}
-  <p class="note" style="margin-top:12px">${esc(I.disclaimer||"Data publik, bisa telat, bukan info orang dalam, dan bukan saran.")}</p>`;
+ const na=(T.na||[]).length?`<p class="sub">Data N/A: ${esc((T.na||[]).join(", "))}</p>`:"";
+ const parts=mt.parts?`<p class="sub">M-TPI bagian: 4 jam ${ownF(mt.parts["4h"]&&mt.parts["4h"].value)} · 12 jam ${ownF(mt.parts["12h"]&&mt.parts["12h"].value)}</p>`:"";
+ const how=`<details class="more" style="margin-top:14px"><summary>Cara baca</summary>
+  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.tpi)||"TPI = rata-rata 9 sinyal tren. +1 bullish, −1 bearish.")}</p>
+  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.rezim)||"")}</p>
+  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.dominan)||"")}</p>
+  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.ringkasan)||"")}</p>
+  <div class="tpi-h">Sinyal L-TPI</div>${tpiComp(lt)||'<p class="sub">N/A</p>'}
+  <div class="tpi-h">Sinyal M-TPI (4 jam)</div>${tpiComp((mt.parts&&mt.parts["4h"])||mt)||'<p class="sub">N/A</p>'}
+ </details>`;
+ sec.innerHTML=`<div class="card">
+  <div class="sk-verdict" style="color:${expoFg}">${esc(expo)}</div>
+  <div class="sk-verdict-sub">${esc(lev)} · kondisi ${esc(S.tpi_conditions||"N/A")}</div>
+  ${gauges}${parts}
+  <div class="tpi-h">Koin paling dominan</div>
+  ${rankHtml}
+  <div class="tpi-h">TPI rasio</div>
+  <div class="tpi-gauges ratios">${ratioG}</div>
+  ${na}${how}
+  <p class="note tpi-note">Referensi bayangan untuk scouting Bitget sampai evaluasi 5 Desember 2026. Tidak mengubah entry desk atau order. Sumber: ${esc((T.sources&&T.sources.harga)||"Binance publik")}.</p>
+ </div>`;
 }
-/* INST-VIEW-END */
+/* TPI-VIEW-END */
+
 function render(opt){if(!D)return;
  const snap=(opt&&opt.skipSnap)?(function(){let saved;try{saved=JSON.parse(sessionStorage.getItem("deskUi")||"null")}catch(e){saved=null}return{open:(saved&&saved.open)||[],y:UI_SCROLL[VIEW]||0,view:VIEW,scroll:Object.assign({},UI_SCROLL,saved&&saved.scroll)}}()):snapUi();
- if(VIEW==="institusi"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-institusi"));$("v-institusi")&&$("v-institusi").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderInstitusi();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
+ if(VIEW==="tpi"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-tpi"));$("v-tpi")&&$("v-tpi").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderTpi();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
  if(VIEW==="bitget"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-bitget"));$("v-bitget")&&$("v-bitget").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderBitget();restoreUi(snap);return}
  $("bitgetsec")&&($("bitgetsec").hidden=true);$("v-bitget")&&$("v-bitget").classList.remove("on");
- $("institusisec")&&($("institusisec").hidden=true);$("v-institusi")&&$("v-institusi").classList.remove("on");
+ $("tpisec")&&($("tpisec").hidden=true);$("v-tpi")&&$("v-tpi").classList.remove("on");
  const home=VIEW==="home";
  const real=VIEW==="real";
  const signals=VIEW==="signals";
@@ -2411,7 +2312,7 @@ function render(opt){if(!D)return;
  restoreUi(snap);
  paintCountdowns();
 }
-function paintLive(){const el=$("livest");if(!el)return;if(VIEW==="institusi"){el.innerHTML="";return}
+function paintLive(){const el=$("livest");if(!el)return;if(VIEW==="tpi"){el.innerHTML="";return}
  const t=marksAt||walletAt;
  if(t&&!liveFail){const bits=["Live"];if(marksSrc)bits.push(marksSrc+(marksN?` ${marksN} harga`:"" ));if(wantsWallet()&&walletAt)bits.push(isWalletView()?"dompet":"dompet");
   el.innerHTML=`<span class="dot"></span><span class="ok">${esc(bits.join(" · "))} · diperbarui ${secAgo(t)}</span>`}
@@ -2482,7 +2383,7 @@ async function fetchWallet(){if(!SHOW_HL_WALLETS||!D||walletBusy)return;walletBu
   walletAt=Date.now();if(wantsWallet())render();else paintLive()}
  catch(e){/* keep last snapshot / data.json wallets */}
  finally{walletBusy=false}}
-async function load(){try{const [r,t]=await Promise.all([fetch("data.json?t="+Date.now(),{cache:"no-store"}),fetch("data/twx_updates.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null)]);D=await r.json();if(t&&t.ok){try{TWX=await t.json()}catch(e){}}try{const o=await fetch("data/own_system.json?t="+Date.now(),{cache:"no-store"});if(o.ok)OWN=await o.json()}catch(e){}try{const i=await fetch("data/institusi.json?t="+Date.now(),{cache:"no-store"});if(i.ok)INST=await i.json()}catch(e){}render();fetchMarks();if(wantsWallet())fetchWallet()}catch(e){$("totsub").textContent="Gagal memuat data.json"}}
+async function load(){try{const [r,t]=await Promise.all([fetch("data.json?t="+Date.now(),{cache:"no-store"}),fetch("data/twx_updates.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null)]);D=await r.json();if(t&&t.ok){try{TWX=await t.json()}catch(e){}}try{const o=await fetch("data/own_system.json?t="+Date.now(),{cache:"no-store"});if(o.ok)OWN=await o.json()}catch(e){}try{const i=await fetch("data/tpi.json?t="+Date.now(),{cache:"no-store"});if(i.ok)TPI=await i.json()}catch(e){}render();fetchMarks();if(wantsWallet())fetchWallet()}catch(e){$("totsub").textContent="Gagal memuat data.json"}}
 $("v-home").addEventListener("click",()=>{setView("home");fetchWallet()});
 $("v-paper").addEventListener("click",()=>setView("paper"));
 $("v-meme").addEventListener("click",()=>setView("meme"));
@@ -2496,7 +2397,7 @@ $("lb").addEventListener("click",e=>{if(e.target.id==="lb"||e.target.id==="lbx")
 $("lbi").addEventListener("click",e=>e.stopPropagation());
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 $("v-bitget")&&$("v-bitget").addEventListener("click",()=>{setView("bitget");if(bgKeyHex())bgFetch()});
-$("v-institusi")&&$("v-institusi").addEventListener("click",()=>{setView("institusi");fetchInstitusi()});
+$("v-tpi")&&$("v-tpi").addEventListener("click",()=>{setView("tpi");fetchTpi()});
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#banner");if(b&&!e.target.closest("a"))b.classList.toggle("open")});
 load();
 setInterval(load,120000);
