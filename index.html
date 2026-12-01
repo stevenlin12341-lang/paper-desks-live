@@ -563,6 +563,7 @@ footer{font-size:11px}
 .idea-btn,.idea-form button{background:#152238;color:var(--ac);border:1px solid var(--ac);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
 .idea-btn.danger{color:var(--dn);border-color:var(--dn);background:#1a1014}
 .idea-btn.ghost{color:var(--mu);border-color:var(--line)}
+.idea-btn:disabled,.idea-form button:disabled{opacity:.45;cursor:not-allowed}
 .idea-msg{font-size:12px;color:var(--mu)}
 .idea-msg.ok{color:var(--up)}.idea-msg.err{color:var(--dn)}
 .idea-prev{display:none;max-width:100%;max-height:160px;border-radius:8px;margin-top:6px;background:#0b0e14}
@@ -626,7 +627,7 @@ footer{font-size:11px}
 <section id="bitgetsec" hidden></section>
 <section id="tpisec" hidden></section>
 <section id="ideasec" hidden>
-<p class="note">Isi ide, lalu <b>Simpan online</b> supaya bisa dibuka dari perangkat lain (butuh PIN bersama, dicek di server). Kalau online belum aktif atau jaringan putus, ide tetap disimpan di browser ini. Tekan <b>Kirim ke Grok</b> dan tempel di chat beserta chartnya supaya Grok bisa SUPPORT / REBUT / NEUTRAL. Kalau SUPPORT, ide bisa masuk watchlist — <b>hanya alert, tanpa entry otomatis</b> sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.</p>
+<p class="note">Isi ide, lalu tekan <b>Simpan online</b> (butuh PIN bersama, dicek di server). Ide tersimpan bisa dilihat dari perangkat lain. Grok yang akan menulis SUPPORT / REBUT / NEUTRAL di kartunya setelah mereview. Kalau SUPPORT, ide bisa masuk watchlist — <b>hanya alert, tanpa entry otomatis</b> sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.</p>
 <div class="card" id="ideapinbox" style="margin-bottom:10px">
  <form class="idea-form" onsubmit="return ideaSavePin(event)">
   <label>PIN bersama (untuk simpan &amp; lihat online)<input id="ideapin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN"></label>
@@ -648,18 +649,15 @@ footer{font-size:11px}
   <label>Timeframe<select id="ideatf" name="timeframe"><option value="15m">15m</option><option value="1h">1h</option><option value="4h" selected>4h</option><option value="1D">1D</option><option value="1W">1W</option></select></label>
   <label class="full">Thesis / conviksi<textarea id="ideathesis" name="thesis" maxlength="2000" placeholder="Kenapa long/short, zona, invalidation, yang kamu lihat di chart…"></textarea></label>
   <label class="full">Chart (opsional)<input id="ideachart" name="chart" type="file" accept="image/*"><img id="ideaprev" class="idea-prev" alt="Pratinjau chart"></label>
+  <p class="idea-msg" id="ideaoffnote" hidden>Penyimpanan online belum aktif.</p>
   <div class="full idea-actions">
-   <button type="button" class="idea-btn" id="ideaonline">Simpan online</button>
-   <button type="submit" class="idea-btn ghost">Simpan di perangkat saja</button>
-   <button type="button" class="idea-btn" id="ideacopynew">Simpan &amp; kirim ke Grok</button>
+   <button type="submit" class="idea-btn" id="ideaonline" disabled>Simpan online</button>
    <span class="idea-msg" id="ideamsg"></span>
   </div>
  </form>
 </div>
 <h3>Ide tersimpan</h3>
 <div id="ideapub" class="idea-list"></div>
-<p class="sub" id="idealocalhint" hidden></p>
-<div id="idealocal" class="idea-list" hidden></div>
 </section>
 <footer id="foot">Simulasi, bukan uang sungguhan. Tidak ada kunci, tidak ada order dari halaman ini.</footer>
 </div>
@@ -2339,8 +2337,8 @@ function renderTpi(){const sec=$("tpisec");if(!sec)return;
 }
 /* TPI-VIEW-END */
 
-/* IDEAS-VIEW-START (Grok Bot). Online store via Apps Script (PIN server-side). localStorage is the offline fallback. Published verdicts also in data/ideas.json. No keys, no orders. */
-const IDEA_KEY="deskIdeasV1",IDEA_PIN_KEY="deskIdeaPin",IDEA_MAX=12,IDEA_IMG_MAX=700000;
+/* IDEAS-VIEW-START (Grok Bot). Online-only via Apps Script (PIN server-side). Published verdicts also in data/ideas.json. No keys, no orders. */
+const IDEA_PIN_KEY="deskIdeaPin",IDEA_IMG_MAX=700000;
 let IDEA_PUB=null,IDEA_REMOTE=null,IDEA_BUSY=false,IDEA_CHART="",IDEA_API="",IDEA_CFG_LOADED=false;
 function ideaAuthor(){try{const a=localStorage.getItem("deskIdeaAuthor");return a==="Russel"?"Russel":"Steven"}catch(e){return"Steven"}}
 function ideaSetAuthor(a){a=a==="Russel"?"Russel":"Steven";try{localStorage.setItem("deskIdeaAuthor",a)}catch(e){}
@@ -2348,16 +2346,12 @@ function ideaSetAuthor(a){a=a==="Russel"?"Russel":"Steven";try{localStorage.setI
 function ideaPin(){try{return localStorage.getItem(IDEA_PIN_KEY)||""}catch(e){return""}}
 function ideaSetPinVal(v){try{if(v)localStorage.setItem(IDEA_PIN_KEY,v);else localStorage.removeItem(IDEA_PIN_KEY)}catch(e){}}
 function ideaSavePin(ev){if(ev)ev.preventDefault();const v=(($("ideapin")||{}).value||"").trim();if(!v){const m=$("ideapinmsg");if(m){m.textContent="Isi PIN dulu.";m.className="idea-msg err"}return false}ideaSetPinVal(v);const m=$("ideapinmsg");if(m){m.textContent="PIN disimpan di perangkat ini.";m.className="idea-msg ok"}fetchIdeas();return false}
-function ideaLoadLocal(){try{const a=JSON.parse(localStorage.getItem(IDEA_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
-function ideaSaveLocal(arr){try{localStorage.setItem(IDEA_KEY,JSON.stringify(arr));return true}catch(e){
-  const slim=arr.map((x,i)=>i<arr.length-1?x:Object.assign({},x,{chart:""}));
-  try{localStorage.setItem(IDEA_KEY,JSON.stringify(slim));return true}catch(e2){return false}}}
+function ideaOnlineReady(){return !!(IDEA_API&&IDEA_API.indexOf("https://script.google.com/")===0)}
+function ideaSyncForm(){const on=ideaOnlineReady(),note=$("ideaoffnote"),btn=$("ideaonline");
+ if(note){note.hidden=on;note.textContent="Penyimpanan online belum aktif."}
+ if(btn)btn.disabled=!on}
 function ideaImgSrc(s){s=String(s||"");if(/^data:image\/(jpeg|png|webp);base64,/.test(s))return s;if(/^(img\/ideas|assets\/ideas)\/[A-Za-z0-9._-]+$/.test(s))return s;return""}
 function ideaLvl(x,k){const v=x&&x[k];return v==null||v===""?"—":String(v)}
-function ideaText(x){const lines=["IDE TRADE — Coin Suggestion","Dari: "+(x.author||""),"Pair: "+(x.pair||""),"Arah: "+(x.side||""),"Timeframe: "+(x.timeframe||"—"),"Entry: "+ideaLvl(x,"entry"),"SL: "+ideaLvl(x,"sl"),"TP: "+ideaLvl(x,"tp"),"Thesis:",(x.thesis||"—").trim(),"",(x.chart||x.chart_id)?"Chart: ada di kartu / lampirkan gambar yang sama di chat.":"Chart: belum ada, lampirkan chart di chat kalau ada.","","Tolong dukung atau bantah konviksinya (SUPPORT / REBUT / NEUTRAL). Kalau SUPPORT, boleh masuk watchlist — alert only, tanpa auto entry sampai 5 Des."];return lines.join("\n")}
-function ideaCopy(x,btn){const t=ideaText(x),done=()=>{if(btn){const old=btn.textContent;btn.textContent="Tersalin";setTimeout(()=>{if(btn)btn.textContent=old},1400)}};
- if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(()=>fb());else fb();
- function fb(){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}}
 function ideaMsg(s,ok){const el=$("ideamsg");if(!el)return;el.textContent=s||"";el.className="idea-msg"+(ok===true?" ok":ok===false?" err":"")}
 function compressIdeaChart(file,cb){if(!file){cb(null,"");return}if(!/^image\//.test(file.type||"")){cb(new Error("File harus berupa gambar."));return}if(file.size>8*1024*1024){cb(new Error("Gambar terlalu besar (maks 8 MB)."));return}
  const img=new Image(),url=URL.createObjectURL(file);
@@ -2370,69 +2364,59 @@ function ideaFromForm(){const pair=(($("ideapair")||{}).value||"").toUpperCase()
  const side=(($("ideaside")||{}).value||"LONG");
  const thesis=(($("ideathesis")||{}).value||"").trim();
  if(!/^[A-Z0-9]{5,20}$/.test(pair)){ideaMsg("Isi pair yang valid, misalnya HYPEUSDT.",false);return null}
- const idea={id:"local-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6),author:ideaAuthor(),pair:pair.endsWith("USDT")?pair:pair+"USDT",side:side==="SHORT"?"SHORT":"LONG",entry:(($("ideaentry")||{}).value||"").trim(),sl:(($("ideasl")||{}).value||"").trim(),tp:(($("ideatp")||{}).value||"").trim(),timeframe:(($("ideatf")||{}).value||"").trim(),thesis,chart:IDEA_CHART||"",created:nowWibLabel(),local:true};
- return idea}
-function ideaClearForm(){["ideapair","ideaentry","ideasl","ideatp","ideathesis","ideachart"].forEach(id=>{const e=$(id);if(!e)return;if(e.type==="file")e.value="";else if(id!=="ideaside"&&id!=="ideatf")e.value=""});IDEA_CHART="";const prev=$("ideaprev");if(prev){prev.removeAttribute("src");prev.style.display="none"}}
-function ideaStore(idea){const arr=ideaLoadLocal().filter(x=>x.id!==idea.id);arr.unshift(idea);
- const kept=[],by={};for(const x of arr){const a=x.author||"";by[a]=(by[a]||0)+1;if(by[a]<=IDEA_MAX)kept.push(x)}
- if(!ideaSaveLocal(kept)){ideaMsg("Gagal menyimpan cadangan di perangkat (penyimpanan penuh). Hapus ide lama atau lepas chartnya.",false);return false}
- return true}
-function ideaDelete(id){if(!id)return;const arr=ideaLoadLocal().filter(x=>x.id!==id);ideaSaveLocal(arr);renderIdeaLists()}
+ if(!ideaOnlineReady()){ideaMsg("Penyimpanan online belum aktif.",false);return null}
+ const pin=(($("ideapin")||{}).value||ideaPin()).trim();if(!pin){ideaMsg("Isi PIN bersama dulu.",false);return null}
+ return{id:"web-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6),author:ideaAuthor(),pair:pair.endsWith("USDT")?pair:pair+"USDT",side:side==="SHORT"?"SHORT":"LONG",entry:(($("ideaentry")||{}).value||"").trim(),sl:(($("ideasl")||{}).value||"").trim(),tp:(($("ideatp")||{}).value||"").trim(),timeframe:(($("ideatf")||{}).value||"").trim(),thesis,chart:IDEA_CHART||"",created:nowWibLabel()}}
+function ideaClearForm(){["ideapair","ideaentry","ideasl","ideatp","ideathesis","ideachart"].forEach(id=>{const e=$(id);if(!e)return;if(e.type==="file"||(id!=="ideaside"&&id!=="ideatf"))e.value=""});IDEA_CHART="";const prev=$("ideaprev");if(prev){prev.removeAttribute("src");prev.style.display="none"}}
 function ideaAll(){const map=new Map();
  const add=(x,flag)=>{if(!x||!x.id)return;const prev=map.get(x.id)||{};const verdict=(x.verdict&&x.verdict.decision)?x.verdict:prev.verdict;
-  map.set(x.id,Object.assign({},prev,x,{verdict:verdict,chart:ideaImgSrc(x.chart)||prev.chart||"",chart_id:x.chart_id||prev.chart_id||"",online:!!(prev.online||flag.online),published:!!(prev.published||flag.published),local:!!(prev.local||flag.local)}))};
+  map.set(x.id,Object.assign({},prev,x,{verdict:verdict,chart:ideaImgSrc(x.chart)||prev.chart||"",chart_id:x.chart_id||prev.chart_id||"",online:!!(prev.online||flag.online),published:!!(prev.published||flag.published)}))};
  (IDEA_REMOTE||[]).forEach(x=>add(x,{online:true}));
  ((IDEA_PUB&&IDEA_PUB.ideas)||[]).forEach(x=>add(x,{published:true}));
- ideaLoadLocal().forEach(x=>add(x,{local:true}));
  return Array.from(map.values())}
 function ideaCard(x){const src=ideaImgSrc(x.chart),v=x.verdict||null,dec=v&&v.decision;
  const img=src?`<a href="${src}" target="_blank" rel="noopener" data-alt="Chart ${esc(x.pair||"")}" onclick="return openLb(this,event)"><img src="${src}" alt="Chart ${esc(x.pair||"")}" loading="lazy"></a>`:(x.chart_id?`<img alt="Chart ${esc(x.pair||"")}" data-chart-id="${esc(x.chart_id)}" style="width:100%;border-radius:8px;margin:8px 0 4px;max-height:280px;object-fit:contain;background:#0b0e14">`:"");
  const reasons=(v&&Array.isArray(v.reasons)?v.reasons:[]).filter(Boolean);
- const pending=!dec&&(x.online||x.status==="menunggu verdict");
+ const pending=!dec;
  const ver=v?`<div class="idea-verdict ${esc(dec||"")}">
   <div class="vh"><span>${dec==="SUPPORT"?"SUPPORT":dec==="REBUT"?"REBUT":"NEUTRAL"}</span><span class="badge">${esc(v.status||x.status||"")}</span></div>
   ${v.levels?`<div class="sub" style="margin-top:4px">Level: ${esc(v.levels)}</div>`:""}
   ${reasons.length?`<ul>${reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
  </div>`:(pending?`<div class="idea-verdict NEUTRAL"><div class="vh"><span>Menunggu Grok</span><span class="badge">${esc(x.status||"menunggu verdict")}</span></div></div>`:"");
- const where=x.online||x.published?"online":"di perangkat ini";
- const acts=`<div class="idea-actions"><button type="button" class="idea-btn" data-idea-copy="${esc(x.id)}">${dec?"Salin teks":"Kirim ke Grok"}</button>${x.local&&!x.online&&!x.published?`<button type="button" class="idea-btn danger" data-idea-del="${esc(x.id)}">Hapus</button>`:""}</div>`;
  return`<div class="idea-card" data-id="${esc(x.id||"")}">
-  <div class="t"><div>${coinLabel(x.pair)} ${sideBadge((x.side||"").toLowerCase())}</div><span class="sub">${esc(x.author||"")} · ${esc(x.created||"")} · ${where}</span></div>
+  <div class="t"><div>${coinLabel(x.pair)} ${sideBadge((x.side||"").toLowerCase())}</div><span class="sub">${esc(x.author||"")} · ${esc(x.created||"")}</span></div>
   <div class="meta"><span>TF <b>${esc(x.timeframe||"—")}</b></span><span>Entry <b>${esc(ideaLvl(x,"entry"))}</b></span><span>SL <b>${esc(ideaLvl(x,"sl"))}</b></span><span>TP <b>${esc(ideaLvl(x,"tp"))}</b></span></div>
-  ${x.thesis?`<div class="th">${esc(x.thesis)}</div>`:""}${img}${ver}${acts}</div>`}
+  ${x.thesis?`<div class="th">${esc(x.thesis)}</div>`:""}${img}${ver}</div>`}
 function renderIdeaLists(){const author=ideaAuthor();
  const all=ideaAll().filter(x=>(x.author||"")===author);
- const locEl=$("idealocal"),pubEl=$("ideapub"),hint=$("idealocalhint");
- if(pubEl)pubEl.innerHTML=all.length?all.map(ideaCard).join(""):'<div class="empty">Belum ada ide untuk '+esc(author)+'. Isi form, lalu simpan online (atau di perangkat ini dulu).</div>';
- if(locEl){locEl.hidden=true;locEl.innerHTML=""}
- if(hint)hint.hidden=true;
- const n=all.length,online=all.filter(x=>x.online||x.published).length;
- if(VIEW==="ideas"){if($("tot"))$("tot").textContent=String(n);if($("totsub"))$("totsub").textContent=author+" · "+n+" ide · "+online+" online"}
+ const pubEl=$("ideapub");
+ if(pubEl)pubEl.innerHTML=all.length?all.map(ideaCard).join(""):'<div class="empty">Belum ada ide untuk '+esc(author)+'.</div>';
+ const n=all.length;
+ if(VIEW==="ideas"){if($("tot"))$("tot").textContent=String(n);if($("totsub"))$("totsub").textContent=author+" · "+n+" ide"}
  ideaFillCharts()}
 async function ideaFillCharts(){const imgs=document.querySelectorAll("#ideasec img[data-chart-id]");
  for(const img of imgs){if(img.dataset.loaded)continue;const id=img.getAttribute("data-chart-id");if(!id)continue;img.dataset.loaded="1";
   try{const d=await ideaApi({action:"img",id});if(d&&d.ok&&d.data){const src="data:"+(d.mime||"image/jpeg")+";base64,"+d.data;img.src=src;
     const a=document.createElement("a");a.href=src;a.target="_blank";a.rel="noopener";a.setAttribute("data-alt",img.alt||"Chart");a.onclick=function(e){return openLb(a,e)};img.replaceWith(a);a.appendChild(img)}
   }catch(e){}}}
-async function ideaLoadCfg(){if(IDEA_CFG_LOADED)return;try{const c=await fetchJson("data/ideas-config.json?t="+Date.now());if(c&&typeof c.api==="string"&&c.api.indexOf("https://script.google.com/")===0)IDEA_API=c.api.trim()}catch(e){}IDEA_CFG_LOADED=true}
-async function ideaApi(body){if(!IDEA_API)throw new Error("Simpan online belum aktif");
+async function ideaLoadCfg(){if(IDEA_CFG_LOADED)return;try{const c=await fetchJson("data/ideas-config.json?t="+Date.now());if(c&&typeof c.api==="string"&&c.api.indexOf("https://script.google.com/")===0)IDEA_API=c.api.trim()}catch(e){}IDEA_CFG_LOADED=true;ideaSyncForm()}
+async function ideaApi(body){if(!ideaOnlineReady())throw new Error("Penyimpanan online belum aktif");
  const r=await fetch(IDEA_API,{method:"POST",mode:"cors",redirect:"follow",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body||{})});
  const t=await r.text();try{return JSON.parse(t)}catch(e){throw new Error("Server tidak menjawab JSON")}}
 async function fetchIdeas(){if(IDEA_BUSY)return;IDEA_BUSY=true;
  try{const d=await fetchJson("data/ideas.json?t="+Date.now());IDEA_PUB=d&&typeof d==="object"?d:{ideas:[]}}
  catch(e){if(!IDEA_PUB)IDEA_PUB={ideas:[]}}
  try{await ideaLoadCfg();
-  if(IDEA_API&&ideaPin()){const d=await ideaApi({action:"list",pin:ideaPin()});if(d&&d.ok)IDEA_REMOTE=d.ideas||[];else if(d&&d.error){const m=$("ideapinmsg");if(m){m.textContent=d.error;m.className="idea-msg err"}}}
+  if(ideaOnlineReady()&&ideaPin()){const d=await ideaApi({action:"list",pin:ideaPin()});if(d&&d.ok)IDEA_REMOTE=d.ideas||[];else if(d&&d.error){const m=$("ideapinmsg");if(m){m.textContent=d.error;m.className="idea-msg err"}}}
  }catch(e){}
- finally{IDEA_BUSY=false;if(VIEW==="ideas")renderIdeaLists()}}
-async function ideaSubmitOnline(idea){await ideaLoadCfg();
- if(!IDEA_API){ideaMsg("Simpan online belum aktif. Ide disimpan di perangkat ini. Setelah web app di-deploy, tombol ini akan mengirim ke server.",false);ideaStore(idea);renderIdeaLists();return false}
+ finally{IDEA_BUSY=false;ideaSyncForm();if(VIEW==="ideas")renderIdeaLists()}}
+async function ideaSubmitOnline(idea){if(!ideaOnlineReady()){ideaMsg("Penyimpanan online belum aktif.",false);return false}
  const pin=(($("ideapin")||{}).value||ideaPin()).trim();if(!pin){ideaMsg("Isi PIN bersama dulu.",false);return false}ideaSetPinVal(pin);
  ideaMsg("Mengirim online…");
  try{const d=await ideaApi({action:"submit",pin,author:idea.author,pair:idea.pair,side:idea.side,entry:idea.entry,sl:idea.sl,tp:idea.tp,timeframe:idea.timeframe,thesis:idea.thesis,chart:idea.chart,created:idea.created,id:idea.id});
-  if(!d||!d.ok){ideaMsg((d&&d.error)||"Gagal menyimpan online. Ide tetap ada di perangkat ini.",false);ideaStore(idea);renderIdeaLists();return false}
-  idea.chart_id=d.chart_id||idea.chart_id;idea.online=true;idea.source="web";ideaStore(idea);await fetchIdeas();ideaMsg("Tersimpan online. Bisa dilihat dari perangkat lain.",true);return true}
- catch(e){ideaStore(idea);renderIdeaLists();ideaMsg("Tidak terhubung ke server. Ide tersimpan di perangkat ini sebagai cadangan.",false);return false}}
+  if(!d||!d.ok){ideaMsg((d&&d.error)||"Gagal menyimpan online.",false);return false}
+  await fetchIdeas();ideaMsg("Tersimpan online. Bisa dilihat dari perangkat lain.",true);return true}
+ catch(e){ideaMsg("Tidak terhubung ke server. Coba lagi nanti.",false);return false}}
 function renderIdeas(){const sec=$("ideasec");if(!sec)return;
  ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","tpisec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  sec.hidden=false;
@@ -2446,23 +2430,20 @@ function renderIdeas(){const sec=$("ideasec");if(!sec)return;
  if($("livest"))$("livest").innerHTML="";
  const s=$("idea-steven"),r=$("idea-russel"),a=ideaAuthor();if(s)s.classList.toggle("on",a==="Steven");if(r)r.classList.toggle("on",a==="Russel");
  if($("ideapin")&&!$("ideapin").value&&ideaPin())$("ideapin").value=ideaPin();
+ ideaSyncForm();
  renderIdeaLists();
  if(!IDEA_BUSY)fetchIdeas()}
 function ideaBind(){const form=$("ideaform");if(!form||form.dataset.bound)return;form.dataset.bound="1";
  if($("ideapin")&&ideaPin())$("ideapin").value=ideaPin();
- form.addEventListener("submit",ev=>{ev.preventDefault();const idea=ideaFromForm();if(!idea)return;if(!ideaStore(idea))return;ideaClearForm();ideaMsg("Tersimpan di perangkat ini saja. Untuk semua perangkat, isi PIN lalu tekan Simpan online.",true);renderIdeaLists()});
- $("ideaonline")&&$("ideaonline").addEventListener("click",async()=>{const idea=ideaFromForm();if(!idea)return;if(!ideaStore(idea))return;const ok=await ideaSubmitOnline(idea);if(ok)ideaClearForm()});
- $("ideacopynew")&&$("ideacopynew").addEventListener("click",()=>{const idea=ideaFromForm();if(!idea)return;if(!ideaStore(idea))return;ideaCopy(idea,$("ideacopynew"));ideaClearForm();ideaMsg("Tersimpan di perangkat dan teks sudah disalin. Tempel di chat Grok Bot, lampirkan chartnya.",true);renderIdeaLists()});
+ ideaSyncForm();
+ form.addEventListener("submit",async ev=>{ev.preventDefault();const idea=ideaFromForm();if(!idea)return;const ok=await ideaSubmitOnline(idea);if(ok)ideaClearForm()});
  $("ideachart")&&$("ideachart").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.files[0];if(!f){IDEA_CHART="";const prev=$("ideaprev");if(prev){prev.removeAttribute("src");prev.style.display="none"}return}
   ideaMsg("Mengompres chart…");compressIdeaChart(f,(err,data)=>{if(err){IDEA_CHART="";ideaMsg(err.message||"Gagal kompres gambar.",false);return}
    IDEA_CHART=data;const prev=$("ideaprev");if(prev){prev.src=data;prev.style.display="block"}ideaMsg("Chart siap (sudah dikompres).",true)})});
  $("idea-steven")&&$("idea-steven").addEventListener("click",()=>ideaSetAuthor("Steven"));
- $("idea-russel")&&$("idea-russel").addEventListener("click",()=>ideaSetAuthor("Russel"));
- document.addEventListener("click",ev=>{const c=ev.target&&ev.target.closest&&ev.target.closest("[data-idea-copy]");
-  if(c){const id=c.getAttribute("data-idea-copy");const x=ideaAll().find(i=>i.id===id);if(x)ideaCopy(x,c);return}
-  const d=ev.target&&ev.target.closest&&ev.target.closest("[data-idea-del]");
-  if(d){const id=d.getAttribute("data-idea-del");if(id&&confirm("Hapus cadangan ide ini dari perangkat?"))ideaDelete(id)}})}
+ $("idea-russel")&&$("idea-russel").addEventListener("click",()=>ideaSetAuthor("Russel"))}
 /* IDEAS-VIEW-END */
+
 
 
 function render(opt){if(!D)return;
