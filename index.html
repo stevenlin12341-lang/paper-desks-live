@@ -553,6 +553,38 @@ footer{font-size:11px}
 .tpi-chg.up{color:var(--up)}
 .tpi-chg.dn{color:var(--dn)}
 .tpi-note{margin-top:12px;line-height:1.45}
+
+.idea-form{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.idea-form .full{grid-column:1/-1}
+.idea-form label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--mu)}
+.idea-form input,.idea-form select,.idea-form textarea{background:#0b0e14;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;font:inherit;width:100%}
+.idea-form textarea{min-height:90px;resize:vertical}
+.idea-form .idea-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.idea-btn,.idea-form button{background:#152238;color:var(--ac);border:1px solid var(--ac);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+.idea-btn.danger{color:var(--dn);border-color:var(--dn);background:#1a1014}
+.idea-btn.ghost{color:var(--mu);border-color:var(--line)}
+.idea-msg{font-size:12px;color:var(--mu)}
+.idea-msg.ok{color:var(--up)}.idea-msg.err{color:var(--dn)}
+.idea-prev{display:none;max-width:100%;max-height:160px;border-radius:8px;margin-top:6px;background:#0b0e14}
+.idea-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:8px}
+.idea-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.idea-card .t{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.idea-card .meta{display:flex;flex-wrap:wrap;gap:8px 12px;margin:6px 0;font-size:12px;color:var(--mu)}
+.idea-card .meta b{color:var(--tx);font-weight:600}
+.idea-card .th{margin:6px 0;font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.idea-card img{width:100%;border-radius:8px;margin:8px 0 4px;max-height:280px;object-fit:contain;background:#0b0e14}
+.idea-verdict{margin-top:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0e14}
+.idea-verdict.SUPPORT{border-color:#14532d}
+.idea-verdict.REBUT{border-color:#7f1d1d}
+.idea-verdict.NEUTRAL{border-color:#5a4410}
+.idea-verdict .vh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+.idea-verdict.SUPPORT .vh{color:var(--up)}
+.idea-verdict.REBUT .vh{color:var(--dn)}
+.idea-verdict.NEUTRAL .vh{color:var(--wa)}
+.idea-verdict ul{margin:6px 0 0;padding-left:18px}
+.idea-verdict li{margin:2px 0;font-size:13px;line-height:1.4}
+.idea-card .idea-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media(max-width:560px){.idea-form{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./codex.html">CODEX</a></nav>
 
@@ -562,6 +594,7 @@ footer{font-size:11px}
  <button type="button" id="v-dca">Cicilan BTC</button>
  <button type="button" id="v-bitget">🔐 Bitget</button>
  <button type="button" id="v-tpi">TPI</button>
+ <button type="button" id="v-ideas">Coin Suggestion</button>
  <button type="button" id="v-meme" hidden>Memecoin</button>
  <button type="button" id="v-real" hidden>Target $37</button>
  <button type="button" id="v-signals" hidden>Semua sinyal</button>
@@ -592,6 +625,35 @@ footer{font-size:11px}
 <section id="memesec" hidden></section>
 <section id="bitgetsec" hidden></section>
 <section id="tpisec" hidden></section>
+<section id="ideasec" hidden>
+<p class="note">Isi ide trade di perangkatmu dulu (tersimpan di browser ini). Lalu tekan <b>Kirim ke Grok</b>, tempel teksnya di chat Grok Bot, dan lampirkan chartnya. Grok akan mendukung atau membantah konviksinya. Kalau SUPPORT, ide bisa masuk watchlist — <b>hanya alert, tanpa entry otomatis</b> sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci dan tidak bisa mengirim order.</p>
+<div class="tabs" id="idea-authors" role="tablist" aria-label="Penulis ide">
+ <button type="button" id="idea-steven" class="on">Steven</button>
+ <button type="button" id="idea-russel">Russel</button>
+</div>
+<div class="card" id="ideformcard">
+ <h2>Ide baru</h2>
+ <form id="ideaform" class="idea-form">
+  <label>Pair<input id="ideapair" name="pair" placeholder="HYPEUSDT" autocomplete="off" required maxlength="20"></label>
+  <label>Arah<select id="ideaside" name="side"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select></label>
+  <label>Entry (opsional)<input id="ideaentry" name="entry" inputmode="decimal" placeholder="64.0"></label>
+  <label>SL (opsional)<input id="ideasl" name="sl" inputmode="decimal" placeholder="58.7"></label>
+  <label>TP (opsional)<input id="ideatp" name="tp" inputmode="decimal" placeholder="75.3"></label>
+  <label>Timeframe<select id="ideatf" name="timeframe"><option value="15m">15m</option><option value="1h">1h</option><option value="4h" selected>4h</option><option value="1D">1D</option><option value="1W">1W</option></select></label>
+  <label class="full">Thesis / conviksi<textarea id="ideathesis" name="thesis" maxlength="2000" placeholder="Kenapa long/short, zona, invalidation, yang kamu lihat di chart…"></textarea></label>
+  <label class="full">Chart (opsional)<input id="ideachart" name="chart" type="file" accept="image/*"><img id="ideaprev" class="idea-prev" alt="Pratinjau chart"></label>
+  <div class="full idea-actions">
+   <button type="submit">Simpan di perangkat</button>
+   <button type="button" class="idea-btn" id="ideacopynew">Simpan &amp; kirim ke Grok</button>
+   <span class="idea-msg" id="ideamsg"></span>
+  </div>
+ </form>
+</div>
+<h3>Ide di perangkat ini</h3>
+<div id="idealocal" class="idea-list"></div>
+<h3>Ide yang sudah dikomentari Grok</h3>
+<div id="ideapub" class="idea-list"></div>
+</section>
 <footer id="foot">Simulasi, bukan uang sungguhan. Tidak ada kunci, tidak ada order dari halaman ini.</footer>
 </div>
 <div id="lb" class="lb"><a class="lbopen" id="lbnew" href="#" target="_blank" rel="noopener">Buka ↗</a><button type="button" class="lbx" id="lbx" aria-label="Close">×</button><img class="lbimg" id="lbi" alt="Analisis"></div>
@@ -603,7 +665,7 @@ const WALLETS_FALLBACK=[{name:"Steven",address:"0x74e44d14C66F407278d4B1E5e8453c
 const WALLET_FALLBACK=WALLETS_FALLBACK[0].address;
 let D=null,TWX=null,OWN=null,LIVE={},HLMIDS={},WALLET_LIVE=null,WALLETS_LIVE={},dfilter="all";
 let marksAt=0,walletAt=0,marksSrc="",marksN=0,liveFail=false,marksBusy=false,walletBusy=false;
-let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi"];
+let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi","ideas"];
   let q=(new URLSearchParams(location.search).get("tab")||"").toLowerCase();if(q==="institusi")q="tpi";
   if(ok.indexOf(q)>=0){localStorage.setItem("deskHomeV1","1");localStorage.setItem("deskView",q);return q}
   if(!localStorage.getItem("deskHomeV1")){localStorage.setItem("deskHomeV1","1");return"home"}
@@ -1910,6 +1972,7 @@ function homeMoreLinks(){const M=D.meme||{},memeLive=M.status==="live",copyPause
   <button type="button" class="home-go" onclick="setView('signals')">Semua sinyal</button>
   <button type="button" class="home-go" onclick="setView('trend')">Tes tren</button>
   <button type="button" class="home-go" onclick="setView('tpi')">TPI</button>
+  <button type="button" class="home-go" onclick="setView('ideas')">Coin Suggestion</button>
  </div></details>`}
 function syncTabVisibility(){const memeLive=!!(D&&D.meme&&D.meme.status==="live");
  const show={"v-meme":memeLive||VIEW==="meme","v-real":VIEW==="real","v-signals":VIEW==="signals","v-trend":VIEW==="trend","v-steven":!!(SHOW_HL_WALLETS&&VIEW==="steven"),"v-russel":!!(SHOW_HL_WALLETS&&VIEW==="russel")};
@@ -2136,7 +2199,7 @@ function bgOpenCards(pos){let tu=0,tm=0;
  return{html,tu,tm}}
 function bgMode(B){return B.killed?"Mati":B.halted?"Stop harian":(B.mode||"—")}
 function renderBitget(){const sec=$("bitgetsec");if(!sec)return;
- ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","ideasec","tpisec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  $("htitle").innerHTML=`Bitget Futures <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Uang asli</span>`;
  $("foot").innerHTML="Akun Bitget asli. Halaman ini tidak menyimpan API key dan tidak bisa mengirim order. Harga live dari ticker publik Bitget.";
  if(!bgKeyHex()||!BG_DATA){
@@ -2200,7 +2263,7 @@ function tpiComp(obj){const c=obj&&obj.components;if(!c)return"";
   return`<div class="it"><div class="h"><b>${esc(k)}</b> <span class="${cls}">${lab}</span></div></div>`}).join("");
  return rows}
 function renderTpi(){const sec=$("tpisec");if(!sec)return;
- ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","ideasec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  sec.hidden=false;
  $("htitle").innerHTML=`TPI <span class="badge">Tren</span>`;
  $("foot").innerHTML="Data publik Binance, bukan saran. TPI hanya referensi bayangan sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.";
@@ -2269,12 +2332,102 @@ function renderTpi(){const sec=$("tpisec");if(!sec)return;
 }
 /* TPI-VIEW-END */
 
+/* IDEAS-VIEW-START (Grok Bot). Local drafts in localStorage; published verdicts from data/ideas.json. No keys, no orders. */
+const IDEA_KEY="deskIdeasV1",IDEA_MAX=12,IDEA_IMG_MAX=700000;
+let IDEA_PUB=null,IDEA_BUSY=false,IDEA_CHART="";
+function ideaAuthor(){try{const a=localStorage.getItem("deskIdeaAuthor");return a==="Russel"?"Russel":"Steven"}catch(e){return"Steven"}}
+function ideaSetAuthor(a){a=a==="Russel"?"Russel":"Steven";try{localStorage.setItem("deskIdeaAuthor",a)}catch(e){}
+ const s=$("idea-steven"),r=$("idea-russel");if(s)s.classList.toggle("on",a==="Steven");if(r)r.classList.toggle("on",a==="Russel");renderIdeaLists()}
+function ideaLoadLocal(){try{const a=JSON.parse(localStorage.getItem(IDEA_KEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function ideaSaveLocal(arr){try{localStorage.setItem(IDEA_KEY,JSON.stringify(arr));return true}catch(e){
+  const slim=arr.map((x,i)=>i<arr.length-1?x:Object.assign({},x,{chart:""}));
+  try{localStorage.setItem(IDEA_KEY,JSON.stringify(slim));return true}catch(e2){return false}}}
+function ideaImgSrc(s){s=String(s||"");if(/^data:image\/(jpeg|png|webp);base64,/.test(s))return s;if(/^(img\/ideas|assets\/ideas)\/[A-Za-z0-9._-]+$/.test(s))return s;return""}
+function ideaLvl(x,k){const v=x&&x[k];return v==null||v===""?"—":String(v)}
+function ideaText(x){const lines=["IDE TRADE — Coin Suggestion","Dari: "+(x.author||""),"Pair: "+(x.pair||""),"Arah: "+(x.side||""),"Timeframe: "+(x.timeframe||"—"),"Entry: "+ideaLvl(x,"entry"),"SL: "+ideaLvl(x,"sl"),"TP: "+ideaLvl(x,"tp"),"Thesis:",(x.thesis||"—").trim(),"",x.chart?"Chart: ada di kartu / lampirkan gambar yang sama di chat.":"Chart: belum ada, lampirkan chart di chat kalau ada.","","Tolong dukung atau bantah konviksinya (SUPPORT / REBUT / NEUTRAL). Kalau SUPPORT, boleh masuk watchlist — alert only, tanpa auto entry sampai 5 Des."];return lines.join("\n")}
+function ideaCopy(x,btn){const t=ideaText(x),done=()=>{if(btn){const old=btn.textContent;btn.textContent="Tersalin";setTimeout(()=>{if(btn)btn.textContent=old},1400)}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done).catch(()=>fb());else fb();
+ function fb(){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}}
+function ideaMsg(s,ok){const el=$("ideamsg");if(!el)return;el.textContent=s||"";el.className="idea-msg"+(ok===true?" ok":ok===false?" err":"")}
+function compressIdeaChart(file,cb){if(!file){cb(null,"");return}if(!/^image\//.test(file.type||"")){cb(new Error("File harus berupa gambar."));return}if(file.size>8*1024*1024){cb(new Error("Gambar terlalu besar (maks 8 MB)."));return}
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{const max=1280;let w=img.width,h=img.height;if(w>max||h>max){const s=Math.min(max/w,max/h);w=Math.round(w*s);h=Math.round(h*s)}
+  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
+  let q=0.72,data=c.toDataURL("image/jpeg",q);while(data.length>IDEA_IMG_MAX&&q>0.4){q-=0.1;data=c.toDataURL("image/jpeg",q)}
+  if(data.length>IDEA_IMG_MAX){cb(new Error("Gambar masih terlalu besar setelah dikompres."));return}cb(null,data)};
+ img.onerror=()=>{URL.revokeObjectURL(url);cb(new Error("Gagal membaca gambar."))};img.src=url}
+function ideaFromForm(){const pair=(($("ideapair")||{}).value||"").toUpperCase().replace(/[\s\-\/]/g,"");
+ const side=(($("ideaside")||{}).value||"LONG");
+ const thesis=(($("ideathesis")||{}).value||"").trim();
+ if(!/^[A-Z0-9]{5,20}$/.test(pair)){ideaMsg("Isi pair yang valid, misalnya HYPEUSDT.",false);return null}
+ const idea={id:"local-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6),author:ideaAuthor(),pair:pair.endsWith("USDT")?pair:pair+"USDT",side:side==="SHORT"?"SHORT":"LONG",entry:(($("ideaentry")||{}).value||"").trim(),sl:(($("ideasl")||{}).value||"").trim(),tp:(($("ideatp")||{}).value||"").trim(),timeframe:(($("ideatf")||{}).value||"").trim(),thesis,chart:IDEA_CHART||"",created:nowWibLabel(),local:true};
+ return idea}
+function ideaClearForm(){const f=$("ideaform");if(f)f.reset();IDEA_CHART="";const prev=$("ideaprev");if(prev){prev.removeAttribute("src");prev.style.display="none"}}
+function ideaStore(idea){const arr=ideaLoadLocal().filter(x=>x.author!==idea.author||x.id!==idea.id);arr.unshift(idea);
+ const kept=[],by={};for(const x of arr){const a=x.author||"";by[a]=(by[a]||0)+1;if(by[a]<=IDEA_MAX)kept.push(x)}
+ if(!ideaSaveLocal(kept)){ideaMsg("Gagal menyimpan (penyimpanan browser penuh). Hapus ide lama atau lepas chartnya.",false);return false}
+ return true}
+function ideaDelete(id){if(!id)return;const arr=ideaLoadLocal().filter(x=>x.id!==id);ideaSaveLocal(arr);renderIdeaLists()}
+function ideaCard(x,local){const src=ideaImgSrc(x.chart),v=x.verdict||null,dec=v&&v.decision;
+ const img=src?`<a href="${src}" target="_blank" rel="noopener" data-alt="Chart ${esc(x.pair||"")}" onclick="return openLb(this,event)"><img src="${src}" alt="Chart ${esc(x.pair||"")}" loading="lazy"></a>`:"";
+ const reasons=(v&&Array.isArray(v.reasons)?v.reasons:[]).filter(Boolean);
+ const ver=v?`<div class="idea-verdict ${esc(dec||"")}">
+  <div class="vh"><span>${dec==="SUPPORT"?"SUPPORT":dec==="REBUT"?"REBUT":"NEUTRAL"}</span><span class="badge">${esc(v.status||"")}</span></div>
+  ${v.levels?`<div class="sub" style="margin-top:4px">Level: ${esc(v.levels)}</div>`:""}
+  ${reasons.length?`<ul>${reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+ </div>`:"";
+ const acts=local?`<div class="idea-actions"><button type="button" class="idea-btn" data-idea-copy="${esc(x.id)}">Kirim ke Grok</button><button type="button" class="idea-btn danger" data-idea-del="${esc(x.id)}">Hapus</button></div>`:`<div class="idea-actions"><button type="button" class="idea-btn ghost" data-idea-copy="${esc(x.id)}">Salin teks</button></div>`;
+ return`<div class="idea-card" data-id="${esc(x.id||"")}">
+  <div class="t"><div>${coinLabel(x.pair)} ${sideBadge((x.side||"").toLowerCase())}</div><span class="sub">${esc(x.author||"")} · ${esc(x.created||"")}</span></div>
+  <div class="meta"><span>TF <b>${esc(x.timeframe||"—")}</b></span><span>Entry <b>${esc(ideaLvl(x,"entry"))}</b></span><span>SL <b>${esc(ideaLvl(x,"sl"))}</b></span><span>TP <b>${esc(ideaLvl(x,"tp"))}</b></span></div>
+  ${x.thesis?`<div class="th">${esc(x.thesis)}</div>`:""}${img}${ver}${acts}</div>`}
+function renderIdeaLists(){const author=ideaAuthor(),local=ideaLoadLocal().filter(x=>x.author===author);
+ const pub=((IDEA_PUB&&IDEA_PUB.ideas)||[]).filter(x=>(x.author||"")===author);
+ const locEl=$("idealocal"),pubEl=$("ideapub");
+ if(locEl)locEl.innerHTML=local.length?local.map(x=>ideaCard(x,true)).join(""):'<div class="empty">Belum ada ide di perangkat ini. Isi form di atas, lalu simpan.</div>';
+ if(pubEl)pubEl.innerHTML=pub.length?pub.map(x=>ideaCard(x,false)).join(""):'<div class="empty">Belum ada komentar Grok untuk '+esc(author)+'. Simpan ide, tekan Kirim ke Grok, lalu tempel di chat bersama chartnya.</div>';
+ const n=local.length+pub.length;
+ if(VIEW==="ideas"){if($("tot"))$("tot").textContent=String(n);if($("totsub"))$("totsub").textContent=author+" · "+local.length+" di perangkat · "+pub.length+" dikomentari Grok"}}
+async function fetchIdeas(){if(IDEA_BUSY)return;IDEA_BUSY=true;
+ try{const d=await fetchJson("data/ideas.json?t="+Date.now());IDEA_PUB=d&&typeof d==="object"?d:{ideas:[]}}
+ catch(e){if(!IDEA_PUB)IDEA_PUB={ideas:[]}}
+ finally{IDEA_BUSY=false;if(VIEW==="ideas")renderIdeaLists()}}
+function renderIdeas(){const sec=$("ideasec");if(!sec)return;
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","tpisec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ sec.hidden=false;
+ document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-ideas"));
+ $("v-ideas")&&$("v-ideas").classList.add("on");
+ $("htitle").innerHTML=`Coin Suggestion <span class="badge b-paper">Ide trade</span>`;
+ $("foot").innerHTML="Ide trade dari Steven dan Russel. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order. Bukan saran otomatis.";
+ if($("tot"))$("tot").hidden=false;if($("totsub"))$("totsub").hidden=false;
+ const right=$("upd")&&$("upd").parentElement;if(right)right.hidden=false;
+ if($("upd"))$("upd").textContent=(IDEA_PUB&&IDEA_PUB.updated)?"Diperbarui "+IDEA_PUB.updated:"";
+ if($("livest"))$("livest").innerHTML="";
+ const s=$("idea-steven"),r=$("idea-russel"),a=ideaAuthor();if(s)s.classList.toggle("on",a==="Steven");if(r)r.classList.toggle("on",a==="Russel");
+ renderIdeaLists();
+ if(!IDEA_BUSY&&(IDEA_PUB==null))fetchIdeas()}
+function ideaBind(){const form=$("ideaform");if(!form||form.dataset.bound)return;form.dataset.bound="1";
+ form.addEventListener("submit",ev=>{ev.preventDefault();const idea=ideaFromForm();if(!idea)return;if(!ideaStore(idea))return;ideaClearForm();ideaMsg("Tersimpan di perangkat ini. Tekan Kirim ke Grok, lalu tempel di chat.",true);renderIdeaLists()});
+ $("ideacopynew")&&$("ideacopynew").addEventListener("click",()=>{const idea=ideaFromForm();if(!idea)return;if(!ideaStore(idea))return;ideaCopy(idea,$("ideacopynew"));ideaClearForm();ideaMsg("Tersimpan dan teks sudah disalin. Tempel di chat Grok Bot, lampirkan chartnya.",true);renderIdeaLists()});
+ $("ideachart")&&$("ideachart").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.files[0];if(!f){IDEA_CHART="";const prev=$("ideaprev");if(prev){prev.removeAttribute("src");prev.style.display="none"}return}
+  ideaMsg("Mengompres chart…");compressIdeaChart(f,(err,data)=>{if(err){IDEA_CHART="";ideaMsg(err.message||"Gagal kompres gambar.",false);return}
+   IDEA_CHART=data;const prev=$("ideaprev");if(prev){prev.src=data;prev.style.display="block"}ideaMsg("Chart siap (sudah dikompres).",true)})});
+ $("idea-steven")&&$("idea-steven").addEventListener("click",()=>ideaSetAuthor("Steven"));
+ $("idea-russel")&&$("idea-russel").addEventListener("click",()=>ideaSetAuthor("Russel"));
+ document.addEventListener("click",ev=>{const c=ev.target&&ev.target.closest&&ev.target.closest("[data-idea-copy]");
+  if(c){const id=c.getAttribute("data-idea-copy");const all=ideaLoadLocal().concat(((IDEA_PUB&&IDEA_PUB.ideas)||[]));const x=all.find(i=>i.id===id);if(x)ideaCopy(x,c);return}
+  const d=ev.target&&ev.target.closest&&ev.target.closest("[data-idea-del]");
+  if(d){const id=d.getAttribute("data-idea-del");if(id&&confirm("Hapus ide ini dari perangkat?"))ideaDelete(id)}})}
+/* IDEAS-VIEW-END */
+
 function render(opt){if(!D)return;
  const snap=(opt&&opt.skipSnap)?(function(){let saved;try{saved=JSON.parse(sessionStorage.getItem("deskUi")||"null")}catch(e){saved=null}return{open:(saved&&saved.open)||[],y:UI_SCROLL[VIEW]||0,view:VIEW,scroll:Object.assign({},UI_SCROLL,saved&&saved.scroll)}}()):snapUi();
+ if(VIEW==="ideas"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-ideas"));$("v-ideas")&&$("v-ideas").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderIdeas();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
  if(VIEW==="tpi"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-tpi"));$("v-tpi")&&$("v-tpi").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderTpi();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
  if(VIEW==="bitget"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-bitget"));$("v-bitget")&&$("v-bitget").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderBitget();restoreUi(snap);return}
  $("bitgetsec")&&($("bitgetsec").hidden=true);$("v-bitget")&&$("v-bitget").classList.remove("on");
  $("tpisec")&&($("tpisec").hidden=true);$("v-tpi")&&$("v-tpi").classList.remove("on");
+ $("ideasec")&&($("ideasec").hidden=true);$("v-ideas")&&$("v-ideas").classList.remove("on");
  const home=VIEW==="home";
  const real=VIEW==="real";
  const signals=VIEW==="signals";
@@ -2312,7 +2465,7 @@ function render(opt){if(!D)return;
  restoreUi(snap);
  paintCountdowns();
 }
-function paintLive(){const el=$("livest");if(!el)return;if(VIEW==="tpi"){el.innerHTML="";return}
+function paintLive(){const el=$("livest");if(!el)return;if(VIEW==="tpi"||VIEW==="ideas"){el.innerHTML="";return}
  const t=marksAt||walletAt;
  if(t&&!liveFail){const bits=["Live"];if(marksSrc)bits.push(marksSrc+(marksN?` ${marksN} harga`:"" ));if(wantsWallet()&&walletAt)bits.push(isWalletView()?"dompet":"dompet");
   el.innerHTML=`<span class="dot"></span><span class="ok">${esc(bits.join(" · "))} · diperbarui ${secAgo(t)}</span>`}
@@ -2398,6 +2551,8 @@ $("lbi").addEventListener("click",e=>e.stopPropagation());
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 $("v-bitget")&&$("v-bitget").addEventListener("click",()=>{setView("bitget");if(bgKeyHex())bgFetch()});
 $("v-tpi")&&$("v-tpi").addEventListener("click",()=>{setView("tpi");fetchTpi()});
+$("v-ideas")&&$("v-ideas").addEventListener("click",()=>{setView("ideas");fetchIdeas()});
+if(typeof ideaBind==="function")ideaBind();
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#banner");if(b&&!e.target.closest("a"))b.classList.toggle("open")});
 load();
 setInterval(load,120000);
