@@ -627,13 +627,7 @@ footer{font-size:11px}
 <section id="bitgetsec" hidden></section>
 <section id="tpisec" hidden></section>
 <section id="ideasec" hidden>
-<p class="note">Isi ide, lalu tekan <b>Simpan online</b> (butuh PIN bersama, dicek di server). Ide tersimpan bisa dilihat dari perangkat lain. Grok yang akan menulis SUPPORT / REBUT / NEUTRAL di kartunya setelah mereview. Kalau SUPPORT, ide bisa masuk watchlist — <b>hanya alert, tanpa entry otomatis</b> sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.</p>
-<div class="card" id="ideapinbox" style="margin-bottom:10px">
- <form class="idea-form" onsubmit="return ideaSavePin(event)">
-  <label>PIN bersama (untuk simpan &amp; lihat online)<input id="ideapin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN"></label>
-  <div class="idea-actions" style="align-items:end"><button type="submit" class="idea-btn">Simpan PIN</button><span class="idea-msg" id="ideapinmsg"></span></div>
- </form>
-</div>
+<p class="note">Isi ide, lalu tekan <b>Simpan online</b>. Tidak perlu PIN. Ide tersimpan bisa dilihat dari perangkat lain. Grok yang akan menulis SUPPORT / REBUT / NEUTRAL di kartunya setelah mereview. Kalau SUPPORT, ide hanya masuk watchlist kalau Steven setuju dulu — watchlist bisa auto-entry uang real. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.</p>
 <div class="tabs" id="idea-authors" role="tablist" aria-label="Penulis ide">
  <button type="button" id="idea-steven" class="on">Steven</button>
  <button type="button" id="idea-russel">Russel</button>
@@ -2365,7 +2359,6 @@ function ideaFromForm(){const pair=(($("ideapair")||{}).value||"").toUpperCase()
  const thesis=(($("ideathesis")||{}).value||"").trim();
  if(!/^[A-Z0-9]{5,20}$/.test(pair)){ideaMsg("Isi pair yang valid, misalnya HYPEUSDT.",false);return null}
  if(!ideaOnlineReady()){ideaMsg("Penyimpanan online belum aktif.",false);return null}
- const pin=(($("ideapin")||{}).value||ideaPin()).trim();if(!pin){ideaMsg("Isi PIN bersama dulu.",false);return null}
  return{id:"web-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,6),author:ideaAuthor(),pair:pair.endsWith("USDT")?pair:pair+"USDT",side:side==="SHORT"?"SHORT":"LONG",entry:(($("ideaentry")||{}).value||"").trim(),sl:(($("ideasl")||{}).value||"").trim(),tp:(($("ideatp")||{}).value||"").trim(),timeframe:(($("ideatf")||{}).value||"").trim(),thesis,chart:IDEA_CHART||"",created:nowWibLabel()}}
 function ideaClearForm(){["ideapair","ideaentry","ideasl","ideatp","ideathesis","ideachart"].forEach(id=>{const e=$(id);if(!e)return;if(e.type==="file"||(id!=="ideaside"&&id!=="ideatf"))e.value=""});IDEA_CHART="";const prev=$("ideaprev");if(prev){prev.removeAttribute("src");prev.style.display="none"}}
 function ideaAll(){const map=new Map();
@@ -2407,13 +2400,17 @@ async function fetchIdeas(){if(IDEA_BUSY)return;IDEA_BUSY=true;
  try{const d=await fetchJson("data/ideas.json?t="+Date.now());IDEA_PUB=d&&typeof d==="object"?d:{ideas:[]}}
  catch(e){if(!IDEA_PUB)IDEA_PUB={ideas:[]}}
  try{await ideaLoadCfg();
-  if(ideaOnlineReady()&&ideaPin()){const d=await ideaApi({action:"list",pin:ideaPin()});if(d&&d.ok)IDEA_REMOTE=d.ideas||[];else if(d&&d.error){const m=$("ideapinmsg");if(m){m.textContent=d.error;m.className="idea-msg err"}}}
+  if(ideaOnlineReady()){let d=await ideaApi({action:"list"});
+   if((!d||!d.ok)&&ideaPin())d=await ideaApi({action:"list",pin:ideaPin()});
+   if(d&&d.ok)IDEA_REMOTE=d.ideas||[]}
  }catch(e){}
  finally{IDEA_BUSY=false;ideaSyncForm();if(VIEW==="ideas")renderIdeaLists()}}
 async function ideaSubmitOnline(idea){if(!ideaOnlineReady()){ideaMsg("Penyimpanan online belum aktif.",false);return false}
- const pin=(($("ideapin")||{}).value||ideaPin()).trim();if(!pin){ideaMsg("Isi PIN bersama dulu.",false);return false}ideaSetPinVal(pin);
  ideaMsg("Mengirim online…");
- try{const d=await ideaApi({action:"submit",pin,author:idea.author,pair:idea.pair,side:idea.side,entry:idea.entry,sl:idea.sl,tp:idea.tp,timeframe:idea.timeframe,thesis:idea.thesis,chart:idea.chart,created:idea.created,id:idea.id});
+ try{const body={action:"submit",author:idea.author,pair:idea.pair,side:idea.side,entry:idea.entry,sl:idea.sl,tp:idea.tp,timeframe:idea.timeframe,thesis:idea.thesis,chart:idea.chart,created:idea.created,id:idea.id};
+  const leftover=ideaPin();if(leftover)body.pin=leftover;
+  let d=await ideaApi(body);
+  if((!d||!d.ok)&&leftover){const b2=Object.assign({},body);delete b2.pin;d=await ideaApi(b2)}
   if(!d||!d.ok){ideaMsg((d&&d.error)||"Gagal menyimpan online.",false);return false}
   await fetchIdeas();ideaMsg("Tersimpan online. Bisa dilihat dari perangkat lain.",true);return true}
  catch(e){ideaMsg("Tidak terhubung ke server. Coba lagi nanti.",false);return false}}
@@ -2429,12 +2426,10 @@ function renderIdeas(){const sec=$("ideasec");if(!sec)return;
  if($("upd"))$("upd").textContent=(IDEA_PUB&&IDEA_PUB.updated)?"Diperbarui "+IDEA_PUB.updated:"";
  if($("livest"))$("livest").innerHTML="";
  const s=$("idea-steven"),r=$("idea-russel"),a=ideaAuthor();if(s)s.classList.toggle("on",a==="Steven");if(r)r.classList.toggle("on",a==="Russel");
- if($("ideapin")&&!$("ideapin").value&&ideaPin())$("ideapin").value=ideaPin();
  ideaSyncForm();
  renderIdeaLists();
  if(!IDEA_BUSY)fetchIdeas()}
 function ideaBind(){const form=$("ideaform");if(!form||form.dataset.bound)return;form.dataset.bound="1";
- if($("ideapin")&&ideaPin())$("ideapin").value=ideaPin();
  ideaSyncForm();
  form.addEventListener("submit",async ev=>{ev.preventDefault();const idea=ideaFromForm();if(!idea)return;const ok=await ideaSubmitOnline(idea);if(ok)ideaClearForm()});
  $("ideachart")&&$("ideachart").addEventListener("change",ev=>{const f=ev.target.files&&ev.target.files[0];if(!f){IDEA_CHART="";const prev=$("ideaprev");if(prev){prev.removeAttribute("src");prev.style.display="none"}return}
