@@ -1866,7 +1866,7 @@ function homeBitgetCard(){const unlocked=typeof bgKeyHex==="function"&&bgKeyHex(
   <div class="eq locked">Terkunci</div>
   <p class="sub" style="margin:0 0 4px">Masukkan PIN di tab Bitget untuk lihat saldo dan posisi.</p>
   ${homeGo("bitget","Buka Bitget")}</div>`;
- const B=BG_DATA,eq=+B.equity,st=+B.start_equity||eq,L=B.limits||{},mode=B.killed?"Mati":B.halted?"Stop harian":(B.mode||"—"),n=(B.positions||[]).length,pl=st?eq/st*100-100:0;
+ const B=BG_DATA,eq=+B.equity,st=+B.start_equity||eq,L=B.limits||{},mode=B.killed?"Mati":(B.mode||"—"),n=(B.positions||[]).length,pl=st?eq/st*100-100:0;
  return`<div class="card home-card home-bitget"><h2>Bitget <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Uang asli</span></h2>
   <div class="eq">${money(eq)} <span class="${cls(pl)}" style="font-size:13px">${pct(pl)}</span></div>
   ${homeKpis([[esc(mode),"Status"],[n+" / "+(L.max_open??"—"),"Posisi"],[`<span class="${cls(+B.upnl)}">${money(+B.upnl)}</span>`,"P/L terbuka"],[money(+B.available),"Tersedia"]])}
@@ -2196,7 +2196,7 @@ function bgOpenCards(pos){let tu=0,tm=0;
   <div class="pl ${cls(r.u)}">${money(r.u)} <span>${pctv==null?"":pct(pctv)}</span></div>
   <div class="pair"><div><span>Masuk</span><b>${px(e)}</b></div><div><span>Sekarang</span><b data-pos-now>${px(r.mark)}${live!=null?' <span class="up">●</span>':''}</b></div></div></div>`}).join(""):'<div class="it mu">Tidak ada posisi terbuka sekarang.</div>';
  return{html,tu,tm}}
-function bgMode(B){return B.killed?"Mati":B.halted?"Stop harian":(B.mode||"—")}
+function bgMode(B){return B.killed?"Mati":(B.mode||"—")}
 function renderBitget(){const sec=$("bitgetsec");if(!sec)return;
  ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","ideasec","tpisec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  $("htitle").innerHTML=`Bitget Futures <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Uang asli</span>`;
@@ -2227,7 +2227,7 @@ function renderBitget(){const sec=$("bitgetsec");if(!sec)return;
   <div class="kpi"><div class="v ${cls(daypl)}" data-bg-day>${pct(daypl)}</div><div class="l">Hari ini</div></div></div>
   ${typeof chart==="function"?chart(curve,st):""}
   ${typeof metodeBlock==="function"?metodeBlock(B.metode,{id:"det-metode-bitget",fmt:moneyR,title:"Metode: hasil per cara main",empty:"Belum ada transaksi Bitget yang ditutup."}):""}
-  <div class="sub" style="margin-top:8px">Risiko ${L.risk_pct}% · lev maks ${L.max_lev}x · stop harian −${L.daily_halt_pct}% · mati −${L.kill_dd_pct}%. ${esc(B.updated||"")}${B.kill_reason?" · "+esc(B.kill_reason):""}</div>
+  <div class="sub" style="margin-top:8px">Margin $${L.margin_usd??6} · lev maks ${L.max_lev}x · cap SL ${L.sl_loss_cap_pct}% · mati −${L.kill_dd_pct}%. ${esc(B.updated||"")}${B.kill_reason?" · "+esc(B.kill_reason):""}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="home-go" onclick="bgControl('ON')">ON</button><button type="button" class="home-go" onclick="bgControl('PAUSE')">PAUSE</button><button type="button" class="home-go" style="color:var(--dn);border-color:var(--dn)" onclick="bgControl('STOP')">STOP</button><button type="button" class="home-go" onclick="bgLock()">Kunci lagi</button></div>
   <p class="sub" style="margin:8px 0 0">Tombol membuka GitHub; klik Submit. Atau ketik STOP di chat.</p></div>`;
  if($("cltitle"))$("cltitle").textContent="Transaksi yang sudah ditutup";
