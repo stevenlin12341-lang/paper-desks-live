@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V2 · Jurnal, Risiko & Lab · Paper Desks</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#0b0e14;--card:#121722;--line:#1f2633;--tx:#e6e9ef;--mu:#8a93a6;--up:#22c55e;--dn:#ef4444;--ac:#60a5fa;--wa:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:16px}
+header{padding:8px 0 14px;border-bottom:1px solid var(--line)}
+h1{font-size:15px;margin:0;color:var(--mu);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.sub{color:var(--mu);font-size:12px}.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}.wa{color:var(--wa)}
+.brand-switch{display:flex;gap:8px;align-items:center;margin:0 0 10px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.brand-switch .brand-label{margin-right:auto;color:var(--mu);font-size:10px;font-weight:700;letter-spacing:.1em}
+.brand-switch a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--mu);font-size:12px;font-weight:700;letter-spacing:.05em;text-decoration:none}
+.brand-switch a:hover{border-color:var(--ac);color:var(--tx)}
+.brand-switch a[aria-current="page"]{border-color:var(--ac);background:#152238;color:var(--tx)}
+section{margin-top:22px}section>h2{font-size:13px;color:var(--mu);text-transform:uppercase;letter-spacing:.05em;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.kpi .v{font-size:18px;font-weight:600}.kpi .l{font-size:11px;color:var(--mu)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{color:var(--mu);font-weight:500;font-size:11px;text-transform:uppercase}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+.flag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;border:1px solid #5a1d1d;color:var(--dn);margin-left:4px}
+.warn{border:1px solid #5a4410;border-radius:10px;padding:8px 10px;margin:6px 0;font-size:13px;background:#1a1608}
+.note{color:var(--mu);font-size:12px;margin:6px 0}.na{color:var(--mu)}
+svg.ch{width:100%;height:130px;display:block}
+ul{margin:6px 0;padding-left:18px}li{margin:4px 0}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+</style></head><body><div class="wrap">
+<nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">PAPER DESKS LIVE</span><a href="./">GROK BOT</a><a href="./v2.html" aria-current="page">V2</a></nav>
+<header><h1>V2 · Jurnal, Risiko & Lab</h1><div class="sub" id="gen">memuat…</div>
+<div class="sub">Semua angka dari data nyata di box (state Bitget, shadow desk, Monte Carlo). Yang tidak ada ditulis N/A. Situs ini tidak pegang API key dan tidak pernah kirim order.</div></header>
+<section id="s-journal"></section><section id="s-risk"></section><section id="s-lab"></section>
+<section id="s-ideas"></section><section id="s-brief"></section><section id="s-dca"></section><section id="s-tutor"></section>
+</div>
+<script>
+const NA='<span class="na">N/A</span>';
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=(v,d=2)=>v==null||isNaN(v)?NA:Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const usd=v=>v==null?NA:`<span class="${v>0?'up':v<0?'dn':''}">${v<0?'-':''}$${n(Math.abs(v))}</span>`;
+const rp=v=>v==null?NA:'Rp'+Math.round(v).toLocaleString('id-ID');
+const kpi=(l,v)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+const tbl=(cols,rows)=>`<div class="tw"><table><tr>${cols.map(c=>`<th>${E(c)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const err=(s,t)=>`<h2>${t}</h2><div class="card">Data belum tersedia: ${s&&s.error?E(s.error):NA}</div>`;
+const bad=s=>!s||s.error;
+function curve(pts,kill,start){
+  if(!pts||pts.length<2)return NA;const W=600,H=130;const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]).concat([kill,start]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const X=t=>(t-x0)/(x1-x0||1)*W,Y=v=>H-6-(v-y0)/(y1-y0||1)*(H-12);
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${Y(kill)}" y2="${Y(kill)}" stroke="#ef4444" stroke-dasharray="4 4"/><line x1="0" x2="${W}" y1="${Y(start)}" y2="${Y(start)}" stroke="#8a93a6" stroke-dasharray="2 4"/><path d="${line}" fill="none" stroke="#60a5fa" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><div class="note">Biru = equity · merah putus-putus = garis kill · abu = modal awal.</div>`;
+}
+function journal(j){
+  const el=document.getElementById('s-journal');if(bad(j)||!j.n){el.innerHTML=err(j,'Jurnal trade Bitget');return}
+  let h=`<h2>Jurnal trade Bitget</h2><div class="card"><div class="kpis">${kpi('Trade tertutup',j.n)}${kpi('Win rate',n(j.win_rate,1)+'%')}${kpi('Rata-rata menang',usd(j.avg_win))}${kpi('Rata-rata kalah',usd(j.avg_loss))}${kpi('Expectancy / trade',usd(j.expectancy))}${kpi('Total PnL',usd(j.total))}${kpi('Rasio menang/kalah',n(j.payoff))}${kpi('Loss beruntun (maks / sekarang)',j.max_loss_streak+' / '+j.current_loss_streak)}</div><div class="note">Sampel kecil (${j.n} trade), jangan disimpulkan terlalu jauh. Akun real, ukuran $6 margin.</div></div>`;
+  h+=`<div class="note">PnL per alasan exit</div>`+tbl(['Alasan','n','Menang','Total $'],j.by_reason.map(b=>[E(b.reason),b.n,b.wins,usd(b.usd)]));
+  h+=`<div class="note">Pelanggaran aturan (dari log bot)</div>`+(j.flags.length?j.flags.map(f=>`<div class="warn"><b>${E(f.type)}</b> · ${E(f.coin)} ${E(f.side)}${f.lev?' · '+f.lev+'x':''} · ${E(f.t)} WIB<br><span class="mu">${E(f.note)}</span></div>`).join(''):'<div class="card">Tidak ada pelanggaran terdeteksi.</div>');
+  h+=`<div class="note">Semua trade (terbaru dulu). Tanda merah = melanggar aturan. "Entry tanpa SL" per trade: N/A, state tidak menyimpan SL; hanya orphan dari log yang terdeteksi.</div>`+tbl(['Koin','Sisi','Masuk','Keluar','PnL $','PnL %','Alasan','Waktu'],j.trades.map(t=>[E(t.a)+t.flags.map(f=>`<span class="flag">${E(f)}</span>`).join(''),E(t.side),n(t.e,4),n(t.p,4),usd(t.u),n(t.pc,2)+'%',E(t.r),E(t.entered)+' → '+E(t.exited)]));
+  el.innerHTML=h;
+}
+function risk(r,m){
+  const el=document.getElementById('s-risk');if(bad(r)){el.innerHTML=err(r,'Risk controller');return}
+  const s=r.settings;
+  let h=`<h2>Risk controller</h2><div class="card"><div class="kpis">${kpi('Equity terakhir ('+E(r.equity_ts)+')','$'+n(r.equity))}${kpi('Modal awal (setelah reset)','$'+n(r.start_equity))}${kpi('Drawdown vs awal',`<span class="${r.dd_vs_start_pct<0?'dn':'up'}">${n(r.dd_vs_start_pct)}%</span>`)}${kpi('Max drawdown di kurva',`<span class="dn">-${n(r.max_dd_pct)}%</span> ($${n(r.max_dd_usd)})`)}${kpi('Garis kill ('+r.kill_pct+'%)','$'+n(r.kill_line))}${kpi('Mode / kill',E(r.mode)+' / '+(r.killed?'<span class="dn">KILLED</span>':'aman'))}</div>`+curve(r.curve,r.kill_line,r.start_equity);
+  if(r.big_drops&&r.big_drops.length)h+=`<div class="note">Turun tajam &gt;25% dalam satu langkah (bisa floating loss posisi atau transfer/withdraw, state tidak membedakan): ${r.big_drops.map(d=>E(d.t)+' $'+n(d.from)+'→$'+n(d.to)).join(' · ')}. Equity terakhir bisa saja belum terbarui; lihat waktunya.</div>`;
+  h+=`</div><div class="card"><b>Pengaturan aktif</b> (dibaca dari mirror.py)<ul><li>Margin per entry $${n(s.margin)} · leverage ${n(s.lev,0)}x isolated (maks ${n(s.max_lev,0)}x)</li><li>Skip entry kalau rugi di SL &gt; ${n(s.sl_cap_pct,0)}% equity</li><li>Kill otomatis di ${r.kill_pct}% dari modal awal · batas harian: ${s.daily_halt_pct?n(s.daily_halt_pct)+'%':'dihapus (0)'}</li><li>Entry desk lebih tua dari ${n(s.fresh_min,0)} menit tidak dikejar · ambil 50% di ROE +${n(s.roe_tp_pct,0)}%, SL ke entry</li></ul></div>`;
+  if(!bad(m)){h+=`<div class="note">Monte Carlo (${E(m.generated)}, ${m.n_paths.toLocaleString('en-US')} jalur, ${E(m.horizon)}). Sampel: `+Object.entries(m.sample).map(([k,v])=>`${E(k)} n=${v.n}, win ${n(v.win_rate,1)}%, avgR ${n(v.avg_R,3)}`).join(' · ')+`</div>`+tbl(['Skenario','Median akhir $','P5 akhir $','P(kill) %','P(profit) %','DD P95 $','Loss beruntun P95'],m.rows.map(x=>[E(x.run),n(x.median_end),n(x.p5_end),n(x.p_kill,1),n(x.p_profit,1),n(x.dd_p95_usd),x.streak_p95]))+`<div class="note">Baca baris "Sejak 21 Nov": kalau performa terbaru berlanjut, peluang kena kill tinggi. Ini simulasi, bukan jaminan.</div>`}else h+=err(m,'Monte Carlo');
+  el.innerHTML=h;
+}
+function lab(l){
+  const el=document.getElementById('s-lab');if(bad(l)){el.innerHTML=err(l,'Lab backtest / ablation');return}
+  let h='<h2>Lab backtest / ablation</h2>';
+  l.tables.forEach(t=>{h+=`<div class="note"><b>${E(t.name)}</b>${t.updated?' · update '+E(t.updated):''} · ${E(t.note)}</div>`+tbl(t.cols,t.rows.map(r=>r.map((c,i)=>i?(typeof c==='number'?n(c,c%1?3:0):E(c)):E(c))))});
+  if(l.dec5)h+=`<div class="card"><b>Evaluasi 5 Des:</b> <span class="mu">${E(l.dec5)}…</span></div>`;
+  if(l.lessons&&l.lessons.length)h+=`<div class="card"><b>Kandidat aturan (LESSONS.md, in-sample)</b><ul>${l.lessons.map(x=>`<li>${E(x)}…</li>`).join('')}</ul></div>`;
+  el.innerHTML=h;
+}
+function ideas(d){
+  const el=document.getElementById('s-ideas');if(bad(d)){el.innerHTML=err(d,'Verdict altcoin');return}
+  el.innerHTML=`<h2>Verdict altcoin (Coin Suggestion)</h2>`+(d.ideas.length?d.ideas.map(i=>`<div class="card"><b>${E(i.pair)} ${E(i.side)}</b> · ${E(i.tf)} · entry ${E(i.entry)} / SL ${E(i.sl)} / TP ${E(i.tp)} <span class="flag" style="color:var(--wa);border-color:#5a4410">${E(i.decision)||'N/A'}</span> <span class="mu">${E(i.status)}</span><div class="note">${E(i.created)}</div><div>${E(i.reason)||NA}</div>${i.levels?`<div class="note">${E(i.levels)}</div>`:''}</div>`).join(''):'<div class="card">Belum ada ide masuk.</div>')+`<div class="note">Update data ide: ${E(d.updated)}. Verdict hanya dibaca dari data publik; situs tidak bisa kirim ide atau verdict dari halaman ini.</div>`;
+}
+function brief(m){
+  const el=document.getElementById('s-brief');if(bad(m)){el.innerHTML=err(m,'BTC brief + kalender makro');return}
+  const b=m.btc,f=m.fng;
+  let h=`<h2>BTC brief + kalender makro</h2><div class="card"><div class="kpis">${kpi('BTC'+(b?' ('+E(b.src)+')':''),b?'$'+n(b.price,0):NA)}${kpi('Perubahan 24j',b?`<span class="${b.chg24h_pct>=0?'up':'dn'}">${n(b.chg24h_pct)}%</span>`:NA)}${kpi('High / Low 24j',b&&b.high?'$'+n(b.high,0)+' / $'+n(b.low,0):NA)}${kpi('Fear & Greed',f?f.value+' · '+E(f.label):NA)}</div></div>`;
+  h+=m.calendar===null||m.calendar===undefined?'<div class="card">Kalender makro: N/A (sumber gratis tidak bisa diambil saat build).</div>':(m.calendar.length?`<div class="note">Kalender US (impact sedang/tinggi, waktu WIB). Sumber: ${E(m.calendar_src)}</div>`+tbl(['Waktu','Event','Impact','Forecast','Sebelumnya'],m.calendar.map(e=>[E(e.t),E(e.title),E(e.impact),e.forecast?E(e.forecast):NA,e.previous?E(e.previous):NA])):'<div class="card">Tidak ada event US besar tersisa minggu ini.</div>');
+  el.innerHTML=h;
+}
+function dca(d){
+  const el=document.getElementById('s-dca');if(bad(d)){el.innerHTML=err(d,'DCA helper');return}
+  el.innerHTML=`<h2>DCA helper (Indodax)</h2><div class="card"><div class="kpis">${kpi('Budget bulanan',rp(d.month))}${kpi('Porsi dasar / minggu',rp(d.base_weekly))}${kpi('Saran minggu ini',d.weekly==null?NA:rp(d.weekly))}${kpi('Fear & Greed',d.fng==null?NA:d.fng)}</div><div class="note">${d.why?E(d.why)+` (×${d.mult}).`:'Fear & Greed N/A, tidak ada saran.'} Aturan: takut ≤44 tambah, netral 45-55 normal, serakah ≥56 kurangi. Ini hanya saran, bukan perintah. Pembelian cuma jalan kalau kamu ketik "beli Rp…" ke bot.</div></div>`;
+}
+function tutor(j,r){
+  const el=document.getElementById('s-tutor');const s=r&&!r.error?r.settings:null;
+  const notional=s?s.margin*s.lev:null,liq=s?100/s.lev:null;
+  el.innerHTML=`<h2>Tutor risiko</h2><div class="card"><ul>
+<li><b>R</b> = jumlah rugi kalau stop loss kena (1R). Menang 2R artinya untung 2× dari risiko awal. Contoh nyata: rata-rata kalah kamu ${bad(j)?NA:usd(j.avg_loss)}, rata-rata menang ${bad(j)?NA:usd(j.avg_win)}.</li>
+<li><b>Position sizing</b>: ukuran posisi ditentukan dari jarak SL, bukan dari feeling. Settingmu sekarang: margin ${s?'$'+n(s.margin):NA} × ${s?n(s.lev,0)+'x':NA} = posisi ${notional?'$'+n(notional):NA}. Dan trade dilewati kalau rugi di SL &gt; ${s?n(s.sl_cap_pct,0):NA}% equity.</li>
+<li><b>Leverage</b> memperbesar untung dan rugi. Di ${s?n(s.lev,0)+'x':NA}, harga gerak melawan ~${liq?n(liq,0)+'%':NA} bisa melikuidasi margin isolated. Makanya SL harus lebih dekat dari likuidasi. Posisi 75x-150x di jurnal tadi sangat dekat likuidasi.</li>
+<li><b>Drawdown</b> = turun dari puncak equity. Rugi 50% butuh untung 100% untuk balik. Kurvamu: max drawdown ${bad(r)?NA:'-'+n(r.max_dd_pct)+'%'}; kill di ${bad(r)?NA:r.kill_pct+'% (≈$'+n(r.kill_line)+')'}.</li>
+<li><b>Expectancy</b> = rata-rata hasil per trade. Win rate rendah masih bisa untung kalau menangnya besar, tapi angkamu saat ini ${bad(j)?NA:usd(j.expectancy)} per trade (n=${bad(j)?NA:j.n}).</li></ul>
+<div class="note">Edukasi umum, bukan saran finansial.</div></div>`;
+}
+fetch('data/v2.json?'+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  document.getElementById('gen').textContent='Diperbarui '+d.generated;
+  journal(d.journal);risk(d.risk,d.montecarlo);lab(d.lab);ideas(d.ideas);brief(d.market);dca(d.dca);tutor(d.journal,d.risk);
+}).catch(e=>{document.getElementById('gen').textContent='Gagal memuat data/v2.json: '+e.message+' (N/A)'});
+</script></body></html>
