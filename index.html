@@ -698,6 +698,7 @@ const hhmm=t=>{const m=String(t||"").match(/(\d{2}:\d{2})/);return m?m[1]:String
 const slTag=o=>{if(o.trail)return"trail";if(o.s!=null&&o.e!=null&&Math.abs(o.s-o.e)<=Math.max(Math.abs(o.e)*1e-8,1e-10))return"BE";return"";};
 const tpCell=(lab,price,hit,note)=>`<div><span>${tip(lab,TIPS.tp)}${hit?` <span class="hit">✓ ${note}</span>`:""}</span>${price!=null?px(price):"—"}</div>`;
 const pnl$=(n,fine)=>n==null||isNaN(n)?"—":(n>0?"+$":n<0?"-$":"$")+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:fine?4:2});
+const wibTick=ts=>{try{return new Date(ts).toLocaleTimeString("id-ID",{timeZone:"Asia/Jakarta",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).replace(/\./g,":")+" WIB"}catch(e){return""}};
 const secAgo=ts=>{if(!ts)return"";const s=Math.max(0,Math.round((Date.now()-ts)/1000));return s<1?"baru saja":s+" dtk lalu"};
 const walletAddr=()=>{const s=walletSpecs();return (s[0]&&s[0].address)||WALLET_FALLBACK};
 function walletSpecs(){const seen=new Set(),out=[];
@@ -1866,10 +1867,10 @@ function homeBitgetCard(){const unlocked=typeof bgKeyHex==="function"&&bgKeyHex(
   <div class="eq locked">Terkunci</div>
   <p class="sub" style="margin:0 0 4px">Masukkan PIN di tab Bitget untuk lihat saldo dan posisi.</p>
   ${homeGo("bitget","Buka Bitget")}</div>`;
- const B=BG_DATA,eq=+B.equity,st=+B.start_equity||eq,L=B.limits||{},mode=B.killed?"Mati":(B.mode||"—"),n=(B.positions||[]).length,pl=st?eq/st*100-100:0;
+ const B=BG_DATA,LT=bgLiveTotals(),eq=LT?LT.eq:+B.equity,st=+B.start_equity||eq,L=B.limits||{},mode=B.killed?"Mati":(B.mode||"—"),n=(B.positions||[]).length,pl=st?eq/st*100-100:0;
  return`<div class="card home-card home-bitget"><h2>Bitget <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Uang asli</span></h2>
   <div class="eq">${money(eq)} <span class="${cls(pl)}" style="font-size:13px">${pct(pl)}</span></div>
-  ${homeKpis([[esc(mode),"Status"],[n+" / "+(L.max_open??"—"),"Posisi"],[`<span class="${cls(+B.upnl)}">${money(+B.upnl)}</span>`,"P/L terbuka"],[money(+B.available),"Tersedia"]])}
+  ${homeKpis([[esc(mode),"Status"],[n+" / "+(L.max_open??"—"),"Posisi"],[`<span class="${cls(LT&&LT.n?LT.tu:+B.upnl)}">${money(LT&&LT.n?LT.tu:+B.upnl)}</span>`,"P/L terbuka"],[money(+B.available),"Tersedia"]])}
   ${homeGo("bitget","Buka Bitget")}</div>`}
 function twxHomeCompact(){const U=(TWX&&TWX.updates)||[];if(!U.length)return twxHomeSection();
  const u=U[0],older=U.slice(1),mt=u.mtpi||{},lt=u.ltpi||{},rg=u.btc_regime||{};
@@ -2175,6 +2176,10 @@ function bgWsStart(){if(typeof WebSocket==="undefined")return;const syms=bgSyms(
  ws.onerror=()=>{}}
 function bgLiveStart(){bgPoll();if(!BG_POLL)BG_POLL=setInterval(bgPoll,3000);bgWsStart()}
 function bgLiveStop(){if(BG_POLL){clearInterval(BG_POLL);BG_POLL=null}bgWsStop()}
+function bgManualWarn(p,sl){const man=p.mirror==="untracked";const nosl=isNaN(sl);if(!man&&!nosl)return"";
+ return`<div class="xflag sl">${man?"manual/luar bot (tidak dikelola desk)":""}${man&&nosl?" · ":""}${nosl?"tanpa SL":""}</div>`}
+function bgLiveTotals(){const B=BG_DATA;if(!B)return null;let tu=0,n=0;(B.positions||[]).forEach(p=>{const l=bgLivePx(p.sym),m=l!=null?l:(p.mark!=null?+p.mark:NaN),r=bgPnl(p,m);tu+=r.u;if(l!=null)n++});
+ const eq0=+B.equity,up0=+B.upnl||0;return{tu,n,eq:n?eq0-up0+tu:eq0}}
 function bgOpenCards(pos){let tu=0,tm=0;
  const html=pos.length?pos.map(p=>{const a=bgCoin(p.sym),live=bgLivePx(p.sym),mark=live!=null?live:(p.mark!=null?+p.mark:NaN),r=bgPnl(p,mark);
   const e=p.entry!=null?+p.entry:NaN,size=p.size!=null?+p.size:NaN,notion=(!isNaN(e)&&!isNaN(size))?Math.abs(e*size):0;
@@ -2191,7 +2196,7 @@ function bgOpenCards(pos){let tu=0,tm=0;
     <div><span>TP3</span>${px(t.tp3!=null?+t.tp3:NaN)}</div>
     <div><span>Mode</span>${esc(p.mode||"—")}</div>
   </div>`;
-  if(typeof simplePosCard==="function")return simplePosCard({a,sym:p.sym,side:p.side,lev:p.lev,u:r.u,pct:pctv,p:r.mark,e,sl:isNaN(sl)?null:sl,tp1:t.tp1,tp2:t.tp2,tp3:t.tp3,tp1_hit:p.tp1_done,tp2_hit:p.tp2_done,live:live!=null,detail,money});
+  if(typeof simplePosCard==="function")return simplePosCard({a,sym:p.sym,side:p.side,lev:p.lev,u:r.u,pct:pctv,p:r.mark,e,sl:isNaN(sl)?null:sl,tp1:t.tp1,tp2:t.tp2,tp3:t.tp3,tp1_hit:p.tp1_done,tp2_hit:p.tp2_done,live:live!=null,detail,money,warn:bgManualWarn(p,sl)});
   return`<div class="oc ${r.u>0?"pos":r.u<0?"neg":""}" data-a="${esc(a)}" data-sym="${esc(p.sym)}"><div class="t"><div>${coinLabel(a)}</div>${sideBadge(p.side,p.lev)}</div>
   <div class="pl ${cls(r.u)}">${money(r.u)} <span>${pctv==null?"":pct(pctv)}</span></div>
   <div class="pair"><div><span>Masuk</span><b>${px(e)}</b></div><div><span>Sekarang</span><b data-pos-now>${px(r.mark)}${live!=null?' <span class="up">●</span>':''}</b></div></div></div>`}).join(""):'<div class="it mu">Tidak ada posisi terbuka sekarang.</div>';
@@ -2489,7 +2494,7 @@ function render(opt){if(!D)return;
 function paintLive(){const el=$("livest");if(!el)return;if(VIEW==="tpi"||VIEW==="ideas"){el.innerHTML="";return}
  const t=marksAt||walletAt;
  if(t&&!liveFail){const bits=["Live"];if(marksSrc)bits.push(marksSrc+(marksN?` ${marksN} harga`:"" ));if(wantsWallet()&&walletAt)bits.push(isWalletView()?"dompet":"dompet");
-  el.innerHTML=`<span class="dot"></span><span class="ok">${esc(bits.join(" · "))} · diperbarui ${secAgo(t)}</span>`}
+  el.innerHTML=`<span class="dot"></span><span class="ok">${esc(bits.join(" · "))} · tick ${wibTick(t)} (${secAgo(t)})</span>`}
  else if(t&&liveFail){el.innerHTML=`<span class="dot off"></span><span class="off">Live tertunda · terakhir ${secAgo(t)} · memakai harga terakhir atau harga build</span>`}
  else{el.innerHTML=`<span class="dot off"></span><span class="off">Memakai harga build · harga live belum tersedia</span>`}
 }
@@ -2503,16 +2508,18 @@ function neededSymbols(){const os=[...((D&&D.open)||[]),...((((D&&D.real)||{}).m
  os.forEach(o=>{if(o.sym)syms.add(o.sym);if(o.a)coins.add(o.a);if(o.mint&&!o.sym)mints.add(o.mint)});
  wpos.forEach(p=>{if(p.a){coins.add(p.a);syms.add(p.a+"USDT")}});
  const S=(D&&D.shadow)||{};(S.open||[]).forEach(o=>{syms.add(o.c+"USDT");coins.add(o.c)});(S.watch||[]).forEach(o=>{syms.add(o.c+"USDT");coins.add(o.c)});(((D&&D.combo)||{}).open||[]).forEach(o=>{syms.add(o.c+"USDT");coins.add(o.c)});
+ try{if(typeof BG_DATA!=="undefined"&&BG_DATA)(BG_DATA.positions||[]).forEach(p=>{if(p.sym){syms.add(p.sym);coins.add(String(p.sym).replace(/USDT$/,""))}})}catch(e){}
  syms.add("BTCUSDT");coins.add("BTC");return{syms,coins,mints,os}}
 async function fetchMarks(){if(!D||marksBusy)return;marksBusy=true;
  try{const {syms,coins,mints}=neededSymbols();const got={};let src="",n=0;
   if(mints.size){const arr=[...mints];for(let i=0;i<arr.length;i+=30){try{const a=await fetchJson("https://api.dexscreener.com/tokens/v1/solana/"+arr.slice(i,i+30).join(","));const best={};(a||[]).forEach(p=>{const m=p.baseToken?.address,l=p.liquidity?.usd||0;if(m&&p.priceUsd&&(!best[m]||l>best[m].l))best[m]={l,p:+p.priceUsd}});for(const m in best){got[m]=best[m].p;n++}}catch(e){}}}
-  try{const a=await fetchJson(BN);(a||[]).forEach(x=>{if(syms.has(x.symbol)){got[x.symbol]=+x.markPrice;n++}});if([...syms].some(s=>got[s]!=null))src="Binance"}catch(e){}
+  try{const j=await fetchJson(BG_TICKERS,{timeout:6000});((j&&j.data)||[]).forEach(x=>{if(syms.has(x.symbol)){const v=+(x.markPrice||x.lastPr);if(v>0){got[x.symbol]=v;n++}}});if([...syms].some(s=>got[s]!=null))src="Bitget"}catch(e){}
+  if([...syms].some(s=>got[s]==null)){try{const a=await fetchJson(BN);(a||[]).forEach(x=>{if(syms.has(x.symbol)&&got[x.symbol]==null){got[x.symbol]=+x.markPrice;n++}});if([...syms].some(s=>got[s]!=null))src=src?src+"+Binance":"Binance"}catch(e){}}
   const missing=[...syms].filter(s=>got[s]==null);
   if(!src||missing.length){try{const mids=await hl("allMids");HLMIDS=mids||{};
     const use=(c,sym)=>{const v=mids[c];if(v==null)return;const p=+v;if(sym&&got[sym]==null){got[sym]=p;n++}got[c]=p};
     coins.forEach(c=>use(c,c+"USDT"));missing.forEach(s=>use(s.replace(/USDT$/,""),s));
-    if(!src)src="Hyperliquid";else if(missing.some(s=>got[s]!=null))src="Binance+HL"}catch(e){}}
+    if(!src)src="Hyperliquid";else if(missing.some(s=>got[s]!=null))src=src+"+HL"}catch(e){}}
   if(n){Object.assign(LIVE,got);const wanted=[...syms,...mints];marksN=wanted.filter(k=>got[k]!=null).length;marksSrc=src||marksSrc;marksAt=Date.now();liveFail=false;
    if(VIEW==="bitget"&&typeof paintBgLive==="function"){paintBgLive();paintLive()}else render()}
   else{liveFail=true;paintLive()}}
@@ -2576,7 +2583,8 @@ $("v-ideas")&&$("v-ideas").addEventListener("click",()=>{setView("ideas");fetchI
 if(typeof ideaBind==="function")ideaBind();
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#banner");if(b&&!e.target.closest("a"))b.classList.toggle("open")});
 load();
-setInterval(load,120000);
+setInterval(load,60000);
+setInterval(()=>{if(VIEW!=="bitget"&&bgKeyHex()&&typeof bgFetch==="function")bgFetch()},60000);
 setInterval(fetchMarks,5000);
 setInterval(()=>{if(wantsWallet())fetchWallet()},10000);
 setInterval(paintLive,1000);
