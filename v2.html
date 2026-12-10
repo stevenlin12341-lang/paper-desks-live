@@ -620,14 +620,14 @@ function topCards(d){
   const r=d.risk,j=d.journal,m=d.market||{};
   const b=m.btc,f=m.fng;
   const kk=(l,v)=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`;
-  const c1=`<div class="card"><h2>Equity Bitget (real) ${r&&!r.error?(r.killed?'<span class="badge b-paused">KILLED</span>':'<span class="badge b-live">'+E(r.mode)+'</span>'):''}</h2>
+  const c1=`<div class="card"><h2>Equity Bitget — bot saja ${r&&!r.error?(r.killed?'<span class="badge b-paused">KILLED</span>':'<span class="badge b-live">'+E(r.mode)+'</span>'):''}</h2>
   <div class="eq">${r&&!r.error?'$'+n(r.equity):NA} <span class="${r&&!r.error?(r.dd_vs_start_pct<0?'dn':'up'):''}" style="font-size:14px">${r&&!r.error?n(r.dd_vs_start_pct)+'%':''}</span></div>
   <div class="kpis k4">${kk('Modal awal',r&&!r.error?'$'+n(r.start_equity):NA)}${kk('Max drawdown',r&&!r.error?'<span class="dn">-'+n(r.max_dd_pct)+'%</span>':NA)}${kk('Garis kill',r&&!r.error?'$'+n(r.kill_line):NA)}${kk('Kill %',r&&!r.error?r.kill_pct+'%':NA)}</div>
-  <div class="sub kmini">Snapshot equity: ${r&&!r.error?E(r.equity_ts):NA}</div>${r&&!r.error?curve(r.curve,r.kill_line,r.start_equity):''}</div>`;
-  const c2=`<div class="card"><h2>Jurnal trade Bitget <span class="badge">${j&&!j.error?j.n+' trade':NA}</span></h2>
+  <div class="sub kmini">Snapshot equity bot: ${r&&!r.error?E(r.equity_ts):NA}${r&&!r.error&&r.account_equity!=null?' · '+E(r.account_label||'saldo akun (termasuk manual)')+' $'+n(r.account_equity):''}</div>${r&&!r.error?curve(r.curve,r.kill_line,r.start_equity):''}</div>`;
+  const c2=`<div class="card"><h2>Jurnal trade bot <span class="badge">${j&&!j.error?j.n+' trade':NA}</span></h2>
   <div class="eq">${j&&!j.error?usd(j.total):NA} <span class="mu" style="font-size:14px">total PnL</span></div>
   <div class="kpis k4">${kk('Menang',j&&!j.error?n(j.win_rate,1)+'%':NA)}${kk('Expectancy / trade',j&&!j.error?usd(j.expectancy):NA)}${kk('Rata-rata menang',j&&!j.error?usd(j.avg_win):NA)}${kk('Rata-rata kalah',j&&!j.error?usd(j.avg_loss):NA)}</div>
-  <div class="sub kmini">Loss beruntun maks ${j&&!j.error?j.max_loss_streak:NA} · sampel kecil, jangan disimpulkan terlalu jauh</div></div>`;
+  <div class="sub kmini">Loss beruntun maks ${j&&!j.error?j.max_loss_streak:NA} · sampel kecil, jangan disimpulkan terlalu jauh · manual/luar bot tidak dihitung</div></div>`;
   const c3=`<div class="card"><h2>Pasar BTC <span class="badge">${b?E(b.src):NA}</span></h2>
   <div class="eq">${b?'$'+n(b.price,0):NA} <span class="${b?(b.chg24h_pct>=0?'up':'dn'):''}" style="font-size:14px">${b?n(b.chg24h_pct)+'%':''}</span></div>
   <div class="kpis k4">${kk('Fear &amp; Greed',f?f.value:NA)}${kk('Status F&amp;G',f?E(f.label):NA)}${kk('High 24j',b&&b.high?'$'+n(b.high,0):NA)}${kk('Low 24j',b&&b.low?'$'+n(b.low,0):NA)}</div>
@@ -635,7 +635,7 @@ function topCards(d){
   document.getElementById('v2top').innerHTML=`<section><h3>Ringkasan</h3><div class="grid" style="margin-top:0">${c1}${c2}${c3}</div></section>`;
   const r2=r&&!r.error;
   document.getElementById('tot').innerHTML=r2?`$${n(r.equity)} <span class="${r.dd_vs_start_pct<0?'dn':'up'}" style="font-size:16px">${n(r.dd_vs_start_pct)}%</span>`:'—';
-  document.getElementById('totsub').textContent=r2?`equity Bitget · drawdown vs modal awal $${n(r.start_equity)}`:'data belum ada';
+  document.getElementById('totsub').textContent=r2?`equity bot saja · drawdown vs modal bot $${n(r.start_equity)}${r.account_equity!=null?' · saldo akun (termasuk manual) $'+n(r.account_equity):''}`:'data belum ada';
   document.getElementById('modeb').textContent=r2?'mode '+r.mode:'mode —';
 }
 function tabsInit(){
@@ -664,7 +664,7 @@ function curve(pts,kill,start){
 }
 function journal(j){
   const el=document.getElementById('s-journal');if(bad(j)||!j.n){el.innerHTML=err(j,'Jurnal trade Bitget');return}
-  let h=`<section data-view="jurnal"><h3>Jurnal trade Bitget</h3><div class="card"><div class="kpis">${kpi('Trade tertutup',j.n)}${kpi('Win rate',n(j.win_rate,1)+'%')}${kpi('Rata-rata menang',usd(j.avg_win))}${kpi('Rata-rata kalah',usd(j.avg_loss))}${kpi('Expectancy / trade',usd(j.expectancy))}${kpi('Total PnL',usd(j.total))}${kpi('Rasio menang/kalah',n(j.payoff))}${kpi('Loss beruntun (maks / sekarang)',j.max_loss_streak+' / '+j.current_loss_streak)}</div><div class="note">Sampel kecil (${j.n} trade), jangan disimpulkan terlalu jauh. Akun real, ukuran $6 margin.</div></div>`;
+  let h=`<section data-view="jurnal"><h3>Jurnal trade Bitget (bot saja, tanpa trade manual)</h3><div class="card"><div class="kpis">${kpi('Trade tertutup',j.n)}${kpi('Win rate',n(j.win_rate,1)+'%')}${kpi('Rata-rata menang',usd(j.avg_win))}${kpi('Rata-rata kalah',usd(j.avg_loss))}${kpi('Expectancy / trade',usd(j.expectancy))}${kpi('Total PnL',usd(j.total))}${kpi('Rasio menang/kalah',n(j.payoff))}${kpi('Loss beruntun (maks / sekarang)',j.max_loss_streak+' / '+j.current_loss_streak)}</div><div class="note">Sampel kecil (${j.n} trade), jangan disimpulkan terlalu jauh. Akun real, ukuran $6 margin.</div></div>`;
   h+=`<div class="note">PnL per alasan exit</div>`+tbl(['Alasan','n','Menang','Total $'],j.by_reason.map(b=>[E(b.reason),b.n,b.wins,usd(b.usd)]));
   h+=`<div class="note">Pelanggaran aturan (dari log bot)</div>`+(j.flags.length?j.flags.map(f=>`<div class="warn"><b>${E(f.type)}</b> · ${E(f.coin)} ${E(f.side)}${f.lev?' · '+f.lev+'x':''} · ${E(f.t)} WIB<br><span class="mu">${E(f.note)}</span></div>`).join(''):'<div class="card">Tidak ada pelanggaran terdeteksi.</div>');
   h+=`<div class="note">Semua trade (terbaru dulu). Tanda merah = melanggar aturan. "Entry tanpa SL" per trade: N/A, state tidak menyimpan SL; hanya orphan dari log yang terdeteksi.</div>`+tbl(['Koin','Sisi','Masuk','Keluar','PnL $','PnL %','Alasan','Waktu'],j.trades.map(t=>[E(t.a)+t.flags.map(f=>`<span class="flag">${E(f)}</span>`).join(''),E(t.side),n(t.e,4),n(t.p,4),usd(t.u),n(t.pc,2)+'%',E(t.r),E(t.entered)+' → '+E(t.exited)]));

@@ -1867,10 +1867,11 @@ function homeBitgetCard(){const unlocked=typeof bgKeyHex==="function"&&bgKeyHex(
   <div class="eq locked">Terkunci</div>
   <p class="sub" style="margin:0 0 4px">Masukkan PIN di tab Bitget untuk lihat saldo dan posisi.</p>
   ${homeGo("bitget","Buka Bitget")}</div>`;
- const B=BG_DATA,LT=bgLiveTotals(),eq=LT?LT.eq:+B.equity,st=+B.start_equity||eq,L=B.limits||{},mode=B.killed?"Mati":(B.mode||"—"),n=(B.positions||[]).length,pl=st?eq/st*100-100:0;
+ const B=BG_DATA,LT=bgLiveTotals(),eq=LT?LT.eq:+B.equity,st=+B.start_equity||eq,L=B.limits||{},mode=B.killed?"Mati":(B.mode||"—"),n=(B.positions||[]).length,pl=st?eq/st*100-100:0,BC=bgBotCalc(B);
  return`<div class="card home-card home-bitget"><h2>Bitget <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Uang asli</span></h2>
-  <div class="eq">${money(eq)} <span class="${cls(pl)}" style="font-size:13px">${pct(pl)}</span></div>
-  ${homeKpis([[esc(mode),"Status"],[n+" / "+(L.max_open??"—"),"Posisi"],[`<span class="${cls(LT&&LT.n?LT.tu:+B.upnl)}">${money(LT&&LT.n?LT.tu:+B.upnl)}</span>`,"P/L terbuka"],[money(+B.available),"Tersedia"]])}
+  <div class="eq">${money(BC?BC.eq:eq)} <span class="${cls(BC?BC.pl:pl)}" style="font-size:13px">${pct(BC?BC.pl:pl)}</span></div>
+  ${BC?`<p class="sub" style="margin:0 0 4px">Equity bot saja (ikut call Grok) · saldo akun (termasuk manual) ${money(BC.acct)}</p>`:""}
+  ${homeKpis([[esc(mode),"Status"],[n+" / "+(L.max_open??"—"),"Posisi"],[`<span class="${cls(BC?BC.tuB:(LT&&LT.n?LT.tu:+B.upnl))}">${money(BC?BC.tuB:(LT&&LT.n?LT.tu:+B.upnl))}</span>`,BC?"P/L terbuka bot":"P/L terbuka"],[money(+B.available),"Tersedia"]])}
   ${homeGo("bitget","Buka Bitget")}</div>`}
 function twxHomeCompact(){const U=(TWX&&TWX.updates)||[];if(!U.length)return twxHomeSection();
  const u=U[0],older=U.slice(1),mt=u.mtpi||{},lt=u.ltpi||{},rg=u.btc_regime||{};
@@ -2149,12 +2150,16 @@ function paintBgLive(){if(typeof VIEW!=="undefined"&&VIEW!=="bitget"||!BG_DATA)r
   const pl=card.querySelector(".pl");if(pl){const pctv=r.roe!=null?r.roe:r.pxPct;pl.className="pl "+cls(r.u);pl.innerHTML=`${money(r.u)}${pctv==null?"":" <span>"+pct(pctv)+"</span>"}`}
   if(typeof paintPosFace==="function")paintPosFace(card,r.mark,live!=null);
   else{const nowEl=card.querySelector("[data-pos-now],[data-bg-now]");if(nowEl)nowEl.innerHTML=`${px(r.mark)}${live!=null?' <span class="up">●</span>':''}`}});
- if($("otsum")&&pos.length)$("otsum").innerHTML=`P/L terbuka <b class="${cls(tu)}">${money(tu)}</b>`;
+ if($("otsum")&&pos.length){const BC0=bgBotCalc(BG_DATA);$("otsum").innerHTML=BC0?`P/L terbuka bot <b class="${cls(BC0.tuB)}">${money(BC0.tuB)}</b> · manual/luar bot <b class="${cls(BC0.tuM)}">${money(BC0.tuM)}</b> (tidak dihitung)`:`P/L terbuka <b class="${cls(tu)}">${money(tu)}</b>`}
  const B=BG_DATA,st=+B.start_equity||+B.equity,ds=+B.day_start_equity||+B.equity,up0=+B.upnl||0,eq0=+B.equity;
- const eq=nLive?eq0-up0+tu:eq0,pl=st?eq/st*100-100:0,daypl=ds?eq/ds*100-100:0;
- if($("tot"))$("tot").innerHTML=`${money(eq)} <span class="${cls(pl)}" style="font-size:16px">${pct(pl)}</span>`;
- const eqEl=document.querySelector("#desks [data-bg-eq]");if(eqEl)eqEl.innerHTML=`${money(eq)} <span class="${cls(pl)}" style="font-size:14px">${pct(pl)}</span>`;
- const upEl=document.querySelector("#desks [data-bg-upnl]");if(upEl){upEl.className="v "+cls(tu);upEl.textContent=money(tu)}
+ const eq=nLive?eq0-up0+tu:eq0,pl=st?eq/st*100-100:0,daypl=ds?eq/ds*100-100:0,BC=bgBotCalc(B);
+ if($("tot"))$("tot").innerHTML=BC?`${money(BC.eq)} <span class="${cls(BC.pl)}" style="font-size:16px">${pct(BC.pl)}</span>`:`${money(eq)} <span class="${cls(pl)}" style="font-size:16px">${pct(pl)}</span>`;
+ const eqEl=document.querySelector("#desks [data-bg-eq]");if(eqEl)eqEl.innerHTML=BC?`${money(BC.eq)} <span class="${cls(BC.pl)}" style="font-size:14px">${pct(BC.pl)}</span> <span class="sub" style="font-size:12px">equity bot saja</span>`:`${money(eq)} <span class="${cls(pl)}" style="font-size:14px">${pct(pl)}</span>`;
+ const upEl=document.querySelector("#desks [data-bg-upnl]");if(upEl){const tv=BC?BC.tuB:tu;upEl.className="v "+cls(tv);upEl.textContent=money(tv)}
+ if(BC){const a=document.querySelector("#desks [data-bg-acct]");if(a)a.textContent=money(BC.acct);
+  const m=document.querySelector("#desks [data-bg-manup]");if(m){m.className="v "+cls(BC.tuM);m.textContent=money(BC.tuM)}
+  const bp=document.querySelector("#desks [data-bg-botpl]");if(bp){bp.className="v "+cls(BC.rr+BC.tuB);bp.textContent=money(BC.rr+BC.tuB)}
+  const bd=document.querySelector("#desks [data-bg-botdd]");if(bd){bd.className="v "+cls(BC.dd);bd.textContent=pct(BC.dd)}}
  const dayEl=document.querySelector("#desks [data-bg-day]");if(dayEl){dayEl.className="v "+cls(daypl);dayEl.textContent=pct(daypl)}
  if(nLive&&typeof marksAt!=="undefined"){marksAt=Date.now();marksSrc="Bitget";marksN=nLive;liveFail=false;if(typeof paintLive==="function")paintLive()}
  try{window.__bgLive={ticks:BG_TICKS,n:nLive,src:"Bitget",at:Date.now(),syms:Object.assign({},BG_LIVE)}}catch(e){}}
@@ -2197,10 +2202,27 @@ function bgOpenCards(pos){let tu=0,tm=0;
     <div><span>Mode</span>${esc(p.mode||"—")}</div>
   </div>`;
   if(typeof simplePosCard==="function")return simplePosCard({a,sym:p.sym,side:p.side,lev:p.lev,u:r.u,pct:pctv,p:r.mark,e,sl:isNaN(sl)?null:sl,tp1:t.tp1,tp2:t.tp2,tp3:t.tp3,tp1_hit:p.tp1_done,tp2_hit:p.tp2_done,live:live!=null,detail,money,warn:bgManualWarn(p,sl)});
-  return`<div class="oc ${r.u>0?"pos":r.u<0?"neg":""}" data-a="${esc(a)}" data-sym="${esc(p.sym)}"><div class="t"><div>${coinLabel(a)}</div>${sideBadge(p.side,p.lev)}</div>
+  return`<div class="oc ${r.u>0?"pos":r.u<0?"neg":""}" data-a="${esc(a)}" data-sym="${esc(p.sym)}"><div class="t"><div>${coinLabel(a)}${p.manual?' <span class="badge" title="Tidak dihitung di statistik bot">manual/luar bot</span>':''}</div>${sideBadge(p.side,p.lev)}</div>
   <div class="pl ${cls(r.u)}">${money(r.u)} <span>${pctv==null?"":pct(pctv)}</span></div>
   <div class="pair"><div><span>Masuk</span><b>${px(e)}</b></div><div><span>Sekarang</span><b data-pos-now>${px(r.mark)}${live!=null?' <span class="up">●</span>':''}</b></div></div></div>`}).join(""):'<div class="it mu">Tidak ada posisi terbuka sekarang.</div>';
  return{html,tu,tm}}
+function bgBotCalc(B){const bo=B&&B.bot;if(!bo||bo.base==null)return null;let tuB=0,tuA=0,nLive=0;
+ (B.positions||[]).forEach(p=>{const live=bgLivePx(p.sym),mark=live!=null?live:(p.mark!=null?+p.mark:NaN),r=bgPnl(p,mark),u=isNaN(+r.u)?0:+r.u;tuA+=u;if(p.bot)tuB+=u;if(live!=null)nLive++});
+ const base=+bo.base,rr=+bo.realized_reset||0,up0B=+bo.unrealized||0,eqB=base+rr+(nLive?tuB:up0B),acct=nLive?(+B.equity)-(+B.upnl||0)+tuA:+B.equity,dd=base?eqB/base*100-100:0;
+ return{eq:eqB,pl:dd,dd,tuB,tuA,tuM:tuA-tuB,acct,base,rr,nLive}}
+function bgWr(x){return x&&x.win_rate!=null?(+x.win_rate).toFixed(1).replace(".",",")+"%":"—"}
+function bgBotCard(B,BC,L){const bo=B.bot,sr=bo.since_reset||{},al=bo.all_time||{};
+ return`<div class="eq" data-bg-eq>${money(BC.eq)} <span class="${cls(BC.pl)}" style="font-size:14px">${pct(BC.pl)}</span> <span class="sub" style="font-size:12px">equity bot saja</span></div>
+  <div class="kpis" style="grid-template-columns:repeat(2,1fr);max-width:520px">
+  <div class="kpi"><div class="v ${cls(BC.rr+BC.tuB)}" data-bg-botpl>${money(BC.rr+BC.tuB)}</div><div class="l">P/L bot sejak reset (${esc(bo.base_ts||"")})</div></div>
+  <div class="kpi"><div class="v ${cls(BC.dd)}" data-bg-botdd>${pct(BC.dd)}</div><div class="l">Drawdown bot (maks ${pct(bo.mdd_pct)}) · mati −${L.kill_dd_pct??40}%</div></div>
+  <div class="kpi"><div class="v">${bgWr(sr)}</div><div class="l">Win rate bot sejak reset (${sr.n||0} trade)</div></div>
+  <div class="kpi"><div class="v ${cls(al.pnl)}">${money(al.pnl)}</div><div class="l">PnL bot sejak awal (${al.n||0} trade, win ${bgWr(al)})</div></div>
+  <div class="kpi"><div class="v" data-bg-acct>${money(BC.acct)}</div><div class="l">Saldo akun (termasuk manual)</div></div>
+  <div class="kpi"><div class="v">${money(+B.available)}</div><div class="l">Tersedia</div></div>
+  <div class="kpi"><div class="v ${cls(BC.tuB)}" data-bg-upnl>${money(BC.tuB)}</div><div class="l">Belum dikunci (bot)</div></div>
+  <div class="kpi"><div class="v ${cls(BC.tuM)}" data-bg-manup>${money(BC.tuM)}</div><div class="l">Belum dikunci manual/luar bot (tidak dihitung)</div></div></div>
+  <div class="sub" style="margin-top:6px">${esc(B.bot_note||"")}</div>`}
 function bgMode(B){return B.killed?"Mati":(B.mode||"—")}
 function renderBitget(){const sec=$("bitgetsec");if(!sec)return;
  ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","ideasec","tpisec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
@@ -2216,28 +2238,28 @@ function renderBitget(){const sec=$("bitgetsec");if(!sec)return;
  ["ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=false});
  const B=BG_DATA,st=+B.start_equity||+B.equity,ds=+B.day_start_equity||+B.equity,mode=bgMode(B),L=B.limits||{},pos=B.positions||[];
  const cards=bgOpenCards(pos);let tu=cards.tu,nLive=pos.filter(p=>bgLivePx(p.sym)!=null).length,up0=+B.upnl||0,eq0=+B.equity;
- const eq=nLive?eq0-up0+tu:eq0,pl=st?eq/st*100-100:0,daypl=ds?eq/ds*100-100:0;
- $("tot").innerHTML=`${money(eq)} <span class="${cls(pl)}" style="font-size:16px">${pct(pl)}</span>`;
- $("totsub").textContent=`${mode} · modal ${money(st)} · hari ini ${pct(daypl)} · ${pos.length} posisi terbuka`;
+ const eq=nLive?eq0-up0+tu:eq0,pl=st?eq/st*100-100:0,daypl=ds?eq/ds*100-100:0,BC=bgBotCalc(B);
+ $("tot").innerHTML=BC?`${money(BC.eq)} <span class="${cls(BC.pl)}" style="font-size:16px">${pct(BC.pl)}</span>`:`${money(eq)} <span class="${cls(pl)}" style="font-size:16px">${pct(pl)}</span>`;
+ $("totsub").textContent=BC?`${mode} · equity bot saja · modal bot ${money(BC.base)} · saldo akun (termasuk manual) ${money(BC.acct)} · ${pos.length} posisi terbuka`:`${mode} · modal ${money(st)} · hari ini ${pct(daypl)} · ${pos.length} posisi terbuka`;
  if($("ottitle"))$("ottitle").innerHTML=`Posisi terbuka <span class="badge" id="otn">${pos.length}</span>`;
  if($("open"))$("open").innerHTML=cards.html;
- if($("otsum"))$("otsum").innerHTML=pos.length?`P/L terbuka <b class="${cls(tu)}">${money(tu)}</b>`:"";
+ if($("otsum"))$("otsum").innerHTML=pos.length?(BC?`P/L terbuka bot <b class="${cls(BC.tuB)}">${money(BC.tuB)}</b> · manual/luar bot <b class="${cls(BC.tuM)}">${money(BC.tuM)}</b> (tidak dihitung)`:`P/L terbuka <b class="${cls(tu)}">${money(tu)}</b>`):"";
  const curve=B.curve||B.equity_curve||[];
  if($("desktitle"))$("desktitle").textContent="Ringkasan";
  if($("desks"))$("desks").innerHTML=`<div class="card"><h2>Bitget <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Uang asli</span> <span class="badge ${mode==="ON"?"b-live":"b-paused"}">${esc(mode)}</span></h2>
-  <div class="eq" data-bg-eq>${money(eq)} <span class="${cls(pl)}" style="font-size:14px">${pct(pl)}</span></div>
+  ${BC?bgBotCard(B,BC,L):`<div class="eq" data-bg-eq>${money(eq)} <span class="${cls(pl)}" style="font-size:14px">${pct(pl)}</span></div>
   <div class="kpis" style="grid-template-columns:repeat(2,1fr);max-width:420px"><div class="kpi"><div class="v ${cls(tu)}" data-bg-upnl>${money(tu)}</div><div class="l">Belum dikunci</div></div>
   <div class="kpi"><div class="v">${money(+B.available)}</div><div class="l">Tersedia</div></div>
   <div class="kpi"><div class="v">${pos.length} / ${L.max_open??"—"}</div><div class="l">Posisi</div></div>
-  <div class="kpi"><div class="v ${cls(daypl)}" data-bg-day>${pct(daypl)}</div><div class="l">Hari ini</div></div></div>
-  ${typeof chart==="function"?chart(curve,st):""}
+  <div class="kpi"><div class="v ${cls(daypl)}" data-bg-day>${pct(daypl)}</div><div class="l">Hari ini</div></div></div>`}
+  ${typeof chart==="function"?(BC&&(B.bot.curve||[]).length>1?chart(B.bot.curve,BC.base):chart(curve,st)):""}
   ${typeof metodeBlock==="function"?metodeBlock(B.metode,{id:"det-metode-bitget",fmt:moneyR,title:"Metode: hasil per cara main",empty:"Belum ada transaksi Bitget yang ditutup."}):""}
-  <div class="sub" style="margin-top:8px">Margin $${L.margin_usd??6} · lev maks ${L.max_lev}x · cap SL ${L.sl_loss_cap_pct}% · mati −${L.kill_dd_pct}%. ${esc(B.updated||"")}${B.kill_reason?" · "+esc(B.kill_reason):""}</div>
+  <div class="sub" style="margin-top:8px">Margin $${L.margin_usd??6} · lev maks ${L.max_lev}x · cap SL ${L.sl_loss_cap_pct}% · mati −${L.kill_dd_pct}% (drawdown bot saja). ${esc(B.updated||"")}${B.kill_reason?" · "+esc(B.kill_reason):""}</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button type="button" class="home-go" onclick="bgControl('ON')">ON</button><button type="button" class="home-go" onclick="bgControl('PAUSE')">PAUSE</button><button type="button" class="home-go" style="color:var(--dn);border-color:var(--dn)" onclick="bgControl('STOP')">STOP</button><button type="button" class="home-go" onclick="bgLock()">Kunci lagi</button></div>
   <p class="sub" style="margin:8px 0 0">Tombol membuka GitHub; klik Submit. Atau ketik STOP di chat.</p></div>`;
- if($("cltitle"))$("cltitle").textContent="Transaksi yang sudah ditutup";
- const cl=B.closed||[];
- if($("closed"))$("closed").innerHTML=typeof closedTable==="function"?closedTable(cl,false):'<div class="empty">Belum ada transaksi yang ditutup.</div>';
+ if($("cltitle"))$("cltitle").textContent=BC?"Transaksi ditutup — bot saja":"Transaksi yang sudah ditutup";
+ const cl=B.closed||[],mc=B.manual_closed||[];
+ if($("closed"))$("closed").innerHTML=(typeof closedTable==="function"?closedTable(cl,false):'<div class="empty">Belum ada transaksi yang ditutup.</div>')+(BC&&mc.length&&typeof more==="function"&&typeof closedTable==="function"?more("det-bg-manual",`Manual / luar bot — tidak dihitung (${mc.length} trade, ${money(B.bot.manual.pnl)})`,closedTable(mc,false)):"");
  if($("righttitle"))$("righttitle").textContent="Aksi bot";
  if($("dtabs")){$("dtabs").style.display="none";$("dtabs").innerHTML=""}
  const acts=(B.actions||[]).map(a=>`<div class="it"><div class="h"><b>${esc(a.t)}</b> <span class="${a.ok?"up":"dn"}">${a.ok?"✓":"✗"}</span></div><div class="r">${esc(a.a)}${a.err?" — "+esc(a.err):""}</div></div>`).join("")||'<div class="it mu">Belum ada aksi.</div>';
