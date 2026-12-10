@@ -1,6 +1,6 @@
 {
  "ok": true,
- "updated": "10 Dec 2026, 13:09 WIB",
+ "updated": "10 Dec 2026, 13:55 WIB",
  "disclaimer": "Semua angka di tab ini data publik, bisa telat, dan bukan info orang dalam secara real-time. Bukan saran investasi. Filter institusi di tab ini hanya bayangan — tidak mengubah trade paper live sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.",
  "verdict": "NETRAL",
  "verdict_reason": "opsi: lebih banyak call (P/C 0.78) — belum cukup buat putusan. Hedge fund COT: hedge fund tetap net short BTC, hampir datar vs minggu lalu.",
@@ -601,143 +601,119 @@
   }
  },
  "premiums": {
-  "SOL": {
+  "BTC": {
    "ok": true,
-   "coinbase": 60.86,
-   "binance": 60.91,
-   "pct": -0.0821
+   "coinbase": 48754.4,
+   "binance": 48782.46,
+   "pct": -0.0575
   },
   "ETH": {
    "ok": true,
-   "coinbase": 1480.63,
-   "binance": 1481.39,
-   "pct": -0.0513
-  },
-  "XRP": {
-   "ok": true,
-   "coinbase": 0.8125,
-   "binance": 0.8128,
-   "pct": -0.0369
-  },
-  "BTC": {
-   "ok": true,
-   "coinbase": 48734.4,
-   "binance": 48755.19,
-   "pct": -0.0426
-  },
-  "BNB": {
-   "ok": true,
-   "coinbase": 450.01,
-   "binance": 449.81,
-   "pct": 0.0445
-  },
-  "ZEC": {
-   "ok": true,
-   "coinbase": 792.58,
-   "binance": 792.88,
-   "pct": -0.0378
-  },
-  "DOGE": {
-   "ok": true,
-   "coinbase": 0.04864,
-   "binance": 0.04865,
-   "pct": -0.0206
-  },
-  "SUI": {
-   "ok": true,
-   "coinbase": 0.5988,
-   "binance": 0.599,
-   "pct": -0.0334
+   "coinbase": 1484.95,
+   "binance": 1485.57,
+   "pct": -0.0417
   },
   "HYPE": {
    "ok": true,
-   "coinbase": 63.16,
-   "binance": 63.2,
-   "pct": -0.0633
+   "coinbase": 62.97,
+   "binance": 63.02,
+   "pct": -0.0793
+  },
+  "BNB": {
+   "ok": true,
+   "coinbase": 451.18,
+   "binance": 451.53,
+   "pct": -0.0775
+  },
+  "SOL": {
+   "ok": true,
+   "coinbase": 60.92,
+   "binance": 60.96,
+   "pct": -0.0656
+  },
+  "ZEC": {
+   "ok": true,
+   "coinbase": 794.33,
+   "binance": 794.5,
+   "pct": -0.0214
+  },
+  "XRP": {
+   "ok": true,
+   "coinbase": 0.8159,
+   "binance": 0.8164,
+   "pct": -0.0612
+  },
+  "DOGE": {
+   "ok": true,
+   "coinbase": 0.04896,
+   "binance": 0.04896,
+   "pct": 0.0
   },
   "LINK": {
    "ok": true,
-   "coinbase": 7.45,
-   "binance": 7.452,
-   "pct": -0.0268
+   "coinbase": 7.486,
+   "binance": 7.489,
+   "pct": -0.0401
+  },
+  "SUI": {
+   "ok": true,
+   "coinbase": 0.6036,
+   "binance": 0.6039,
+   "pct": -0.0497
   },
   "ADA": {
    "ok": true,
-   "coinbase": 0.12987,
-   "binance": 0.13,
-   "pct": -0.1
-  },
-  "XLM": {
-   "ok": true,
-   "coinbase": 0.122819,
-   "binance": 0.1229,
-   "pct": -0.0659
-  },
-  "AVAX": {
-   "ok": true,
-   "coinbase": 5.732,
-   "binance": 5.737,
-   "pct": -0.0872
-  },
-  "DOT": {
-   "ok": true,
-   "coinbase": 0.5428,
-   "binance": 0.543,
-   "pct": -0.0368
-  },
-  "UNI": {
-   "ok": true,
-   "coinbase": 3.8994,
-   "binance": 3.902,
-   "pct": -0.0666
-  },
-  "AAVE": {
-   "ok": true,
-   "coinbase": 93.04,
-   "binance": 93.1,
-   "pct": -0.0644
-  },
-  "LTC": {
-   "ok": true,
-   "coinbase": 35.99,
-   "binance": 35.99,
-   "pct": -0.0111
+   "coinbase": 0.13075,
+   "binance": 0.1307,
+   "pct": 0.0383
   },
   "APT": {
    "ok": true,
-   "coinbase": 0.3567,
-   "binance": 0.3562,
-   "pct": 0.1404
+   "coinbase": 0.3581,
+   "binance": 0.3586,
+   "pct": -0.1394
   },
-  "BCH": {
+  "AVAX": {
    "ok": true,
-   "coinbase": 186.17,
-   "binance": 186.1,
-   "pct": 0.0376
+   "coinbase": 5.765,
+   "binance": 5.768,
+   "pct": -0.052
   },
-  "OP": {
+  "LTC": {
    "ok": true,
-   "coinbase": 0.06237,
-   "binance": 0.0625,
-   "pct": -0.208
+   "coinbase": 36.2,
+   "binance": 36.22,
+   "pct": -0.0469
+  },
+  "DOT": {
+   "ok": true,
+   "coinbase": 0.5524,
+   "binance": 0.552,
+   "pct": 0.0725
   },
   "NEAR": {
    "ok": true,
-   "coinbase": 2.7789,
-   "binance": 2.78,
-   "pct": -0.0396
+   "coinbase": 2.8062,
+   "binance": 2.809,
+   "pct": -0.0997
   },
-  "ENA": {
+  "XLM": {
    "ok": true,
-   "coinbase": 0.10071,
-   "binance": 0.1007,
-   "pct": 0.0099
+   "coinbase": 0.123543,
+   "binance": 0.1236,
+   "pct": -0.0461
   },
-  "ARB": {
+  "UNI": {
    "ok": true,
-   "coinbase": 0.10356,
-   "binance": 0.1038,
-   "pct": -0.2312
+   "coinbase": 3.9283,
+   "binance": 3.931,
+   "pct": -0.0687
+  },
+  "BCH": {
+   "ok": true,
+   "coinbase": 187.29,
+   "binance": 187.5,
+   "pct": -0.112
   },
   "PEPE": {
    "ok": true,
@@ -745,200 +721,180 @@
    "binance": 4e-06,
    "pct": 0.0
   },
+  "OP": {
+   "ok": true,
+   "coinbase": 0.06331,
+   "binance": 0.0633,
+   "pct": 0.0158
+  },
+  "ARB": {
+   "ok": true,
+   "coinbase": 0.10392,
+   "binance": 0.1039,
+   "pct": 0.0192
+  },
+  "AAVE": {
+   "ok": true,
+   "coinbase": 93.21,
+   "binance": 93.28,
+   "pct": -0.075
+  },
+  "ENA": {
+   "ok": true,
+   "coinbase": 0.10068,
+   "binance": 0.1007,
+   "pct": -0.0199
+  },
+  "WIF": {
+   "ok": true,
+   "coinbase": 0.1166,
+   "binance": 0.1171,
+   "pct": -0.427
+  },
   "WLD": {
    "ok": true,
-   "coinbase": 0.2084,
-   "binance": 0.2084,
+   "coinbase": 0.2093,
+   "binance": 0.2094,
+   "pct": -0.0478
+  },
+  "TIA": {
+   "ok": true,
+   "coinbase": 0.2483,
+   "binance": 0.2502,
+   "pct": -0.7594
+  },
+  "FIL": {
+   "ok": true,
+   "coinbase": 0.4092,
+   "binance": 0.4092,
    "pct": 0.0
   },
   "ATOM": {
    "ok": true,
-   "coinbase": 1.0196,
-   "binance": 1.021,
-   "pct": -0.1371
-  },
-  "FIL": {
-   "ok": true,
-   "coinbase": 0.4045,
-   "binance": 0.4045,
-   "pct": 0.0
-  },
-  "TIA": {
-   "ok": true,
-   "coinbase": 0.2484,
-   "binance": 0.2486,
-   "pct": -0.0805
-  },
-  "INJ": {
-   "ok": true,
-   "coinbase": 5.244,
-   "binance": 5.248,
-   "pct": -0.0762
+   "coinbase": 1.0245,
+   "binance": 1.023,
+   "pct": 0.1466
   },
   "ETC": {
    "ok": true,
-   "coinbase": 4.689,
-   "binance": 4.69,
-   "pct": -0.0213
-  },
-  "WIF": {
-   "ok": true,
-   "coinbase": 0.11761,
-   "binance": 0.1176,
-   "pct": 0.0085
+   "coinbase": 4.723,
+   "binance": 4.72,
+   "pct": 0.0636
   },
   "ONDO": {
    "ok": true,
-   "coinbase": 0.23048,
-   "binance": 0.2307,
-   "pct": -0.0954
+   "coinbase": 0.23148,
+   "binance": 0.2316,
+   "pct": -0.0518
+  },
+  "INJ": {
+   "ok": true,
+   "coinbase": 5.324,
+   "binance": 5.329,
+   "pct": -0.0938
   },
   "SEI": {
    "ok": true,
-   "coinbase": 0.03116,
-   "binance": 0.03116,
-   "pct": 0.0
+   "coinbase": 0.03123,
+   "binance": 0.03127,
+   "pct": -0.1279
   }
  },
  "options": {
   "BTC": {
    "ok": true,
    "pc_oi": 0.783,
-   "pc_vol": 0.76,
-   "call_oi": 274059.2,
-   "put_oi": 214576.4,
-   "call_vol": 27155.0,
-   "put_vol": 20646.0,
-   "spot": 48735.28,
+   "pc_vol": 0.768,
+   "call_oi": 274063.7,
+   "put_oi": 214572.0,
+   "call_vol": 27490.8,
+   "put_vol": 21125.9,
+   "spot": 48759.35,
    "max_pain": {
     "expiry": "25DEC26",
     "expiry_label": "25 Des 2026",
     "strike": 64000,
-    "spot": 48735.28
+    "spot": 48759.35
    },
    "blocks": [
     {
-     "t": "10 Dec 2026, 10:02 WIB",
+     "t": "10 Dec 2026, 13:27 WIB",
      "side": "sell",
-     "type": "put",
-     "strike": 48000,
-     "expiry": "26FEB27",
-     "expiry_label": "26 Feb 2027",
+     "type": "call",
+     "strike": 53000,
+     "expiry": "18DEC26",
+     "expiry_label": "18 Des 2026",
      "size_btc": 100.0,
-     "notional_usd": 4894445.0,
-     "instrument": "BTC-26FEB27-48000-P"
+     "notional_usd": 4871791.0,
+     "instrument": "BTC-18DEC26-53000-C"
     },
     {
-     "t": "10 Dec 2026, 10:02 WIB",
-     "side": "buy",
-     "type": "put",
-     "strike": 48000,
-     "expiry": "26MAR27",
-     "expiry_label": "26 Mar 2027",
+     "t": "10 Dec 2026, 13:20 WIB",
+     "side": "sell",
+     "type": "call",
+     "strike": 52000,
+     "expiry": "18DEC26",
+     "expiry_label": "18 Des 2026",
      "size_btc": 100.0,
-     "notional_usd": 4894445.0,
-     "instrument": "BTC-26MAR27-48000-P"
+     "notional_usd": 4875414.0,
+     "instrument": "BTC-18DEC26-52000-C"
     },
     {
-     "t": "10 Dec 2026, 09:58 WIB",
-     "side": "sell",
-     "type": "put",
-     "strike": 47500,
-     "expiry": "10DEC26",
-     "expiry_label": "10 Des 2026",
-     "size_btc": 30.0,
-     "notional_usd": 1467407.0,
-     "instrument": "BTC-10DEC26-47500-P"
-    },
-    {
-     "t": "10 Dec 2026, 10:41 WIB",
+     "t": "10 Dec 2026, 13:27 WIB",
      "side": "buy",
-     "type": "call",
-     "strike": 50500,
-     "expiry": "11DEC26",
-     "expiry_label": "11 Des 2026",
-     "size_btc": 25.0,
-     "notional_usd": 1224494.0,
-     "instrument": "BTC-11DEC26-50500-C"
+     "type": "put",
+     "strike": 44000,
+     "expiry": "29JAN27",
+     "expiry_label": "29 Jan 2027",
+     "size_btc": 50.0,
+     "notional_usd": 2435896.0,
+     "instrument": "BTC-29JAN27-44000-P"
     },
     {
-     "t": "10 Dec 2026, 10:19 WIB",
-     "side": "sell",
-     "type": "call",
-     "strike": 49000,
-     "expiry": "18DEC26",
-     "expiry_label": "18 Des 2026",
-     "size_btc": 25.0,
-     "notional_usd": 1223516.0,
-     "instrument": "BTC-18DEC26-49000-C"
-    },
-    {
-     "t": "10 Dec 2026, 10:19 WIB",
+     "t": "10 Dec 2026, 13:20 WIB",
      "side": "buy",
-     "type": "call",
-     "strike": 54000,
-     "expiry": "18DEC26",
-     "expiry_label": "18 Des 2026",
-     "size_btc": 25.0,
-     "notional_usd": 1223516.0,
-     "instrument": "BTC-18DEC26-54000-C"
-    },
-    {
-     "t": "10 Dec 2026, 10:19 WIB",
-     "side": "sell",
      "type": "put",
-     "strike": 47000,
-     "expiry": "18DEC26",
-     "expiry_label": "18 Des 2026",
-     "size_btc": 25.0,
-     "notional_usd": 1223516.0,
-     "instrument": "BTC-18DEC26-47000-P"
-    },
-    {
-     "t": "10 Dec 2026, 10:19 WIB",
-     "side": "sell",
-     "type": "put",
-     "strike": 42000,
-     "expiry": "11DEC26",
-     "expiry_label": "11 Des 2026",
-     "size_btc": 25.0,
-     "notional_usd": 1223516.0,
-     "instrument": "BTC-11DEC26-42000-P"
+     "strike": 43000,
+     "expiry": "29JAN27",
+     "expiry_label": "29 Jan 2027",
+     "size_btc": 50.0,
+     "notional_usd": 2437707.0,
+     "instrument": "BTC-29JAN27-43000-P"
     }
    ],
    "block_min_btc": 25
   },
   "ETH": {
    "ok": true,
-   "pc_oi": 0.603,
-   "pc_vol": 1.168,
-   "call_oi": 1163576.0,
-   "put_oi": 701194.0,
-   "call_vol": 81311.0,
-   "put_vol": 94952.0,
-   "spot": 1480.62,
+   "pc_oi": 0.602,
+   "pc_vol": 1.157,
+   "call_oi": 1163999.0,
+   "put_oi": 701202.0,
+   "call_vol": 81248.0,
+   "put_vol": 94027.0,
+   "spot": 1484.78,
    "max_pain": {
     "expiry": "25DEC26",
     "expiry_label": "25 Des 2026",
     "strike": 1900,
-    "spot": 1480.62
+    "spot": 1484.78
    },
    "blocks": []
   },
   "SOL": {
    "ok": true,
-   "pc_oi": 0.529,
-   "pc_vol": 0.49,
-   "call_oi": 798190.0,
-   "put_oi": 422630.0,
-   "call_vol": 22610.0,
-   "put_vol": 11070.0,
-   "spot": 60.87,
+   "pc_oi": 0.531,
+   "pc_vol": 0.541,
+   "call_oi": 798210.0,
+   "put_oi": 423480.0,
+   "call_vol": 22480.0,
+   "put_vol": 12170.0,
+   "spot": 60.91,
    "max_pain": {
     "expiry": "25DEC26",
     "expiry_label": "25 Des 2026",
     "strike": 84,
-    "spot": 60.87
+    "spot": 60.91
    },
    "blocks": [],
    "quoted": "USDC"
@@ -949,32 +905,32 @@
    "pc_vol": 0.0,
    "call_oi": 7253000.0,
    "put_oi": 2960000.0,
-   "call_vol": 71000.0,
+   "call_vol": 70000.0,
    "put_vol": 0.0,
-   "spot": 0.81,
+   "spot": 0.82,
    "max_pain": {
     "expiry": "25DEC26",
     "expiry_label": "25 Des 2026",
     "strike": 1,
-    "spot": 0.81
+    "spot": 0.82
    },
    "blocks": [],
    "quoted": "USDC"
   },
   "HYPE": {
    "ok": true,
-   "pc_oi": 1.071,
-   "pc_vol": 0.487,
-   "call_oi": 316540.0,
-   "put_oi": 339030.0,
-   "call_vol": 25690.0,
-   "put_vol": 12500.0,
-   "spot": 63.16,
+   "pc_oi": 1.072,
+   "pc_vol": 0.509,
+   "call_oi": 316330.0,
+   "put_oi": 339100.0,
+   "call_vol": 24690.0,
+   "put_vol": 12570.0,
+   "spot": 62.96,
    "max_pain": {
     "expiry": "25DEC26",
     "expiry_label": "25 Des 2026",
     "strike": 72,
-    "spot": 63.16
+    "spot": 62.96
    },
    "blocks": [],
    "quoted": "USDC"
@@ -982,17 +938,17 @@
   "AVAX": {
    "ok": true,
    "pc_oi": 0.948,
-   "pc_vol": 0.472,
+   "pc_vol": 0.526,
    "call_oi": 752700.0,
    "put_oi": 713400.0,
-   "call_vol": 19300.0,
+   "call_vol": 17300.0,
    "put_vol": 9100.0,
-   "spot": 5.73,
+   "spot": 5.77,
    "max_pain": {
     "expiry": "25DEC26",
     "expiry_label": "25 Des 2026",
     "strike": 8,
-    "spot": 5.73
+    "spot": 5.77
    },
    "blocks": [],
    "quoted": "USDC"
@@ -1629,9 +1585,9 @@
    "etf_total": 177.1,
    "etf_date": "09 Dec 2026",
    "etf_sum5": -442.0,
-   "premium": -0.0426,
+   "premium": -0.0575,
    "pc_oi": 0.783,
-   "pc_vol": 0.76
+   "pc_vol": 0.768
   },
   {
    "ticker": "ETH",
@@ -1645,14 +1601,14 @@
    "etf_total": 6.1,
    "etf_date": "09 Dec 2026",
    "etf_sum5": -263.1,
-   "premium": -0.0513,
-   "pc_oi": 0.603,
-   "pc_vol": 1.168
+   "premium": -0.0417,
+   "pc_oi": 0.602,
+   "pc_vol": 1.157
   },
   {
    "ticker": "BNB",
    "verdict": "NETRAL",
-   "reason": "Coinbase sedikit lebih mahal +0.04% (vs BTC −0.04%) — belum cukup buat putusan.",
+   "reason": "premium Coinbase hampir datar (−0.08% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1661,7 +1617,7 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": 0.0445,
+   "premium": -0.0775,
    "pc_oi": null,
    "pc_vol": null
   },
@@ -1677,7 +1633,7 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0369,
+   "premium": -0.0612,
    "pc_oi": 0.408,
    "pc_vol": 0.0
   },
@@ -1693,14 +1649,14 @@
    "etf_total": -9.4,
    "etf_date": "09 Dec 2026",
    "etf_sum5": -21.4,
-   "premium": -0.0821,
-   "pc_oi": 0.529,
-   "pc_vol": 0.49
+   "premium": -0.0656,
+   "pc_oi": 0.531,
+   "pc_vol": 0.541
   },
   {
    "ticker": "HYPE",
    "verdict": "NETRAL",
-   "reason": "opsi: volume call unggul (0.49) — belum cukup buat putusan.",
+   "reason": "opsi: volume call unggul (0.51) — belum cukup buat putusan.",
    "has": {
     "etf": false,
     "premium": true,
@@ -1709,14 +1665,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0633,
-   "pc_oi": 1.071,
-   "pc_vol": 0.487
+   "premium": -0.0793,
+   "pc_oi": 1.072,
+   "pc_vol": 0.509
   },
   {
    "ticker": "ZEC",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.04% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.02% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1725,14 +1681,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0378,
+   "premium": -0.0214,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "DOGE",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.02% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (+0.00% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1741,14 +1697,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0206,
+   "premium": 0.0,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "LINK",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.03% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.04% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1757,14 +1713,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0268,
+   "premium": -0.0401,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "ADA",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.10% (vs BTC −0.04%))",
+   "reason": "Coinbase sedikit lebih mahal +0.04% (vs BTC −0.06%) — belum cukup buat putusan.",
    "has": {
     "etf": false,
     "premium": true,
@@ -1773,14 +1729,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.1,
+   "premium": 0.0383,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "XLM",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.07% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.05% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1789,14 +1745,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0659,
+   "premium": -0.0461,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "AVAX",
    "verdict": "NETRAL",
-   "reason": "opsi: volume call unggul (0.47) — belum cukup buat putusan.",
+   "reason": "opsi: volume call unggul (0.53) — belum cukup buat putusan.",
    "has": {
     "etf": false,
     "premium": true,
@@ -1805,14 +1761,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0872,
+   "premium": -0.052,
    "pc_oi": 0.948,
-   "pc_vol": 0.472
+   "pc_vol": 0.526
   },
   {
    "ticker": "SUI",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.03% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.05% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1821,14 +1777,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0334,
+   "premium": -0.0497,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "LTC",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.01% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.05% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1837,14 +1793,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0111,
+   "premium": -0.0469,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "BCH",
    "verdict": "NETRAL",
-   "reason": "Coinbase sedikit lebih mahal +0.04% (vs BTC −0.04%) — belum cukup buat putusan.",
+   "reason": "premium Coinbase hampir datar (−0.11% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1853,14 +1809,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": 0.0376,
+   "premium": -0.112,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "DOT",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.04% (vs BTC −0.04%))",
+   "reason": "Coinbase sedikit lebih mahal +0.07% (vs BTC −0.06%) — belum cukup buat putusan.",
    "has": {
     "etf": false,
     "premium": true,
@@ -1869,14 +1825,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0368,
+   "premium": 0.0725,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "NEAR",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.04% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.10% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1885,14 +1841,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0396,
+   "premium": -0.0997,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "APT",
-   "verdict": "BULLISH",
-   "reason": "Coinbase lebih mahal +0.14% (vs BTC −0.04%).",
+   "verdict": "NETRAL",
+   "reason": "Coinbase sedikit lebih murah −0.14% (vs BTC −0.06%) — belum cukup buat putusan.",
    "has": {
     "etf": false,
     "premium": true,
@@ -1901,14 +1857,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": 0.1404,
+   "premium": -0.1394,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "ARB",
-   "verdict": "BEARISH",
-   "reason": "Coinbase lebih murah −0.23% (vs BTC −0.04%).",
+   "verdict": "NETRAL",
+   "reason": "premium Coinbase hampir datar (+0.02% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1917,14 +1873,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.2312,
+   "premium": 0.0192,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "OP",
-   "verdict": "BEARISH",
-   "reason": "Coinbase lebih murah −0.21% (vs BTC −0.04%).",
+   "verdict": "NETRAL",
+   "reason": "premium Coinbase hampir datar (+0.02% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1933,14 +1889,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.208,
+   "premium": 0.0158,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "UNI",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.07% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.07% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1949,14 +1905,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0666,
+   "premium": -0.0687,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "AAVE",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.06% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.07% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1965,14 +1921,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0644,
+   "premium": -0.075,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "PEPE",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (+0.00% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (+0.00% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -1987,8 +1943,8 @@
   },
   {
    "ticker": "WIF",
-   "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (+0.01% (vs BTC −0.04%))",
+   "verdict": "BEARISH",
+   "reason": "Coinbase lebih murah −0.43% (vs BTC −0.06%).",
    "has": {
     "etf": false,
     "premium": true,
@@ -1997,14 +1953,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": 0.0085,
+   "premium": -0.427,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "ENA",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (+0.01% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.02% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -2013,14 +1969,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": 0.0099,
+   "premium": -0.0199,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "WLD",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (+0.00% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.05% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -2029,14 +1985,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": 0.0,
+   "premium": -0.0478,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "FIL",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (+0.00% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (+0.00% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -2051,8 +2007,8 @@
   },
   {
    "ticker": "ATOM",
-   "verdict": "NETRAL",
-   "reason": "Coinbase sedikit lebih murah −0.14% (vs BTC −0.04%) — belum cukup buat putusan.",
+   "verdict": "BULLISH",
+   "reason": "Coinbase lebih mahal +0.15% (vs BTC −0.06%).",
    "has": {
     "etf": false,
     "premium": true,
@@ -2061,14 +2017,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.1371,
+   "premium": 0.1466,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "ETC",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.02% (vs BTC −0.04%))",
+   "reason": "Coinbase sedikit lebih mahal +0.06% (vs BTC −0.06%) — belum cukup buat putusan.",
    "has": {
     "etf": false,
     "premium": true,
@@ -2077,14 +2033,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0213,
+   "premium": 0.0636,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "INJ",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.08% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.09% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -2093,14 +2049,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0762,
+   "premium": -0.0938,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "TIA",
-   "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.08% (vs BTC −0.04%))",
+   "verdict": "BEARISH",
+   "reason": "Coinbase lebih murah −0.76% (vs BTC −0.06%).",
    "has": {
     "etf": false,
     "premium": true,
@@ -2109,14 +2065,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0805,
+   "premium": -0.7594,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "SEI",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (+0.00% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.13% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -2125,14 +2081,14 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": 0.0,
+   "premium": -0.1279,
    "pc_oi": null,
    "pc_vol": null
   },
   {
    "ticker": "ONDO",
    "verdict": "NETRAL",
-   "reason": "premium Coinbase hampir datar (−0.10% (vs BTC −0.04%))",
+   "reason": "premium Coinbase hampir datar (−0.05% (vs BTC −0.06%))",
    "has": {
     "etf": false,
     "premium": true,
@@ -2141,7 +2097,7 @@
    "etf_total": null,
    "etf_date": null,
    "etf_sum5": null,
-   "premium": -0.0954,
+   "premium": -0.0518,
    "pc_oi": null,
    "pc_vol": null
   }
@@ -2452,113 +2408,69 @@
  },
  "premium": {
   "ok": true,
-  "coinbase": 48734.4,
-  "binance": 48755.19,
-  "pct": -0.0426
+  "coinbase": 48754.4,
+  "binance": 48782.46,
+  "pct": -0.0575
  },
  "deribit": {
   "ok": true,
   "pc_oi": 0.783,
-  "pc_vol": 0.76,
-  "call_oi": 274059.2,
-  "put_oi": 214576.4,
-  "call_vol": 27155.0,
-  "put_vol": 20646.0,
-  "spot": 48735.28,
+  "pc_vol": 0.768,
+  "call_oi": 274063.7,
+  "put_oi": 214572.0,
+  "call_vol": 27490.8,
+  "put_vol": 21125.9,
+  "spot": 48759.35,
   "max_pain": {
    "expiry": "25DEC26",
    "expiry_label": "25 Des 2026",
    "strike": 64000,
-   "spot": 48735.28
+   "spot": 48759.35
   },
   "blocks": [
    {
-    "t": "10 Dec 2026, 10:02 WIB",
+    "t": "10 Dec 2026, 13:27 WIB",
     "side": "sell",
-    "type": "put",
-    "strike": 48000,
-    "expiry": "26FEB27",
-    "expiry_label": "26 Feb 2027",
+    "type": "call",
+    "strike": 53000,
+    "expiry": "18DEC26",
+    "expiry_label": "18 Des 2026",
     "size_btc": 100.0,
-    "notional_usd": 4894445.0,
-    "instrument": "BTC-26FEB27-48000-P"
+    "notional_usd": 4871791.0,
+    "instrument": "BTC-18DEC26-53000-C"
    },
    {
-    "t": "10 Dec 2026, 10:02 WIB",
-    "side": "buy",
-    "type": "put",
-    "strike": 48000,
-    "expiry": "26MAR27",
-    "expiry_label": "26 Mar 2027",
+    "t": "10 Dec 2026, 13:20 WIB",
+    "side": "sell",
+    "type": "call",
+    "strike": 52000,
+    "expiry": "18DEC26",
+    "expiry_label": "18 Des 2026",
     "size_btc": 100.0,
-    "notional_usd": 4894445.0,
-    "instrument": "BTC-26MAR27-48000-P"
+    "notional_usd": 4875414.0,
+    "instrument": "BTC-18DEC26-52000-C"
    },
    {
-    "t": "10 Dec 2026, 09:58 WIB",
-    "side": "sell",
-    "type": "put",
-    "strike": 47500,
-    "expiry": "10DEC26",
-    "expiry_label": "10 Des 2026",
-    "size_btc": 30.0,
-    "notional_usd": 1467407.0,
-    "instrument": "BTC-10DEC26-47500-P"
-   },
-   {
-    "t": "10 Dec 2026, 10:41 WIB",
+    "t": "10 Dec 2026, 13:27 WIB",
     "side": "buy",
-    "type": "call",
-    "strike": 50500,
-    "expiry": "11DEC26",
-    "expiry_label": "11 Des 2026",
-    "size_btc": 25.0,
-    "notional_usd": 1224494.0,
-    "instrument": "BTC-11DEC26-50500-C"
+    "type": "put",
+    "strike": 44000,
+    "expiry": "29JAN27",
+    "expiry_label": "29 Jan 2027",
+    "size_btc": 50.0,
+    "notional_usd": 2435896.0,
+    "instrument": "BTC-29JAN27-44000-P"
    },
    {
-    "t": "10 Dec 2026, 10:19 WIB",
-    "side": "sell",
-    "type": "call",
-    "strike": 49000,
-    "expiry": "18DEC26",
-    "expiry_label": "18 Des 2026",
-    "size_btc": 25.0,
-    "notional_usd": 1223516.0,
-    "instrument": "BTC-18DEC26-49000-C"
-   },
-   {
-    "t": "10 Dec 2026, 10:19 WIB",
+    "t": "10 Dec 2026, 13:20 WIB",
     "side": "buy",
-    "type": "call",
-    "strike": 54000,
-    "expiry": "18DEC26",
-    "expiry_label": "18 Des 2026",
-    "size_btc": 25.0,
-    "notional_usd": 1223516.0,
-    "instrument": "BTC-18DEC26-54000-C"
-   },
-   {
-    "t": "10 Dec 2026, 10:19 WIB",
-    "side": "sell",
     "type": "put",
-    "strike": 47000,
-    "expiry": "18DEC26",
-    "expiry_label": "18 Des 2026",
-    "size_btc": 25.0,
-    "notional_usd": 1223516.0,
-    "instrument": "BTC-18DEC26-47000-P"
-   },
-   {
-    "t": "10 Dec 2026, 10:19 WIB",
-    "side": "sell",
-    "type": "put",
-    "strike": 42000,
-    "expiry": "11DEC26",
-    "expiry_label": "11 Des 2026",
-    "size_btc": 25.0,
-    "notional_usd": 1223516.0,
-    "instrument": "BTC-11DEC26-42000-P"
+    "strike": 43000,
+    "expiry": "29JAN27",
+    "expiry_label": "29 Jan 2027",
+    "size_btc": 50.0,
+    "notional_usd": 2437707.0,
+    "instrument": "BTC-29JAN27-43000-P"
    }
   ],
   "block_min_btc": 25
