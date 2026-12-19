@@ -604,18 +604,38 @@ footer{font-size:11px}
 .wl-st.valid{color:#93c5fd;border-color:#1e3a8a;background:#0f1f3a}
 .wl-st.over{color:#fcd34d;border-color:#5a4410;background:#2e230c}
 .wl-h{font-size:13px;font-weight:600;margin:16px 0 8px}
+/* Sesi Pasar (Beranda) */
+.sn-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.sn-col{border:1px solid var(--line);border-radius:10px;padding:10px;background:#0b0e14;min-width:0}
+.sn-h{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px}
+.sn-h b{font-size:14px}
+.sn-c{font-size:12px;margin-top:4px;line-height:1.4}
+.sn-t{font-size:12px;font-weight:600;margin-top:8px;color:var(--mu)}
+.sn-list{list-style:none;margin:4px 0 0;padding:0}
+.sn-list li{padding:5px 0;border-top:1px solid var(--line);font-size:12px;line-height:1.35}
+.sn-list li:first-child{border-top:0}
+.sn-list a{color:var(--tx);text-decoration:none}
+.sn-list a:hover{text-decoration:underline}
+.sn-list .sub{display:block;font-size:11px;margin-top:2px}
+/* TPI sederhana */
+.tp-big{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tp-badge{font-size:26px;font-weight:800;padding:6px 14px;border-radius:12px;border:1px solid var(--line)}
+.tp-row{display:grid;grid-template-columns:minmax(120px,170px) 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.tp-bar{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#ef4444,#f59e0b,#22c55e);opacity:.9}
+.tp-bar i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;transform:translateX(-2px)}
+.tp-mean{grid-column:1/-1;color:var(--mu);font-size:12px;margin-top:-4px}
+.tp-take{margin-top:12px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0e14;font-size:13px;line-height:1.45}
+@media(max-width:560px){.tp-row{grid-template-columns:1fr auto}.tp-bar{grid-column:1/-1}}
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
 
 <nav class="views" id="views" aria-label="Tampilan">
  <button type="button" id="v-home" class="on">Beranda</button>
+ <button type="button" id="v-watchlist">Watchlist</button>
  <button type="button" id="v-paper">Paper</button>
  <button type="button" id="v-dca">Cicilan BTC</button>
  <button type="button" id="v-bitget">🔐 Bitget</button>
  <button type="button" id="v-tpi">TPI</button>
- <button type="button" id="v-ideas">Coin Suggestion</button>
- <button type="button" id="v-watchlist">Watchlist</button>
- <button type="button" id="v-meme" hidden>Memecoin</button>
  <button type="button" id="v-real" hidden>Target $37</button>
  <button type="button" id="v-signals" hidden>Semua sinyal</button>
  <button type="button" id="v-steven" hidden>Dompet Steven</button>
@@ -645,33 +665,7 @@ footer{font-size:11px}
 <section id="memesec" hidden></section>
 <section id="bitgetsec" hidden></section>
 <section id="tpisec" hidden></section>
-<section id="ideasec" hidden>
-<p class="note">Isi ide, lalu tekan <b>Simpan online</b>. Tidak perlu PIN. Ide tersimpan bisa dilihat dari perangkat lain. Grok yang akan menulis SUPPORT / REBUT / NEUTRAL di kartunya setelah mereview. Kalau SUPPORT, ide hanya masuk watchlist kalau Steven setuju dulu — watchlist bisa auto-entry uang real. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.</p>
-<div class="tabs" id="idea-authors" role="tablist" aria-label="Penulis ide">
- <button type="button" id="idea-steven" class="on">Steven</button>
- <button type="button" id="idea-russel">Russel</button>
-</div>
-<div class="card" id="ideformcard">
- <h2>Ide baru</h2>
- <form id="ideaform" class="idea-form">
-  <label>Pair<input id="ideapair" name="pair" placeholder="HYPEUSDT" autocomplete="off" required maxlength="20"></label>
-  <label>Arah<select id="ideaside" name="side"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select></label>
-  <label>Entry (opsional)<input id="ideaentry" name="entry" inputmode="decimal" placeholder="64.0"></label>
-  <label>SL (opsional)<input id="ideasl" name="sl" inputmode="decimal" placeholder="58.7"></label>
-  <label>TP (opsional)<input id="ideatp" name="tp" inputmode="decimal" placeholder="75.3"></label>
-  <label>Timeframe<select id="ideatf" name="timeframe"><option value="15m">15m</option><option value="1h">1h</option><option value="4h" selected>4h</option><option value="1D">1D</option><option value="1W">1W</option></select></label>
-  <label class="full">Thesis / conviksi<textarea id="ideathesis" name="thesis" maxlength="2000" placeholder="Kenapa long/short, zona, invalidation, yang kamu lihat di chart…"></textarea></label>
-  <label class="full">Chart (opsional)<input id="ideachart" name="chart" type="file" accept="image/*"><img id="ideaprev" class="idea-prev" alt="Pratinjau chart"></label>
-  <p class="idea-msg" id="ideaoffnote" hidden>Penyimpanan online belum aktif.</p>
-  <div class="full idea-actions">
-   <button type="submit" class="idea-btn" id="ideaonline" disabled>Simpan online</button>
-   <span class="idea-msg" id="ideamsg"></span>
-  </div>
- </form>
-</div>
-<h3>Ide tersimpan</h3>
-<div id="ideapub" class="idea-list"></div>
-</section>
+
 <section id="watchlistsec" hidden></section>
 <footer id="foot">Simulasi, bukan uang sungguhan. Tidak ada kunci, tidak ada order dari halaman ini.</footer>
 </div>
@@ -686,9 +680,10 @@ let D=null,TWX=null,OWN=null,LIVE={},HLMIDS={},WALLET_LIVE=null,WALLETS_LIVE={},
 let marksAt=0,walletAt=0,marksSrc="",marksN=0,liveFail=false,marksBusy=false,walletBusy=false;
 let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi","ideas","watchlist"];
   let q=(new URLSearchParams(location.search).get("tab")||"").toLowerCase();if(q==="institusi")q="tpi";
+  if(q==="ideas"||q==="meme")q="home";
   if(ok.indexOf(q)>=0){localStorage.setItem("deskHomeV1","1");localStorage.setItem("deskView",q);return q}
   if(!localStorage.getItem("deskHomeV1")){localStorage.setItem("deskHomeV1","1");return"home"}
-  let v=localStorage.getItem("deskView");if(v==="institusi")v="tpi";return ok.indexOf(v)>=0?v:"home"}catch(e){return"home"}})();
+  let v=localStorage.getItem("deskView");if(v==="institusi")v="tpi";if(v==="ideas"||v==="meme")v="home";return ok.indexOf(v)>=0?v:"home"}catch(e){return"home"}})();
 if(!SHOW_HL_WALLETS&&(VIEW==="steven"||VIEW==="russel"))VIEW="home";
 const isWalletView=()=>VIEW==="steven"||VIEW==="russel";
 const walletViewName=()=>VIEW==="steven"?"Steven":VIEW==="russel"?"Russel":"";
@@ -1982,7 +1977,7 @@ function ownHomeCard(){const O=OWN;if(!O||!(O.mtpi||O.ltpi))return"";
   <div class="sk-verdict-sub">${esc(port)} · ${esc(lev)}</div>
   <div class="sk-gauges">${gauges}</div>
   <div class="sk-chips">${chips}</div>
-  ${vs}${rsps}</div>`}
+  ${rsps}</div>`}
 function twxHistoryDetails(){const U=(TWX&&TWX.updates)||[];
  const body=U.length?`<details class="more twx-hist" id="ui-twx-hist"><summary>Update TWX asli (${U.length})</summary>${U.map(x=>`<div class="twx-old"><div class="twx-date">${esc(twxDate(x.date))}</div>${twxUpdateBody(x,true)}</div>`).join("")}${twxSnapshot(TWX.snapshot)}</details>`:`<p class="sub">Belum ada update TWX.</p>`;
  return`<div class="card twx-box latest"><div class="sk-head"><h2>TWX</h2><div class="sk-when">${U.length?esc(twxDate(U[0].date)):""}</div></div>${cdTwxHtml()}${body}</div>`}
@@ -1998,6 +1993,42 @@ function homeMoreLinks(){const M=D.meme||{},memeLive=M.status==="live",copyPause
 function syncTabVisibility(){const memeLive=!!(D&&D.meme&&D.meme.status==="live");
  const show={"v-meme":memeLive||VIEW==="meme","v-real":VIEW==="real","v-signals":VIEW==="signals","v-trend":VIEW==="trend","v-steven":!!(SHOW_HL_WALLETS&&VIEW==="steven"),"v-russel":!!(SHOW_HL_WALLETS&&VIEW==="russel")};
  Object.keys(show).forEach(id=>{const b=$(id);if(b)b.hidden=!show[id]})}
+/* HOME-SESI-WATCHLIST-START (Grok Bot, Dec 19 2026). Sesi Pasar + Watchlist on Beranda. News = real RSS headlines from data/news.json. No keys, no orders. */
+let NEWS=null,NEWS_BUSY=false;
+async function fetchNews(){if(NEWS_BUSY)return;NEWS_BUSY=true;
+ try{const r=await fetch("data/news.json?t="+Date.now(),{cache:"no-store"});if(r.ok)NEWS=await r.json()}catch(e){}
+ finally{NEWS_BUSY=false;if(VIEW==="home"&&D)render()}}
+const SESSIONS=[
+ {k:"asia",name:"Asia",countries:"Jepang, Australia, Singapura, Hong Kong, Indonesia, Korea Selatan",hours:"07:00–15:00 WIB",s:7*60,e:15*60},
+ {k:"eropa",name:"Eropa",countries:"Inggris, Jerman, Prancis, Swiss",hours:"15:00–23:30 WIB",s:15*60,e:23*60+30},
+ {k:"as",name:"Amerika / AS",countries:"Amerika Serikat, Kanada",hours:"21:30–04:00 WIB",s:21*60+30,e:4*60}];
+function sessOpen(S,now){const p=wibParts(now),m=p.h*60+p.mi,wd=p.dow;
+ const weekend=d=>d===0||d===6;
+ if(S.s<S.e)return !weekend(wd)&&m>=S.s&&m<S.e;
+ // overnight session (AS): opens evening, closes next morning
+ if(m>=S.s)return !weekend(wd);
+ if(m<S.e){const prev=wibParts(now-86400000).dow;return !weekend(prev)}
+ return false}
+function sessNewsHtml(k){const L=NEWS&&NEWS.sessions&&NEWS.sessions[k];
+ if(!NEWS)return '<p class="sub" style="margin:6px 0 0">Memuat berita…</p>';
+ if(!L||!L.length)return '<p class="sub" style="margin:6px 0 0">Belum ada berita untuk sesi ini.</p>';
+ return '<ul class="sn-list">'+L.slice(0,5).map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><span class="sub">${esc(n.source)} · ${esc(n.time_wib)}</span></li>`).join("")+"</ul>"}
+function homeSessionsCard(){const now=Date.now();
+ const cols=SESSIONS.map(S=>{const open=sessOpen(S,now);
+  return `<div class="sn-col"><div class="sn-h"><b>${esc(S.name)}</b><span class="badge ${open?"b-live":""}" data-sess="${S.k}">${open?"Buka":"Tutup"}</span></div>
+   <div class="sub">Jam sesi: ${esc(S.hours)} · Senin–Jumat</div>
+   <div class="sn-c"><span class="sub">Negara:</span> ${esc(S.countries)}</div>
+   <div class="sn-t">Berita sesi ini</div>${sessNewsHtml(S.k)}</div>`}).join("");
+ return `<div class="card" id="sesipasar"><h2>Sesi Pasar <span class="badge">${NEWS&&NEWS.updated?"berita "+esc(NEWS.updated):"WIB"}</span></h2>
+  <div class="sn-grid">${cols}</div>
+  <p class="sub" style="margin:8px 0 0">Status buka/tutup mengikuti jam WIB (akhir pekan tutup; crypto tetap jalan 24/7). Berita asli dari RSS publik (Cointelegraph, Decrypt, The Block, CNBC, BBC), dikelompokkan menurut sesi saat berita terbit. Klik judul untuk buka sumbernya.</p></div>`}
+function paintSessions(){if(VIEW!=="home")return;const now=Date.now();SESSIONS.forEach(S=>{const el=document.querySelector('[data-sess="'+S.k+'"]');if(!el)return;const open=sessOpen(S,now);el.textContent=open?"Buka":"Tutup";el.classList.toggle("b-live",open)})}
+function homeWatchlistSection(){const W=(typeof WL!=="undefined")?WL:null;
+ if(!W||W.ok===false)return `<div class="card"><h2>Watchlist</h2><p class="sub" style="margin:0">${W?"Data watchlist belum tersedia.":"Memuat watchlist…"}</p></div>`;
+ const act=(W.items||[]).filter(x=>!x.archived);
+ return `<div><div class="oth"><h3>Watchlist <span class="badge">${act.length}</span></h3><div class="sub">dicek terakhir ${esc(W.last_check||"N/A")} · <button type="button" class="home-go" onclick="setView('watchlist');fetchWatchlist()">Buka tab Watchlist</button></div></div>
+  ${act.length?`<div class="wl-grid">${act.map(wlCard).join("")}</div>`:'<div class="card"><p class="sub" style="margin:0">Tidak ada watchlist aktif.</p></div>'}</div>`}
+/* HOME-SESI-WATCHLIST-END */
 function renderHome(){const d=(D.desks||[]).find(x=>x.name==="Majors")||{},opens=(D.open||[]).filter(o=>(o.desk||o.name)==="Majors");
  let liveAdj=0;opens.forEach(o=>{const p=livePx(o);o._p=p??o.p;const u=upnl(o,o._p);o._u=u;liveAdj+=u-(o.u||0)});
  const eq=(d.eq||START)+liveAdj,pl=(eq/START-1)*100,win=d.win==null?"—":d.win+"%";
@@ -2007,7 +2038,7 @@ function renderHome(){const d=(D.desks||[]).find(x=>x.name==="Majors")||{},opens
  $("totsub").textContent=`Paper Majors · modal $10K · ${opens.length} posisi · menang ${win}`;
  $("banner").hidden=true;$("banner").innerHTML="";
  if(typeof bgKeyHex==="function"&&bgKeyHex()&&typeof BG_DATA!=="undefined"&&!BG_DATA&&typeof bgFetch==="function"&&!BG_BUSY){bgFetch().then(()=>{if(VIEW==="home")render()})}
- $("homesec").innerHTML=`<div class="home-stack">${homeOpenSection()}${homeBitgetCard()}${OWN&&OWN.mtpi?ownHomeCard()+twxHistoryDetails():twxHomeCompact()}${marketSessionsCard()}${homeMoreLinks()}</div>`;
+ $("homesec").innerHTML=`<div class="home-stack">${homeSessionsCard()}${homeWatchlistSection()}${homeOpenSection()}${homeBitgetCard()}${OWN&&OWN.mtpi?ownHomeCard():""}</div>`;if(!NEWS&&!NEWS_BUSY)fetchNews();
  $("foot").innerHTML="Simulasi, bukan uang sungguhan. Tidak ada kunci, tidak ada order dari halaman ini."}
 function dcaAvgEntryCard(){const P=(D.dca||{}).portfolio||{},btc=P.btc||{};
  const avgU=btc.avg_price_usdt!=null?Number(btc.avg_price_usdt):null;
@@ -2308,72 +2339,59 @@ function tpiComp(obj){const c=obj&&obj.components;if(!c)return"";
  const rows=Object.keys(c).map(k=>{const v=c[k],cls=v>0?"up":v<0?"dn":"mu";const lab=v>0?"+1":v<0?"−1":"0";
   return`<div class="it"><div class="h"><b>${esc(k)}</b> <span class="${cls}">${lab}</span></div></div>`}).join("");
  return rows}
+function tpiWord(v){if(v==null||isNaN(Number(v)))return{t:"N/A",fg:"var(--mu)",m:"Data belum ada."};
+ v=Number(v);
+ if(v>=0.5)return{t:"Naik kuat",fg:"var(--up)"};
+ if(v>0.15)return{t:"Cenderung naik",fg:"var(--up)"};
+ if(v>=-0.15)return{t:"Netral",fg:"var(--mu)"};
+ if(v>-0.5)return{t:"Cenderung turun",fg:"var(--dn)"};
+ return{t:"Turun kuat",fg:"var(--dn)"}}
+function tpiSimpleRow(name,obj,meaningUp,meaningDn,meaningMid){obj=obj||{};
+ const v=obj.value,na=v==null||isNaN(Number(v)),w=tpiWord(v);
+ const pos=na?50:Math.max(0,Math.min(100,(Number(v)+1)/2*100));
+ const mean=na?"Data belum ada.":(Number(v)>0.15?meaningUp:Number(v)<-0.15?meaningDn:meaningMid);
+ return `<div class="tp-row"><span>${esc(name)}</span><div class="tp-bar"><i style="left:${pos}%"></i></div><b style="color:${w.fg}">${esc(w.t)}</b><div class="tp-mean">${esc(mean)}</div></div>`}
 function renderTpi(){const sec=$("tpisec");if(!sec)return;
  ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","ideasec","watchlistsec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ $("cdstrip")&&($("cdstrip").hidden=true);
  sec.hidden=false;
- $("htitle").innerHTML=`TPI <span class="badge">Tren</span>`;
- $("foot").innerHTML="Data publik Binance, bukan saran. TPI hanya referensi bayangan sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.";
+ $("htitle").innerHTML=`TPI <span class="badge">Arah tren</span>`;
+ $("foot").innerHTML="TPI = ringkasan arah tren dari data publik. Hanya referensi, bukan saran. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.";
  if($("tot"))$("tot").hidden=false;if($("totsub"))$("totsub").hidden=false;
+ if($("livest"))$("livest").innerHTML="";
  const T=TPI;
  if(!T||T.ok===false){
-  $("tot").textContent="—";
-  $("totsub").textContent=TPI_ERR||"Memuat data TPI…";
-  if($("upd"))$("upd").textContent="";
-  if($("livest"))$("livest").innerHTML="";
+  $("tot").textContent="—";$("totsub").textContent=TPI_ERR||"Memuat data TPI…";
   sec.innerHTML=`<div class="card"><p class="sub">${esc(TPI_ERR||"Memuat data TPI…")}</p></div>`;
   if(!TPI_BUSY)fetchTpi();
   return}
- const S=T.summary||{},rg=T.regime||{},lt=T.ltpi||{},mt=T.mtpi||{},tr=T.trash_tpi||{};
+ const S=T.summary||{},rg=T.regime||{};
  const expo=S.exposure||"N/A";
- const expoFg=expo==="RISK ON"?"var(--up)":expo==="RISK OFF"?"var(--dn)":"var(--wa)";
- const lev=S.leverage==="permissible"?"leverage boleh":S.leverage==="impermissible"?"leverage tidak boleh":"N/A";
- const dom=T.dominant||S.dominant||"N/A";
- $("tot").textContent=dom;
- $("totsub").textContent="Koin paling dominan · "+expo+" · "+lev;
+ const on=expo==="RISK ON",off=expo==="RISK OFF";
+ const fg=on?"var(--up)":off?"var(--dn)":"var(--wa)";
+ const label=on?"Pasar mendukung":off?"Pasar hati-hati":"Netral";
+ const meaning=on?"Tren besar sedang mendukung, jadi peluang mengikuti tren lebih baik.":off?"Tren besar sedang lemah atau turun, jadi lebih aman menunggu daripada buru-buru masuk.":"Tren belum jelas arahnya.";
+ $("tot").textContent=label;
+ $("totsub").textContent="Kesimpulan TPI · koin terkuat: "+(T.dominant||S.dominant||"N/A");
  if($("upd"))$("upd").textContent=T.generated?"Diperbarui "+T.generated:"";
- if($("livest"))$("livest").innerHTML="";
- const rgState=rg.state?{t:rg.state==="TRENDING"?"Trending":"Mean-reverting",fg:rg.state==="TRENDING"?"var(--ac)":"var(--wa)"}:{t:"N/A",fg:"var(--mu)"};
- const mtTip="Tren BTC menengah. Rata-rata TPI 4 jam"+(mt.parts&&mt.parts["12h"]?" dan 12 jam":"")+".";
- const gauges=`<div class="tpi-gauges">`
-  +tpiGauge("LTPI","L-TPI",lt,"Tren BTC jangka panjang (candle harian).")
-  +tpiGauge("MTPI","M-TPI",mt,mtTip)
-  +tpiGauge("TRASH","TRASH TPI",tr,"Keranjang altcoin sama rata (4 jam).")
-  +tpiGauge("REG","Rezim BTC",rg,"Trending atau bolak-balik (mean-reverting).",{state:rgState,grad:'<stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#60a5fa"/>'})
-  +`</div>`;
- const ranks=T.ranking||[];
- const rankHtml=ranks.length?`<div class="tpi-rank">${ranks.map(r=>{
-  const top=r.rank===1?" top":"";
-  return`<div class="tpi-ri${top}"><span class="tpi-rn">${r.rank}</span><span class="tpi-rc">${esc(r.coin)}</span><span class="tpi-rw">${r.wins} dari ${r.played} rasio · skor ${ownF(r.score)}</span></div>`}).join("")}</div>`:'<p class="sub">Peringkat belum tersedia.</p>';
- const ORDER=[["ETHBTC","ETH","BTC"],["SOLETH","SOL","ETH"],["SOLBTC","SOL","BTC"],
-  ["SUIBTC","SUI","BTC"],["SUIETH","SUI","ETH"],["SUISOL","SUI","SOL"],
-  ["DOGEBTC","DOGE","BTC"],["DOGEETH","DOGE","ETH"],["DOGESOL","DOGE","SOL"],
-  ["XRPBTC","XRP","BTC"],["XRPETH","XRP","ETH"],["XRPSOL","XRP","SOL"],
-  ["HYPEBTC","HYPE","BTC"],["HYPEETH","HYPE","ETH"],["HYPESOL","HYPE","SOL"]];
- const pm={};(T.pairs||[]).forEach(x=>pm[x.pair]=x);
- const ratioG=ORDER.map(([pair,a,b])=>{
-  const o=pm[pair]||{pair,a,b,value:null};
-  return tpiGauge(pair,a+"/"+b,o,"TPI rasio "+a+" terhadap "+b+" (4 jam).");
- }).join("");
- const na=(T.na||[]).length?`<p class="sub">Data N/A: ${esc((T.na||[]).join(", "))}</p>`:"";
- const parts=mt.parts?`<p class="sub">M-TPI bagian: 4 jam ${ownF(mt.parts["4h"]&&mt.parts["4h"].value)} · 12 jam ${ownF(mt.parts["12h"]&&mt.parts["12h"].value)}</p>`:"";
- const how=`<details class="more" style="margin-top:14px"><summary>Cara baca</summary>
-  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.tpi)||"TPI = rata-rata 9 sinyal tren. +1 bullish, −1 bearish.")}</p>
-  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.rezim)||"")}</p>
-  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.dominan)||"")}</p>
-  <p class="sub" style="line-height:1.45">${esc((T.method&&T.method.ringkasan)||"")}</p>
-  <div class="tpi-h">Sinyal L-TPI</div>${tpiComp(lt)||'<p class="sub">N/A</p>'}
-  <div class="tpi-h">Sinyal M-TPI (4 jam)</div>${tpiComp((mt.parts&&mt.parts["4h"])||mt)||'<p class="sub">N/A</p>'}
- </details>`;
+ const trendTxt=rg.state==="TRENDING"?"Harga sedang bergerak satu arah (ada tren).":rg.state?"Harga sedang bolak-balik tanpa arah jelas (sideways).":"N/A";
+ const cash=S.cash_pct!=null?S.cash_pct+"%":"N/A";
+ const lev=S.leverage==="permissible"?"boleh pakai leverage":S.leverage==="impermissible"?"sebaiknya tanpa leverage":"N/A";
+ const take=off?`Kesimpulan: tunggu dulu. Model memilih ${cash} kas dan ${lev}.`+(S.dca||""?" ":"")
+   :on?`Kesimpulan: tren mendukung. Model menyarankan ${cash} kas dan ${lev}.`
+   :`Kesimpulan: belum jelas. Model memilih ${cash} kas.`;
  sec.innerHTML=`<div class="card">
-  <div class="sk-verdict" style="color:${expoFg}">${esc(expo)}</div>
-  <div class="sk-verdict-sub">${esc(lev)} · kondisi ${esc(S.tpi_conditions||"N/A")}</div>
-  ${gauges}${parts}
-  <div class="tpi-h">Koin paling dominan</div>
-  ${rankHtml}
-  <div class="tpi-h">TPI rasio</div>
-  <div class="tpi-gauges ratios">${ratioG}</div>
-  ${na}${how}
-  <p class="note tpi-note">Referensi bayangan untuk scouting Bitget sampai evaluasi 5 Desember 2026. Tidak mengubah entry desk atau order. Sumber: ${esc((T.sources&&T.sources.harga)||"Binance publik")}.</p>
+  <div class="tp-big"><span class="tp-badge" style="color:${fg};border-color:${fg}">${esc(label)}</span><div><b>${esc(meaning)}</b><div class="sub">Skala: kiri = turun, tengah = netral, kanan = naik.</div></div></div>
+  <div style="margin-top:10px">
+  ${tpiSimpleRow("Tren BTC jangka pendek–menengah",T.mtpi,"BTC beberapa hari terakhir cenderung naik.","BTC beberapa hari terakhir cenderung turun.","BTC jangka pendek belum jelas arahnya.")}
+  ${tpiSimpleRow("Tren BTC jangka panjang",T.ltpi,"Tren besar BTC masih naik.","Tren besar BTC masih turun.","Tren besar BTC datar.")}
+  ${tpiSimpleRow("Altcoin (koin selain BTC)",T.trash_tpi,"Altcoin rata-rata sedang naik.","Altcoin rata-rata sedang turun.","Altcoin rata-rata bergerak datar.")}
+  </div>
+  <div class="tp-row"><span>Kondisi pasar</span><div></div><b>${esc(rg.state==="TRENDING"?"Ada tren":rg.state?"Sideways":"N/A")}</b><div class="tp-mean">${esc(trendTxt)}</div></div>
+  <div class="tp-take">${esc(take)} Koin paling kuat saat ini: <b>${esc(T.dominant||S.dominant||"N/A")}</b>.</div>
+  <details class="more" style="margin-top:12px"><summary>Detail angka</summary>
+   <p class="sub">Pendek–menengah: ${ownF(T.mtpi&&T.mtpi.value)} · Panjang: ${ownF(T.ltpi&&T.ltpi.value)} · Altcoin: ${ownF(T.trash_tpi&&T.trash_tpi.value)} · Skor dari −1 (turun kuat) sampai +1 (naik kuat).</p>
+  </details>
  </div>`;
 }
 /* TPI-VIEW-END */
@@ -2664,10 +2682,10 @@ async function fetchWallet(){if(!SHOW_HL_WALLETS||!D||walletBusy)return;walletBu
   walletAt=Date.now();if(wantsWallet())render();else paintLive()}
  catch(e){/* keep last snapshot / data.json wallets */}
  finally{walletBusy=false}}
-async function load(){try{const [r,t]=await Promise.all([fetch("data.json?t="+Date.now(),{cache:"no-store"}),fetch("data/twx_updates.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null)]);D=await r.json();if(t&&t.ok){try{TWX=await t.json()}catch(e){}}try{const o=await fetch("data/own_system.json?t="+Date.now(),{cache:"no-store"});if(o.ok)OWN=await o.json()}catch(e){}try{const i=await fetch("data/tpi.json?t="+Date.now(),{cache:"no-store"});if(i.ok)TPI=await i.json()}catch(e){}try{const w=await fetch("data/watchlist.json?t="+Date.now(),{cache:"no-store"});if(w.ok)WL=await w.json()}catch(e){}render();fetchMarks();if(wantsWallet())fetchWallet()}catch(e){$("totsub").textContent="Gagal memuat data.json"}}
+async function load(){try{const [r,t]=await Promise.all([fetch("data.json?t="+Date.now(),{cache:"no-store"}),fetch("data/twx_updates.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null)]);D=await r.json();if(t&&t.ok){try{TWX=await t.json()}catch(e){}}try{const o=await fetch("data/own_system.json?t="+Date.now(),{cache:"no-store"});if(o.ok)OWN=await o.json()}catch(e){}try{const i=await fetch("data/tpi.json?t="+Date.now(),{cache:"no-store"});if(i.ok)TPI=await i.json()}catch(e){}try{const w=await fetch("data/watchlist.json?t="+Date.now(),{cache:"no-store"});if(w.ok)WL=await w.json()}catch(e){}try{const n=await fetch("data/news.json?t="+Date.now(),{cache:"no-store"});if(n.ok)NEWS=await n.json()}catch(e){}render();fetchMarks();if(wantsWallet())fetchWallet()}catch(e){$("totsub").textContent="Gagal memuat data.json"}}
 $("v-home").addEventListener("click",()=>{setView("home");fetchWallet()});
 $("v-paper").addEventListener("click",()=>setView("paper"));
-$("v-meme").addEventListener("click",()=>setView("meme"));
+$("v-meme")&&$("v-meme").addEventListener("click",()=>setView("meme"));
 $("v-real").addEventListener("click",()=>{setView("real");fetchWallet()});
 $("v-signals").addEventListener("click",()=>setView("signals"));
 $("v-steven").addEventListener("click",()=>{setView("steven");fetchWallet()});
@@ -2690,5 +2708,7 @@ setInterval(fetchMarks,5000);
 setInterval(()=>{if(wantsWallet())fetchWallet()},10000);
 setInterval(paintLive,1000);
 setInterval(paintCountdowns,1000);
+setInterval(paintSessions,30000);
+setInterval(fetchNews,900000);
 setInterval(()=>{if(VIEW==="dca"&&dcaUnlocked())fetchDcaLive()},10000);
 </script></body></html>
