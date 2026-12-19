@@ -586,6 +586,24 @@ footer{font-size:11px}
 .idea-verdict li{margin:2px 0;font-size:13px;line-height:1.4}
 .idea-card .idea-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @media(max-width:560px){.idea-form{grid-template-columns:1fr}}
+/* WATCHLIST tab (GB-43) */
+.wl-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.wl-card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.wl-card.entered{border-left-color:var(--up)}.wl-card.valid{border-left-color:var(--ac)}.wl-card.over{border-left-color:var(--wa)}.wl-card.arch{opacity:.72}
+.wl-card .t{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.wl-card .t b{font-weight:700;font-size:15px}
+.wl-card .px{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.wl-card .g{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12px;margin-top:8px}
+.wl-card .g span{color:var(--mu);margin-right:6px}
+.wl-card .g b{font-weight:600;font-variant-numeric:tabular-nums}
+.wl-card .rule{font-size:12px;margin-top:6px;line-height:1.4}
+.wl-card .rule span{color:var(--mu)}
+.wl-card .det{font-size:12px;margin-top:6px;color:var(--mu);line-height:1.4}
+.wl-st{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mu);white-space:nowrap}
+.wl-st.entered{color:#86efac;border-color:#14532d;background:#0f2e1c}
+.wl-st.valid{color:#93c5fd;border-color:#1e3a8a;background:#0f1f3a}
+.wl-st.over{color:#fcd34d;border-color:#5a4410;background:#2e230c}
+.wl-h{font-size:13px;font-weight:600;margin:16px 0 8px}
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
 
@@ -596,6 +614,7 @@ footer{font-size:11px}
  <button type="button" id="v-bitget">🔐 Bitget</button>
  <button type="button" id="v-tpi">TPI</button>
  <button type="button" id="v-ideas">Coin Suggestion</button>
+ <button type="button" id="v-watchlist">Watchlist</button>
  <button type="button" id="v-meme" hidden>Memecoin</button>
  <button type="button" id="v-real" hidden>Target $37</button>
  <button type="button" id="v-signals" hidden>Semua sinyal</button>
@@ -653,6 +672,7 @@ footer{font-size:11px}
 <h3>Ide tersimpan</h3>
 <div id="ideapub" class="idea-list"></div>
 </section>
+<section id="watchlistsec" hidden></section>
 <footer id="foot">Simulasi, bukan uang sungguhan. Tidak ada kunci, tidak ada order dari halaman ini.</footer>
 </div>
 <div id="lb" class="lb"><a class="lbopen" id="lbnew" href="#" target="_blank" rel="noopener">Buka ↗</a><button type="button" class="lbx" id="lbx" aria-label="Close">×</button><img class="lbimg" id="lbi" alt="Analisis"></div>
@@ -664,7 +684,7 @@ const WALLETS_FALLBACK=[{name:"Steven",address:"0x74e44d14C66F407278d4B1E5e8453c
 const WALLET_FALLBACK=WALLETS_FALLBACK[0].address;
 let D=null,TWX=null,OWN=null,LIVE={},HLMIDS={},WALLET_LIVE=null,WALLETS_LIVE={},dfilter="all";
 let marksAt=0,walletAt=0,marksSrc="",marksN=0,liveFail=false,marksBusy=false,walletBusy=false;
-let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi","ideas"];
+let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi","ideas","watchlist"];
   let q=(new URLSearchParams(location.search).get("tab")||"").toLowerCase();if(q==="institusi")q="tpi";
   if(ok.indexOf(q)>=0){localStorage.setItem("deskHomeV1","1");localStorage.setItem("deskView",q);return q}
   if(!localStorage.getItem("deskHomeV1")){localStorage.setItem("deskHomeV1","1");return"home"}
@@ -2225,7 +2245,7 @@ function bgBotCard(B,BC,L){const bo=B.bot,sr=bo.since_reset||{},al=bo.all_time||
   <div class="sub" style="margin-top:6px">${esc(B.bot_note||"")}</div>`}
 function bgMode(B){return B.killed?"Mati":(B.mode||"—")}
 function renderBitget(){const sec=$("bitgetsec");if(!sec)return;
- ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","ideasec","tpisec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","ideasec","tpisec","watchlistsec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  $("htitle").innerHTML=`Bitget Futures <span class="badge" style="color:#f59e0b;border-color:#f59e0b">Uang asli</span>`;
  $("foot").innerHTML="Akun Bitget asli. Halaman ini tidak menyimpan API key dan tidak bisa mengirim order. Harga live dari ticker publik Bitget.";
  if(!bgKeyHex()||!BG_DATA){
@@ -2289,7 +2309,7 @@ function tpiComp(obj){const c=obj&&obj.components;if(!c)return"";
   return`<div class="it"><div class="h"><b>${esc(k)}</b> <span class="${cls}">${lab}</span></div></div>`}).join("");
  return rows}
 function renderTpi(){const sec=$("tpisec");if(!sec)return;
- ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","ideasec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","ideasec","watchlistsec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  sec.hidden=false;
  $("htitle").innerHTML=`TPI <span class="badge">Tren</span>`;
  $("foot").innerHTML="Data publik Binance, bukan saran. TPI hanya referensi bayangan sampai evaluasi 5 Des. Halaman ini tidak menyimpan kunci API dan tidak bisa mengirim order.";
@@ -2442,7 +2462,7 @@ async function ideaSubmitOnline(idea){if(!ideaOnlineReady()){ideaMsg("Penyimpana
   await fetchIdeas();ideaMsg("Tersimpan online. Bisa dilihat dari perangkat lain.",true);return true}
  catch(e){ideaMsg("Tidak terhubung ke server. Coba lagi nanti.",false);return false}}
 function renderIdeas(){const sec=$("ideasec");if(!sec)return;
- ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","tpisec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","tpisec","watchlistsec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  sec.hidden=false;
  document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-ideas"));
  $("v-ideas")&&$("v-ideas").classList.add("on");
@@ -2468,14 +2488,71 @@ function ideaBind(){const form=$("ideaform");if(!form||form.dataset.bound)return
 
 
 
+/* WATCHLIST-VIEW-START (Grok Bot). Reads public data/watchlist.json; live prices from the page's public 5s ticker polling. No API keys, no orders. */
+let WL=null,WL_ERR="",WL_BUSY=false;
+async function fetchWatchlist(){if(WL_BUSY)return WL;WL_BUSY=true;
+ try{const r=await fetch("data/watchlist.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);WL=await r.json();WL_ERR=""}
+ catch(e){WL_ERR="Gagal memuat data watchlist.";if(!WL)WL={ok:false,items:[]}}
+ finally{WL_BUSY=false;if(VIEW==="watchlist")render();else if(D)fetchMarks()}
+ return WL}
+function wlPx(n){n=n==null?NaN:+n;if(isNaN(n))return"—";const a=Math.abs(n);
+ if(a>=100)return n.toLocaleString(undefined,{maximumFractionDigits:2});
+ if(a>=10)return n.toFixed(3).replace(/0+$/,"").replace(/\.$/,"");
+ if(a>=1)return n.toFixed(4).replace(/0+$/,"").replace(/\.$/,"");
+ if(a===0)return"0";
+ const d=Math.min(10,Math.max(4,2-Math.floor(Math.log10(a))+2));return n.toFixed(d).replace(/0+$/,"").replace(/\.$/,"")}
+function wlLive(x){const s=String(x.symbol||"");if(typeof LIVE!=="undefined"&&LIVE[s]!=null)return +LIVE[s];return x.price_snapshot!=null?+x.price_snapshot:null}
+function wlStCls(st){st=String(st||"");if(st==="ENTERED")return"entered";if(st.indexOf("VALID")===0)return"valid";if(st==="OVERCHASED")return"over";return""}
+function wlDist(lvl,p){if(lvl==null||p==null||!p)return"";const d=(+lvl/p-1)*100;return` <span class="sub">(${d>0?"+":""}${d.toFixed(1)}%)</span>`}
+function wlCard(x){const st=String(x.status||"N/A"),c=wlStCls(st),live=typeof LIVE!=="undefined"&&LIVE[String(x.symbol||"")]!=null;
+ const p=wlLive(x),long=String(x.side||"LONG").toUpperCase()==="LONG";
+ const cardCls=x.archived?"arch":c;
+ return`<div class="wl-card ${cardCls}" data-wl-id="${esc(x.id)}">
+  <div class="t"><b>${esc(x.pair||x.symbol||"N/A")}</b><span class="wl-st ${c}">${esc(st)}</span></div>
+  <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge ${long?"b-bull":"b-bear"}">Bias ${esc(x.bias||(long?"BULL":"BEAR"))}</span><span class="badge ${long?"b-bull":"b-bear"}">Posisi ${long?"LONG":"SHORT"}</span>${x.archived?'<span class="badge">Arsip</span>':""}</div>
+  <div class="px"><span data-wl-px="${esc(x.symbol||"")}">${wlPx(p)}</span>${live?' <span class="up" style="font-size:12px">●</span>':""} <span class="sub" style="font-size:12px;font-weight:500">harga ${live?"live":"snapshot"}</span></div>
+  <div class="rule"><span>Trigger / entry:</span> ${esc(x.trigger||"N/A")}</div>
+  <div class="rule"><span>Invalid:</span> ${esc(x.invalidation||"N/A")}</div>
+  <div class="g">
+   <div><span>SL</span><b class="dn">${wlPx(x.sl)}</b>${wlDist(x.sl,p)}</div>
+   <div><span>TP1</span><b class="up">${wlPx(x.tp1)}</b>${x.tp1_done?' <span class="up">✓</span>':wlDist(x.tp1,p)}</div>
+   <div><span>TP2</span><b class="up">${wlPx(x.tp2)}</b>${wlDist(x.tp2,p)}</div>
+   <div><span>TP3</span><b class="up">${wlPx(x.tp3)}</b>${wlDist(x.tp3,p)}</div>
+  </div>
+  ${x.detail?`<div class="det">${esc(x.detail)}</div>`:""}
+  <div class="det">Cek terakhir: ${esc(x.last_check||"N/A")}${x.added_at?" · ditambah "+esc(x.added_at):""}</div>
+ </div>`}
+function renderWatchlist(){const sec=$("watchlistsec");if(!sec)return;
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","tpisec","ideasec","ot","desksec","twosec"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ $("cdstrip")&&($("cdstrip").hidden=true);
+ sec.hidden=false;
+ $("htitle").innerHTML=`Watchlist <span class="badge b-live">Cek tiap 5 menit</span>`;
+ $("foot").innerHTML="Watchlist kamu. Bot memantau dan mengeksekusi otomatis tiap 5 menit di komputer. Halaman ini hanya menampilkan data: tidak menyimpan kunci API dan tidak bisa mengirim order.";
+ if($("tot"))$("tot").hidden=false;if($("totsub"))$("totsub").hidden=false;
+ const W=WL;
+ if(!W||W.ok===false){$("tot").textContent="—";$("totsub").textContent=WL_ERR||"Memuat data watchlist…";
+  sec.innerHTML=`<div class="card"><p class="sub">${esc(WL_ERR||"Memuat data watchlist…")}</p></div>`;if(!WL_BUSY)fetchWatchlist();return}
+ const items=W.items||[],act=items.filter(x=>!x.archived),arc=items.filter(x=>x.archived);
+ const nEnt=items.filter(x=>x.status==="ENTERED").length;
+ $("tot").textContent=act.length+" aktif";
+ $("totsub").textContent=`${nEnt} sudah masuk posisi · ${arc.length} arsip · dicek terakhir ${W.last_check||"N/A"}`;
+ if($("upd"))$("upd").textContent=W.last_check?"Cek watchlist "+W.last_check:"";
+ sec.innerHTML=`<p class="note">Dipantau bot tiap 5 menit dan otomatis masuk kalau syarat terpenuhi dan lolos batas risiko. Harga live diperbarui di browser tiap 5 detik. Jarak % = jarak level dari harga sekarang.</p>
+  <div class="wl-h">Aktif</div>
+  ${act.length?`<div class="wl-grid">${act.map(wlCard).join("")}</div>`:'<div class="card"><p class="sub">Tidak ada watchlist aktif.</p></div>'}
+  ${arc.length?`<details class="more" style="margin-top:14px"><summary>Arsip (${arc.length})</summary><div class="wl-grid" style="margin-top:8px">${arc.map(wlCard).join("")}</div></details>`:""}`}
+/* WATCHLIST-VIEW-END */
+
 function render(opt){if(!D)return;
  const snap=(opt&&opt.skipSnap)?(function(){let saved;try{saved=JSON.parse(sessionStorage.getItem("deskUi")||"null")}catch(e){saved=null}return{open:(saved&&saved.open)||[],y:UI_SCROLL[VIEW]||0,view:VIEW,scroll:Object.assign({},UI_SCROLL,saved&&saved.scroll)}}()):snapUi();
+ if(VIEW==="watchlist"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-watchlist"));if(typeof syncTabVisibility==="function")syncTabVisibility();renderWatchlist();if(typeof restoreUi==="function")restoreUi(snap);return}
  if(VIEW==="ideas"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-ideas"));$("v-ideas")&&$("v-ideas").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderIdeas();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
  if(VIEW==="tpi"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-tpi"));$("v-tpi")&&$("v-tpi").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderTpi();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
  if(VIEW==="bitget"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-bitget"));$("v-bitget")&&$("v-bitget").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderBitget();restoreUi(snap);return}
  $("bitgetsec")&&($("bitgetsec").hidden=true);$("v-bitget")&&$("v-bitget").classList.remove("on");
  $("tpisec")&&($("tpisec").hidden=true);$("v-tpi")&&$("v-tpi").classList.remove("on");
  $("ideasec")&&($("ideasec").hidden=true);$("v-ideas")&&$("v-ideas").classList.remove("on");
+ $("watchlistsec")&&($("watchlistsec").hidden=true);$("v-watchlist")&&$("v-watchlist").classList.remove("on");
  const home=VIEW==="home";
  const real=VIEW==="real";
  const signals=VIEW==="signals";
@@ -2531,6 +2608,7 @@ function neededSymbols(){const os=[...((D&&D.open)||[]),...((((D&&D.real)||{}).m
  wpos.forEach(p=>{if(p.a){coins.add(p.a);syms.add(p.a+"USDT")}});
  const S=(D&&D.shadow)||{};(S.open||[]).forEach(o=>{syms.add(o.c+"USDT");coins.add(o.c)});(S.watch||[]).forEach(o=>{syms.add(o.c+"USDT");coins.add(o.c)});(((D&&D.combo)||{}).open||[]).forEach(o=>{syms.add(o.c+"USDT");coins.add(o.c)});
  try{if(typeof BG_DATA!=="undefined"&&BG_DATA)(BG_DATA.positions||[]).forEach(p=>{if(p.sym){syms.add(p.sym);coins.add(String(p.sym).replace(/USDT$/,""))}})}catch(e){}
+ try{if(typeof WL!=="undefined"&&WL&&WL.items)WL.items.forEach(x=>{if(x.symbol){syms.add(x.symbol);coins.add(String(x.symbol).replace(/USDT$/,""))}})}catch(e){}
  syms.add("BTCUSDT");coins.add("BTC");return{syms,coins,mints,os}}
 async function fetchMarks(){if(!D||marksBusy)return;marksBusy=true;
  try{const {syms,coins,mints}=neededSymbols();const got={};let src="",n=0;
@@ -2586,7 +2664,7 @@ async function fetchWallet(){if(!SHOW_HL_WALLETS||!D||walletBusy)return;walletBu
   walletAt=Date.now();if(wantsWallet())render();else paintLive()}
  catch(e){/* keep last snapshot / data.json wallets */}
  finally{walletBusy=false}}
-async function load(){try{const [r,t]=await Promise.all([fetch("data.json?t="+Date.now(),{cache:"no-store"}),fetch("data/twx_updates.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null)]);D=await r.json();if(t&&t.ok){try{TWX=await t.json()}catch(e){}}try{const o=await fetch("data/own_system.json?t="+Date.now(),{cache:"no-store"});if(o.ok)OWN=await o.json()}catch(e){}try{const i=await fetch("data/tpi.json?t="+Date.now(),{cache:"no-store"});if(i.ok)TPI=await i.json()}catch(e){}render();fetchMarks();if(wantsWallet())fetchWallet()}catch(e){$("totsub").textContent="Gagal memuat data.json"}}
+async function load(){try{const [r,t]=await Promise.all([fetch("data.json?t="+Date.now(),{cache:"no-store"}),fetch("data/twx_updates.json?t="+Date.now(),{cache:"no-store"}).catch(()=>null)]);D=await r.json();if(t&&t.ok){try{TWX=await t.json()}catch(e){}}try{const o=await fetch("data/own_system.json?t="+Date.now(),{cache:"no-store"});if(o.ok)OWN=await o.json()}catch(e){}try{const i=await fetch("data/tpi.json?t="+Date.now(),{cache:"no-store"});if(i.ok)TPI=await i.json()}catch(e){}try{const w=await fetch("data/watchlist.json?t="+Date.now(),{cache:"no-store"});if(w.ok)WL=await w.json()}catch(e){}render();fetchMarks();if(wantsWallet())fetchWallet()}catch(e){$("totsub").textContent="Gagal memuat data.json"}}
 $("v-home").addEventListener("click",()=>{setView("home");fetchWallet()});
 $("v-paper").addEventListener("click",()=>setView("paper"));
 $("v-meme").addEventListener("click",()=>setView("meme"));
@@ -2602,6 +2680,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 $("v-bitget")&&$("v-bitget").addEventListener("click",()=>{setView("bitget");if(bgKeyHex())bgFetch()});
 $("v-tpi")&&$("v-tpi").addEventListener("click",()=>{setView("tpi");fetchTpi()});
 $("v-ideas")&&$("v-ideas").addEventListener("click",()=>{setView("ideas");fetchIdeas()});
+$("v-watchlist")&&$("v-watchlist").addEventListener("click",()=>{setView("watchlist");fetchWatchlist()});
 if(typeof ideaBind==="function")ideaBind();
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("#banner");if(b&&!e.target.closest("a"))b.classList.toggle("open")});
 load();
