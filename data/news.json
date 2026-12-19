@@ -1,15 +1,15 @@
 {
  "ok": true,
- "updated": "2026-12-19 23:02 WIB",
- "fetched_ts": 1797696121,
+ "updated": "2026-12-20 04:57 WIB",
+ "fetched_ts": 1797717462,
  "sources_ok": [
   "Cointelegraph",
+  "Decrypt",
   "The Block",
   "CNBC",
   "BBC Business"
  ],
  "sources_failed": [
-  "Decrypt:TimeoutError",
   "CoinDesk:HTTPError"
  ],
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
@@ -81,28 +81,56 @@
     "sentiment": "neutral"
    },
    {
-    "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
-    "url": "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-18 19:00 WIB",
+    "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+    "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
+    "source": "Decrypt",
+    "time_wib": "2026-12-18 20:18 WIB",
+    "sentiment": "bearish"
+   },
+   {
+    "title": "Morning Minute: Anthropic Offers $100M to Test Claude’s Biology Ideas",
+    "url": "https://decrypt.co/385368/morning-minute-anthropic-offers-100m-to-test-claudes-biology-ideas",
+    "source": "Decrypt",
+    "time_wib": "2026-12-18 20:07 WIB",
     "sentiment": "neutral"
    },
    {
-    "title": "Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the way for open onchain circulation",
-    "url": "https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092",
-    "source": "The Block",
-    "time_wib": "2026-12-18 18:17 WIB",
-    "sentiment": "bullish"
-   },
-   {
-    "title": "OKX credits regulated derivatives for its European volume surge",
-    "url": "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-18 18:03 WIB",
-    "sentiment": "bullish"
+    "title": "Why Bitcoin's $40K Zone Is 'A Level to Watch Rather Than a Line to Defend'",
+    "url": "https://decrypt.co/385365/why-bitcoins-40k-zone-is-a-level-to-watch-rather-than-a-line-to-defend",
+    "source": "Decrypt",
+    "time_wib": "2026-12-18 19:55 WIB",
+    "sentiment": "neutral"
    }
   ],
   "as": [
+   {
+    "title": "Audited DeFi protocols Panoptic and EVAA lose over $1.5 million in separate exploits",
+    "url": "https://www.theblock.co/news/defi/2026-12-19-audited-defi-protocols-panoptic-and-evaa-lose-over-1-5-million-in-separate-exploits-456225",
+    "source": "The Block",
+    "time_wib": "2026-12-20 04:47 WIB",
+    "sentiment": "neutral"
+   },
+   {
+    "title": "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
+    "url": "https://www.theblock.co/news/defi/2026-12-19-gala-games-hacker-nets-4-5-million-in-exploit-that-researcher-links-to-recent-fusionist-attack-456215",
+    "source": "The Block",
+    "time_wib": "2026-12-20 01:32 WIB",
+    "sentiment": "bearish"
+   },
+   {
+    "title": "From market rout to rally: How we navigated Wall Street's wild week in stocks",
+    "url": "https://www.cnbc.com/investingclub/2026/12/19/from-market-rout-to-rally-how-we-navigated-wall-streets-wild-week-in-stocks.html",
+    "source": "CNBC",
+    "time_wib": "2026-12-20 01:19 WIB",
+    "sentiment": "bullish"
+   },
+   {
+    "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+    "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
+    "source": "Decrypt",
+    "time_wib": "2026-12-19 22:01 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "Prediction market odds of Lutnick leaving Commerce fall after Senate hearing",
     "url": "https://www.cnbc.com/2026/12/18/howard-lutnick-kalshi-odds-senate-hearing.html",
@@ -116,34 +144,6 @@
     "source": "CNBC",
     "time_wib": "2026-12-19 05:13 WIB",
     "sentiment": "bullish"
-   },
-   {
-    "title": "SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens",
-    "url": "https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203",
-    "source": "The Block",
-    "time_wib": "2026-12-19 05:09 WIB",
-    "sentiment": "bullish"
-   },
-   {
-    "title": "Binance restricts KuCoin transactions following EU sanctions",
-    "url": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-19 05:05 WIB",
-    "sentiment": "bearish"
-   },
-   {
-    "title": "Here’s what happened in crypto today",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-19 04:58 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
-    "url": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-19 04:31 WIB",
-    "sentiment": "neutral"
    }
   ]
  },
@@ -158,13 +158,13 @@
    "text": "Dari 6 berita sesi ini: 0 bullish, 3 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid” | “Jack Dorsey’s Block to pay $964 million to settle DOJ anti-money laundering charges”. Netral: “Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more” | “Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K”."
   },
   "eropa": {
-   "tone": "bullish",
+   "tone": "bearish",
    "counts": {
-    "bullish": 2,
-    "bearish": 0,
-    "neutral": 4
+    "bullish": 0,
+    "bearish": 1,
+    "neutral": 5
    },
-   "text": "Dari 6 berita sesi ini: 2 bullish, 0 bearish, 4 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the way for open onchain circulation” | “OKX credits regulated derivatives for its European volume surge”. Netral: “Standard Chartered sticks with bullish Arbitrum outlook despite crypto selloff” | “Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes”."
+   "text": "Dari 6 berita sesi ini: 0 bullish, 1 bearish, 5 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI”. Netral: “Standard Chartered sticks with bullish Arbitrum outlook despite crypto selloff” | “Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes”."
   },
   "as": {
    "tone": "neutral",
@@ -173,7 +173,7 @@
     "bearish": 2,
     "neutral": 2
    },
-   "text": "Dari 6 berita sesi ini: 2 bullish, 2 bearish, 2 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “Anthropic soars 12% to close above $2 trillion market cap for the first time” | “SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens”. Bearish: “Prediction market odds of Lutnick leaving Commerce fall after Senate hearing” | “Binance restricts KuCoin transactions following EU sanctions”. Netral: “Here’s what happened in crypto today” | “Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’”."
+   "text": "Dari 6 berita sesi ini: 2 bullish, 2 bearish, 2 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “From market rout to rally: How we navigated Wall Street's wild week in stocks” | “Anthropic soars 12% to close above $2 trillion market cap for the first time”. Bearish: “Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack” | “Prediction market odds of Lutnick leaving Commerce fall after Senate hearing”. Netral: “Audited DeFi protocols Panoptic and EVAA lose over $1.5 million in separate exploits” | “Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027”."
   }
  }
 }
