@@ -1,15 +1,15 @@
 {
  "ok": true,
- "updated": "2026-12-19 20:55 WIB",
- "fetched_ts": 1797688513,
+ "updated": "2026-12-19 21:58 WIB",
+ "fetched_ts": 1797692338,
  "sources_ok": [
   "Cointelegraph",
-  "Decrypt",
   "The Block",
   "CNBC",
   "BBC Business"
  ],
  "sources_failed": [
+  "Decrypt:TimeoutError",
   "CoinDesk:HTTPError"
  ],
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
@@ -81,25 +81,25 @@
     "sentiment": "neutral"
    },
    {
-    "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
-    "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
-    "source": "Decrypt",
-    "time_wib": "2026-12-18 20:18 WIB",
-    "sentiment": "bearish"
-   },
-   {
-    "title": "Morning Minute: Anthropic Offers $100M to Test Claude’s Biology Ideas",
-    "url": "https://decrypt.co/385368/morning-minute-anthropic-offers-100m-to-test-claudes-biology-ideas",
-    "source": "Decrypt",
-    "time_wib": "2026-12-18 20:07 WIB",
+    "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
+    "url": "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-18 19:00 WIB",
     "sentiment": "neutral"
    },
    {
-    "title": "Why Bitcoin's $40K Zone Is 'A Level to Watch Rather Than a Line to Defend'",
-    "url": "https://decrypt.co/385365/why-bitcoins-40k-zone-is-a-level-to-watch-rather-than-a-line-to-defend",
-    "source": "Decrypt",
-    "time_wib": "2026-12-18 19:55 WIB",
-    "sentiment": "neutral"
+    "title": "Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the way for open onchain circulation",
+    "url": "https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092",
+    "source": "The Block",
+    "time_wib": "2026-12-18 18:17 WIB",
+    "sentiment": "bullish"
+   },
+   {
+    "title": "OKX credits regulated derivatives for its European volume surge",
+    "url": "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-18 18:03 WIB",
+    "sentiment": "bullish"
    }
   ],
   "as": [
@@ -139,11 +139,11 @@
     "sentiment": "neutral"
    },
    {
-    "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
-    "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
-    "source": "Decrypt",
-    "time_wib": "2026-12-19 04:36 WIB",
-    "sentiment": "bearish"
+    "title": "Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’",
+    "url": "https://cointelegraph.com/news/bittensor-upgrades-to-quantum-resistant-signatures-with-emergency-kill-switch?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-19 04:31 WIB",
+    "sentiment": "neutral"
    }
   ]
  },
@@ -158,22 +158,22 @@
    "text": "Dari 6 berita sesi ini: 0 bullish, 3 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “U.S. soldier convicted of wire fraud in Polymarket bets case over Maduro raid” | “Jack Dorsey’s Block to pay $964 million to settle DOJ anti-money laundering charges”. Netral: “Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more” | “Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K”."
   },
   "eropa": {
-   "tone": "bearish",
-   "counts": {
-    "bullish": 0,
-    "bearish": 1,
-    "neutral": 5
-   },
-   "text": "Dari 6 berita sesi ini: 0 bullish, 1 bearish, 5 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI”. Netral: “Standard Chartered sticks with bullish Arbitrum outlook despite crypto selloff” | “Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes”."
-  },
-  "as": {
-   "tone": "bearish",
+   "tone": "bullish",
    "counts": {
     "bullish": 2,
-    "bearish": 3,
-    "neutral": 1
+    "bearish": 0,
+    "neutral": 4
    },
-   "text": "Dari 6 berita sesi ini: 2 bullish, 3 bearish, 1 netral. Nada keseluruhan: Bearish. Sorotan — Bullish: “Anthropic soars 12% to close above $2 trillion market cap for the first time” | “SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens”. Bearish: “Prediction market odds of Lutnick leaving Commerce fall after Senate hearing” | “Binance restricts KuCoin transactions following EU sanctions”. Netral: “Here’s what happened in crypto today”."
+   "text": "Dari 6 berita sesi ini: 2 bullish, 0 bearish, 4 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the way for open onchain circulation” | “OKX credits regulated derivatives for its European volume surge”. Netral: “Standard Chartered sticks with bullish Arbitrum outlook despite crypto selloff” | “Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes”."
+  },
+  "as": {
+   "tone": "neutral",
+   "counts": {
+    "bullish": 2,
+    "bearish": 2,
+    "neutral": 2
+   },
+   "text": "Dari 6 berita sesi ini: 2 bullish, 2 bearish, 2 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “Anthropic soars 12% to close above $2 trillion market cap for the first time” | “SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens”. Bearish: “Prediction market odds of Lutnick leaving Commerce fall after Senate hearing” | “Binance restricts KuCoin transactions following EU sanctions”. Netral: “Here’s what happened in crypto today” | “Bittensor upgrades to quantum-resistant signatures with emergency ‘kill switch’”."
   }
  }
 }
