@@ -626,6 +626,15 @@ footer{font-size:11px}
 .tp-mean{grid-column:1/-1;color:var(--mu);font-size:12px;margin-top:-4px}
 .tp-take{margin-top:12px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0b0e14;font-size:13px;line-height:1.45}
 @media(max-width:560px){.tp-row{grid-template-columns:1fr auto}.tp-bar{grid-column:1/-1}}
+.wl-chart{display:block;width:100%;height:190px;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:#0b0e14}
+.wl-chart-cap{font-size:11px;color:var(--mu);margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 8px}
+.wl-lg{font-weight:600;white-space:nowrap}
+.sn-sent{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;border:1px solid var(--line);margin-right:5px;vertical-align:1px}
+.sn-sent.bullish{color:#86efac;border-color:#14532d;background:#0f2e1c}
+.sn-sent.bearish{color:#fca5a5;border-color:#7f1d1d;background:#3a1212}
+.sn-sent.neutral{color:#aab2c3;border-color:#2a3242;background:#171c27}
+.sn-sum{margin-top:8px;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:#121722;font-size:12px;line-height:1.4}
+.sn-sum .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;margin-bottom:3px}
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
 
@@ -2012,13 +2021,18 @@ function sessOpen(S,now){const p=wibParts(now),m=p.h*60+p.mi,wd=p.dow;
 function sessNewsHtml(k){const L=NEWS&&NEWS.sessions&&NEWS.sessions[k];
  if(!NEWS)return '<p class="sub" style="margin:6px 0 0">Memuat berita…</p>';
  if(!L||!L.length)return '<p class="sub" style="margin:6px 0 0">Belum ada berita untuk sesi ini.</p>';
- return '<ul class="sn-list">'+L.slice(0,5).map(n=>`<li><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><span class="sub">${esc(n.source)} · ${esc(n.time_wib)}</span></li>`).join("")+"</ul>"}
+ const lab={bullish:"Bullish",bearish:"Bearish",neutral:"Netral"};
+ return '<ul class="sn-list">'+L.slice(0,5).map(n=>{const st=["bullish","bearish"].includes(n.sentiment)?n.sentiment:"neutral";
+  return `<li><span class="sn-sent ${st}">${lab[st]}</span><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a><span class="sub">${esc(n.source)} · ${esc(n.time_wib)}</span></li>`}).join("")+"</ul>"}
+function sessSummaryHtml(k){const S=NEWS&&NEWS.summaries&&NEWS.summaries[k];if(!S)return"";
+ const tone=["bullish","bearish"].includes(S.tone)?S.tone:"neutral",lab={bullish:"Bullish",bearish:"Bearish",neutral:"Netral"}[tone],c=S.counts||{};
+ return `<div class="sn-sum"><div class="sh"><span>Ringkasan Sesi</span><span class="sn-sent ${tone}">${lab}</span></div><div>${esc(S.text||"")}</div><div class="sub" style="margin-top:3px">🟢 ${c.bullish||0} bullish · 🔴 ${c.bearish||0} bearish · ⚪ ${c.neutral||0} netral</div></div>`}
 function homeSessionsCard(){const now=Date.now();
  const cols=SESSIONS.map(S=>{const open=sessOpen(S,now);
   return `<div class="sn-col"><div class="sn-h"><b>${esc(S.name)}</b><span class="badge ${open?"b-live":""}" data-sess="${S.k}">${open?"Buka":"Tutup"}</span></div>
    <div class="sub">Jam sesi: ${esc(S.hours)} · Senin–Jumat</div>
    <div class="sn-c"><span class="sub">Negara:</span> ${esc(S.countries)}</div>
-   <div class="sn-t">Berita sesi ini</div>${sessNewsHtml(S.k)}</div>`}).join("");
+   ${sessSummaryHtml(S.k)}<div class="sn-t">Berita sesi ini</div>${sessNewsHtml(S.k)}</div>`}).join("");
  return `<div class="card" id="sesipasar"><h2>Sesi Pasar <span class="badge">${NEWS&&NEWS.updated?"berita "+esc(NEWS.updated):"WIB"}</span></h2>
   <div class="sn-grid">${cols}</div>
   <p class="sub" style="margin:8px 0 0">Status buka/tutup mengikuti jam WIB (akhir pekan tutup; crypto tetap jalan 24/7). Berita asli dari RSS publik (Cointelegraph, Decrypt, The Block, CNBC, BBC), dikelompokkan menurut sesi saat berita terbit. Klik judul untuk buka sumbernya.</p></div>`}
@@ -2537,6 +2551,7 @@ function wlCard(x){const st=String(x.status||"N/A"),c=wlStCls(st),live=typeof LI
    <div><span>TP2</span><b class="up">${wlPx(x.tp2)}</b>${wlDist(x.tp2,p)}</div>
    <div><span>TP3</span><b class="up">${wlPx(x.tp3)}</b>${wlDist(x.tp3,p)}</div>
   </div>
+  ${VIEW==="watchlist"?`<canvas class="wl-chart" data-wl-chart="${esc(x.id)}" aria-label="Chart 5 menit ${esc(x.pair||x.symbol||"")}"></canvas><div class="wl-chart-cap" data-wl-legend="${esc(x.id)}">Chart 5 menit · update tiap 5 menit</div>`:""}
   ${x.detail?`<div class="det">${esc(x.detail)}</div>`:""}
   <div class="det">Cek terakhir: ${esc(x.last_check||"N/A")}${x.added_at?" · ditambah "+esc(x.added_at):""}</div>
  </div>`}
@@ -2553,17 +2568,76 @@ function renderWatchlist(){const sec=$("watchlistsec");if(!sec)return;
  const items=W.items||[],act=items.filter(x=>!x.archived),arc=items.filter(x=>x.archived);
  const nEnt=items.filter(x=>x.status==="ENTERED").length;
  $("tot").textContent=act.length+" aktif";
- $("totsub").textContent=`${nEnt} sudah masuk posisi · ${arc.length} arsip · dicek terakhir ${W.last_check||"N/A"}`;
+ $("totsub").textContent=`${nEnt} sudah masuk posisi · dicek terakhir ${W.last_check||"N/A"}`;
  if($("upd"))$("upd").textContent=W.last_check?"Cek watchlist "+W.last_check:"";
  sec.innerHTML=`<p class="note">Dipantau bot tiap 5 menit dan otomatis masuk kalau syarat terpenuhi dan lolos batas risiko. Harga live diperbarui di browser tiap 5 detik. Jarak % = jarak level dari harga sekarang.</p>
   <div class="wl-h">Aktif</div>
   ${act.length?`<div class="wl-grid">${act.map(wlCard).join("")}</div>`:'<div class="card"><p class="sub">Tidak ada watchlist aktif.</p></div>'}
-  ${arc.length?`<details class="more" style="margin-top:14px"><summary>Arsip (${arc.length})</summary><div class="wl-grid" style="margin-top:8px">${arc.map(wlCard).join("")}</div></details>`:""}`}
+`}
+/* WL-CHART-START (Grok Bot, Dec 19 2026). Inline 5m candlestick charts from public Bitget/Binance klines, refreshed every 5 min. No keys, no orders. */
+const WLC={},WLC_TTL=5*60*1000;
+async function wlFetchKlines(sym){const c=WLC[sym];if(c&&Date.now()-c.at<WLC_TTL&&c.bars.length)return c.bars;
+ let bars=[];
+ try{const j=await fetchJson("https://api.bitget.com/api/v2/mix/market/candles?symbol="+encodeURIComponent(sym)+"&productType=USDT-FUTURES&granularity=5m&limit=72",{timeout:8000});
+  bars=((j&&j.data)||[]).map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4]})).filter(b=>b.h>0)}catch(e){}
+ if(!bars.length){try{const a=await fetchJson("https://fapi.binance.com/fapi/v1/klines?symbol="+encodeURIComponent(sym)+"&interval=5m&limit=72",{timeout:8000});
+  bars=(a||[]).map(r=>({t:+r[0],o:+r[1],h:+r[2],l:+r[3],c:+r[4]})).filter(b=>b.h>0)}catch(e){}}
+ bars.sort((a,b)=>a.t-b.t);
+ if(bars.length)WLC[sym]={at:Date.now(),bars};else if(c)return c.bars;
+ return bars}
+function wlChartLevels(x){const L=[];
+ if(x.position_open&&x.entry_fill!=null)L.push({v:+x.entry_fill,c:"#60a5fa",t:"Entry"});
+ if(x.trigger_px!=null)L.push({v:+x.trigger_px,c:"#a78bfa",t:"Trigger"});
+ if(Array.isArray(x.pull_zone)&&x.pull_zone.length===2){L.push({v:+x.pull_zone[0],c:"#a78bfa",t:"PB"});L.push({v:+x.pull_zone[1],c:"#a78bfa",t:""})}
+ if(x.sl!=null)L.push({v:+x.sl,c:"#ef4444",t:"SL"});
+ [["tp1","TP1"],["tp2","TP2"],["tp3","TP3"]].forEach(([k,n])=>{if(x[k]!=null)L.push({v:+x[k],c:"#22c55e",t:n})});
+ const out=[];L.forEach(l=>{if(!(l.v>0))return;const same=out.find(o=>Math.abs(o.v-l.v)<=Math.abs(l.v)*1e-9);if(same){if(l.t&&!same.t.split("/").includes(l.t))same.t=same.t?same.t+"/"+l.t:l.t}else out.push(Object.assign({},l))});return out}
+function wlDrawChart(cv,bars,x){const dpr=window.devicePixelRatio||1,W=cv.clientWidth||300,H=cv.clientHeight||170;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ g.font="10px system-ui,sans-serif";
+ if(!bars||!bars.length){g.fillStyle="#8a93a6";g.fillText("Chart 5m belum tersedia",10,H/2);return}
+ const lv=wlChartLevels(x);
+ let lo=Math.min(...bars.map(b=>b.l)),hi=Math.max(...bars.map(b=>b.h));
+ // include levels that are reasonably near the recent range so candles stay readable
+ const span=(hi-lo)||hi*0.01,nearLo=lo-span*3,nearHi=hi+span*3;
+ lv.forEach(l=>{if(l.v>=nearLo&&l.v<=nearHi){lo=Math.min(lo,l.v);hi=Math.max(hi,l.v)}});
+ const pad=(hi-lo)*0.08||hi*0.005;lo-=pad;hi+=pad;
+ const left=4,right=W-6,top=6,bot=H-16,n=bars.length,cw=(right-left)/n;
+ const Y=v=>bot-(v-lo)/(hi-lo)*(bot-top);
+ bars.forEach((b,i)=>{const cx=left+i*cw+cw/2,up=b.c>=b.o,col=up?"#22c55e":"#ef4444";
+  g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(cx,Y(b.h));g.lineTo(cx,Y(b.l));g.stroke();
+  const y1=Y(Math.max(b.o,b.c)),y2=Y(Math.min(b.o,b.c)),bw=Math.max(1,cw*0.62);
+  g.fillStyle=col;g.fillRect(cx-bw/2,y1,bw,Math.max(1,y2-y1))});
+ const labels=[];
+ lv.forEach(l=>{const off=l.v<lo||l.v>hi,y=off?(l.v<lo?bot:top):Y(l.v);
+  g.strokeStyle=l.c;g.lineWidth=1;g.setLineDash(off?[2,3]:[4,3]);g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke();g.setLineDash([]);
+  labels.push({y,c:l.c,txt:(l.t?l.t+" ":"")+(off?(l.v<lo?"↓ ":"↑ "):"")+wlPx(l.v)})});
+ labels.sort((a,b)=>a.y-b.y);
+ for(let i=1;i<labels.length;i++){if(labels[i].y-labels[i-1].y<11)labels[i].y=labels[i-1].y+11}
+ const edge={top:[],bot:[]};
+ lv.forEach(l=>{if(l.v>hi)edge.top.push(l);else if(l.v<lo)edge.bot.push(l)});
+ ["top","bot"].forEach(k=>{if(!edge[k].length)return;const txt=edge[k].map(l=>(l.t?l.t+" ":"")+wlPx(l.v)).join(" · ")+(k==="top"?" ↑":" ↓");
+  const yy=k==="top"?top+10:bot-13,tw=g.measureText(txt).width;
+  });
+ const lg=document.querySelector('[data-wl-legend="'+x.id+'"]');
+ if(lg)lg.innerHTML='<span class="sub">Chart 5m · update tiap 5 menit</span> '+lv.map(l=>`<span class="wl-lg" style="color:${l.c}">▬ ${esc((l.t||"level")+" "+wlPx(l.v))}</span>`).join(" ");
+ const f=t=>{const p=wibParts(t);return String(p.h).padStart(2,"0")+":"+String(p.mi).padStart(2,"0")};
+ g.fillStyle="#8a93a6";g.fillText(f(bars[0].t),left,H-4);const e=f(bars[n-1].t);g.fillText(e,right-g.measureText(e).width,H-4);
+ g.fillText("5m",left+(right-left)/2-6,H-4)}
+async function wlChartsRefresh(force){if(VIEW!=="watchlist"||typeof WL==="undefined"||!WL||!WL.items)return;
+ const items=WL.items.filter(x=>!x.archived);
+ await Promise.all(items.map(async x=>{const cv=document.querySelector('canvas[data-wl-chart="'+x.id+'"]');if(!cv)return;
+  if(force&&WLC[x.symbol])WLC[x.symbol].at=0;
+  const bars=await wlFetchKlines(x.symbol);const cv2=document.querySelector('canvas[data-wl-chart="'+x.id+'"]');if(cv2)wlDrawChart(cv2,bars,x)}))}
+let WLC_RT=null;window.addEventListener("resize",()=>{clearTimeout(WLC_RT);WLC_RT=setTimeout(()=>wlChartsRefresh(false),200)});
+setInterval(()=>wlChartsRefresh(true),5*60*1000);
+/* WL-CHART-END */
 /* WATCHLIST-VIEW-END */
 
 function render(opt){if(!D)return;
  const snap=(opt&&opt.skipSnap)?(function(){let saved;try{saved=JSON.parse(sessionStorage.getItem("deskUi")||"null")}catch(e){saved=null}return{open:(saved&&saved.open)||[],y:UI_SCROLL[VIEW]||0,view:VIEW,scroll:Object.assign({},UI_SCROLL,saved&&saved.scroll)}}()):snapUi();
- if(VIEW==="watchlist"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-watchlist"));if(typeof syncTabVisibility==="function")syncTabVisibility();renderWatchlist();if(typeof restoreUi==="function")restoreUi(snap);return}
+ if(VIEW==="watchlist"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-watchlist"));if(typeof syncTabVisibility==="function")syncTabVisibility();renderWatchlist();if(typeof restoreUi==="function")restoreUi(snap);wlChartsRefresh(false);return}
  if(VIEW==="ideas"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-ideas"));$("v-ideas")&&$("v-ideas").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderIdeas();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
  if(VIEW==="tpi"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-tpi"));$("v-tpi")&&$("v-tpi").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderTpi();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
  if(VIEW==="bitget"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-bitget"));$("v-bitget")&&$("v-bitget").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderBitget();restoreUi(snap);return}
