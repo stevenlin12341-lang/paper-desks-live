@@ -604,6 +604,21 @@ footer{font-size:11px}
 .wl-st.valid{color:#93c5fd;border-color:#1e3a8a;background:#0f1f3a}
 .wl-st.over{color:#fcd34d;border-color:#5a4410;background:#2e230c}
 .wl-h{font-size:13px;font-weight:600;margin:16px 0 8px}
+/* Thesis & Kelayakan TP (GB-45) */
+.wl-th{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.wl-th h4{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--tx)}
+.wl-th .sum{font-size:12px;line-height:1.4;margin:4px 0 6px;color:var(--mu)}
+.wl-tp{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;padding:5px 0;border-top:1px solid var(--line);font-size:12px}
+.wl-tp .lab{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wl-tp .lab.user{color:#c4b5fd}
+.wl-tp .rt{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.wl-tp .why{grid-column:1/-1;color:var(--mu);font-size:11px;line-height:1.35}
+.wl-ts{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.wl-ts.ok{color:#86efac;border-color:#14532d;background:#0f2e1c}
+.wl-ts.warn{color:#fcd34d;border-color:#5a4410;background:#2e230c}
+.wl-ts.bad{color:#fca5a5;border-color:#7f1d1d;background:#2e0f0f}
+.wl-ts.hit{color:#93c5fd;border-color:#1e3a8a;background:#0f1f3a}
+.wl-th .meta{font-size:11px;color:var(--mu);margin-top:4px}
 /* Sesi Pasar (Beranda) */
 .sn-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
 .sn-col{border:1px solid var(--line);border-radius:10px;padding:10px;background:#0b0e14;min-width:0}
@@ -2536,6 +2551,17 @@ function wlPx(n){n=n==null?NaN:+n;if(isNaN(n))return"—";const a=Math.abs(n);
 function wlLive(x){const s=String(x.symbol||"");if(typeof LIVE!=="undefined"&&LIVE[s]!=null)return +LIVE[s];return x.price_snapshot!=null?+x.price_snapshot:null}
 function wlStCls(st){st=String(st||"");if(st==="ENTERED")return"entered";if(st.indexOf("VALID")===0)return"valid";if(st==="OVERCHASED")return"over";return""}
 function wlDist(lvl,p){if(lvl==null||p==null||!p)return"";const d=(+lvl/p-1)*100;return` <span class="sub">(${d>0?"+":""}${d.toFixed(1)}%)</span>`}
+function wlTcls(st){st=String(st||"");if(st==="MASIH POSSIBLE")return"ok";if(st==="BUTUH BREAKOUT")return"warn";if(st==="BERAT"||st==="TIDAK VALID")return"bad";if(st==="SUDAH KENA")return"hit";return""}
+function wlThesis(x){const t=x.thesis;if(!t)return"";
+ if(t.available===false)return '<div class="wl-th"><h4>Thesis &amp; Kelayakan TP</h4><div class="sum">'+esc(t.thesis_summary||"Data analisis belum tersedia.")+'</div></div>';
+ const rows=(t.tps||[]).map(r=>{const d=r.dist_pct;const ds=(d==null||isNaN(+d))?"":(+d>0?"+":"")+(+d).toFixed(1)+"%";
+  const atr=(r.atr_days!=null&&r.status!=="SUDAH KENA")?" · "+(+r.atr_days).toFixed(1)+"× ATR":"";
+  return '<div class="wl-tp"><div class="lab '+(r.user_tp?"user":"")+'">'+esc(r.label)+' '+wlPx(r.price)+'</div><div class="rt"><span class="sub">'+ds+atr+'</span><span class="wl-ts '+wlTcls(r.status)+'">'+esc(r.status||"N/A")+'</span></div><div class="why">'+esc(r.note||"")+'</div></div>'}).join("");
+ const lg=String(x.side||"LONG").toUpperCase()==="LONG";
+ const lv=(t.levels_ahead||[]).slice(0,4).map(l=>wlPx(l.price)).join(" · ");
+ return '<div class="wl-th"><h4>Thesis &amp; Kelayakan TP <span class="wl-ts '+wlTcls(t.thesis_verdict)+'">'+esc(t.thesis_verdict||"N/A")+'</span></h4>'
+  +'<div class="sum">'+esc(t.thesis_summary||"")+'</div>'+rows
+  +'<div class="meta">'+(lv?"Level "+(lg?"resistance":"support")+" di depan: "+lv+" · ":"")+"ATR harian 14 "+(t.atr14_1d!=null?wlPx(t.atr14_1d):"N/A")+(t.atr14_1d_pct!=null?" ("+(+t.atr14_1d_pct).toFixed(1)+"%)":"")+" · data "+esc(t.klines_source||"N/A")+" "+esc(t.data_at||"")+(t.data_stale?" (cache)":"")+'</div></div>'}
 function wlCard(x){const st=String(x.status||"N/A"),c=wlStCls(st),live=typeof LIVE!=="undefined"&&LIVE[String(x.symbol||"")]!=null;
  const p=wlLive(x),long=String(x.side||"LONG").toUpperCase()==="LONG";
  const cardCls=x.archived?"arch":c;
@@ -2551,6 +2577,7 @@ function wlCard(x){const st=String(x.status||"N/A"),c=wlStCls(st),live=typeof LI
    <div><span>TP2</span><b class="up">${wlPx(x.tp2)}</b>${wlDist(x.tp2,p)}</div>
    <div><span>TP3</span><b class="up">${wlPx(x.tp3)}</b>${wlDist(x.tp3,p)}</div>
   </div>
+  ${VIEW==="watchlist"?wlThesis(x):""}
   ${VIEW==="watchlist"?`<canvas class="wl-chart" data-wl-chart="${esc(x.id)}" aria-label="Chart 5 menit ${esc(x.pair||x.symbol||"")}"></canvas><div class="wl-chart-cap" data-wl-legend="${esc(x.id)}">Chart 5 menit · update tiap 5 menit</div>`:""}
   ${x.detail?`<div class="det">${esc(x.detail)}</div>`:""}
   <div class="det">Cek terakhir: ${esc(x.last_check||"N/A")}${x.added_at?" · ditambah "+esc(x.added_at):""}</div>
