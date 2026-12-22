@@ -1,7 +1,7 @@
 {
  "ok": true,
- "updated": "2026-12-22 13:01 WIB",
- "fetched_ts": 1797919263,
+ "updated": "2026-12-22 14:03 WIB",
+ "fetched_ts": 1797922999,
  "sources_ok": [
   "Cointelegraph",
   "Decrypt",
@@ -15,6 +15,13 @@
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "Here’s what happened in crypto today",
+    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-22 13:00 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more",
     "url": "https://www.theblock.co/newsletters/the-daily/2026-12-21-strategys-saylor-bitcoin-quantum-upgrade-ethereum-og-moves-152-million-more-crypto-news-456446",
@@ -49,13 +56,6 @@
     "source": "CNBC",
     "time_wib": "2026-12-22 09:48 WIB",
     "sentiment": "neutral"
-   },
-   {
-    "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
-    "url": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-22 07:25 WIB",
-    "sentiment": "bearish"
    }
   ],
   "eropa": [
@@ -65,13 +65,6 @@
     "source": "Decrypt",
     "time_wib": "2026-12-21 21:28 WIB",
     "sentiment": "bullish"
-   },
-   {
-    "title": "Job seekers are tired of hearing your bad advice: It’s ‘oblivious to the realities of the current market’",
-    "url": "https://www.cnbc.com/make-it/2026/12/21/job-search-advice-job-seekers-are-tired-of-hiring.html",
-    "source": "CNBC",
-    "time_wib": "2026-12-21 21:15 WIB",
-    "sentiment": "neutral"
    },
    {
     "title": "MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa execs",
@@ -100,6 +93,13 @@
     "source": "Cointelegraph",
     "time_wib": "2026-12-21 20:28 WIB",
     "sentiment": "neutral"
+   },
+   {
+    "title": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
+    "url": "https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase",
+    "source": "Decrypt",
+    "time_wib": "2026-12-21 20:27 WIB",
+    "sentiment": "bullish"
    }
   ],
   "as": [
@@ -152,19 +152,19 @@
    "tone": "bearish",
    "counts": {
     "bullish": 0,
-    "bearish": 4,
-    "neutral": 2
+    "bearish": 3,
+    "neutral": 3
    },
-   "text": "Dari 6 berita sesi ini: 0 bullish, 4 bearish, 2 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more” | “US passes bill to ban prediction market bets on death and war”. Netral: “BitGo wins $100M ruling against Galaxy Digital over failed merger” | “China's record-low bond yields are stoking worries of a Japan-style stagnation”."
+   "text": "Dari 6 berita sesi ini: 0 bullish, 3 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more” | “US passes bill to ban prediction market bets on death and war”. Netral: “Here’s what happened in crypto today” | “BitGo wins $100M ruling against Galaxy Digital over failed merger”."
   },
   "eropa": {
    "tone": "bullish",
    "counts": {
-    "bullish": 2,
+    "bullish": 3,
     "bearish": 0,
-    "neutral": 4
+    "neutral": 3
    },
-   "text": "Dari 6 berita sesi ini: 2 bullish, 0 bearish, 4 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase” | “Aptos community approves post-quantum signatures with 100% support”. Netral: “Job seekers are tired of hearing your bad advice: It’s ‘oblivious to the realities of the current market’” | “MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa execs”."
+   "text": "Dari 6 berita sesi ini: 3 bullish, 0 bearish, 3 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase” | “Aptos community approves post-quantum signatures with 100% support”. Netral: “MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa execs” | “Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?”."
   },
   "as": {
    "tone": "bearish",
