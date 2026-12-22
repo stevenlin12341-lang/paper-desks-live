@@ -1,7 +1,7 @@
 {
  "ok": true,
- "updated": "2026-12-22 07:54 WIB",
- "fetched_ts": 1797900841,
+ "updated": "2026-12-22 09:59 WIB",
+ "fetched_ts": 1797908393,
  "sources_ok": [
   "Cointelegraph",
   "Decrypt",
@@ -15,6 +15,27 @@
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "US passes bill to ban prediction market bets on death and war",
+    "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
+    "source": "BBC Business",
+    "time_wib": "2026-12-22 09:55 WIB",
+    "sentiment": "bearish"
+   },
+   {
+    "title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
+    "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
+    "source": "CNBC",
+    "time_wib": "2026-12-22 09:53 WIB",
+    "sentiment": "bearish"
+   },
+   {
+    "title": "China's record-low bond yields are stoking worries of a Japan-style stagnation",
+    "url": "https://www.cnbc.com/2026/12/22/china-bonds-record-low-stagnation-japan.html",
+    "source": "CNBC",
+    "time_wib": "2026-12-22 09:48 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
     "url": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -34,20 +55,6 @@
     "url": "https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "time_wib": "2026-12-21 10:52 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
-    "url": "https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-21 08:32 WIB",
-    "sentiment": "bearish"
-   },
-   {
-    "title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
-    "url": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-20 14:43 WIB",
     "sentiment": "neutral"
    }
   ],
@@ -104,13 +111,6 @@
     "sentiment": "bearish"
    },
    {
-    "title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
-    "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-    "source": "CNBC",
-    "time_wib": "2026-12-22 06:37 WIB",
-    "sentiment": "bearish"
-   },
-   {
     "title": "Bank cyber incidents double in Europe as ECB flags AI, crypto risks",
     "url": "https://cointelegraph.com/news/bank-cyber-incidents-double-europe-ecb-flags-ai-crypto-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -137,6 +137,13 @@
     "source": "Cointelegraph",
     "time_wib": "2026-12-22 04:40 WIB",
     "sentiment": "bearish"
+   },
+   {
+    "title": "10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays",
+    "url": "https://www.cnbc.com/2026/12/21/treasury-yields-holiday-shortened-week.html",
+    "source": "CNBC",
+    "time_wib": "2026-12-22 04:07 WIB",
+    "sentiment": "bullish"
    }
   ]
  },
@@ -145,10 +152,10 @@
    "tone": "bearish",
    "counts": {
     "bullish": 0,
-    "bearish": 2,
+    "bearish": 3,
     "neutral": 3
    },
-   "text": "Dari 5 berita sesi ini: 0 bullish, 2 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “Bitcoin wallet provider Casa warns of phishing after customer data breach” | “Microsoft CEO warns AI risks tipping the scales in favor of hackers”. Netral: “South Korea’s Kakao Pay partners with Coinbase on won stablecoin push” | “Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate”."
+   "text": "Dari 6 berita sesi ini: 0 bullish, 3 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “US passes bill to ban prediction market bets on death and war” | “Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations”. Netral: “China's record-low bond yields are stoking worries of a Japan-style stagnation” | “South Korea’s Kakao Pay partners with Coinbase on won stablecoin push”."
   },
   "eropa": {
    "tone": "bullish",
@@ -162,11 +169,11 @@
   "as": {
    "tone": "bearish",
    "counts": {
-    "bullish": 0,
-    "bearish": 3,
+    "bullish": 1,
+    "bearish": 2,
     "neutral": 3
    },
-   "text": "Dari 6 berita sesi ini: 0 bullish, 3 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “Bangladesh banks begin restoring online services after cyberattack fears” | “Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations”. Netral: “Bank cyber incidents double in Europe as ECB flags AI, crypto risks” | “Here’s what happened in crypto today”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 2 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bullish: “10-year Treasury yield retakes 5%. Here’s why it’s rising before the holidays”. Bearish: “Bangladesh banks begin restoring online services after cyberattack fears” | “US Congress passes bill to ban prediction market bets on war, death”. Netral: “Bank cyber incidents double in Europe as ECB flags AI, crypto risks” | “Here’s what happened in crypto today”."
   }
  }
 }
