@@ -1,7 +1,7 @@
 {
  "ok": true,
- "updated": "2026-12-22 14:46 WIB",
- "fetched_ts": 1797925587,
+ "updated": "2026-12-22 17:01 WIB",
+ "fetched_ts": 1797933664,
  "sources_ok": [
   "Cointelegraph",
   "Decrypt",
@@ -15,6 +15,13 @@
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "Ondo founder’s mother plans to hire new CEO after court victory",
+    "url": "https://cointelegraph.com/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-22 14:55 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger",
     "url": "https://www.theblock.co/news/regulation/2026-12-22-bitgo-court-orders-galaxy-pay-100-million-456490",
@@ -49,16 +56,30 @@
     "source": "BBC Business",
     "time_wib": "2026-12-22 09:55 WIB",
     "sentiment": "bearish"
-   },
-   {
-    "title": "Congress passes bill to ban prediction market event contracts on terrorism, death, war and military operations",
-    "url": "https://www.cnbc.com/2026/12/21/congress-passes-first-prediction-market-bill.html",
-    "source": "CNBC",
-    "time_wib": "2026-12-22 09:53 WIB",
-    "sentiment": "bearish"
    }
   ],
   "eropa": [
+   {
+    "title": "Chip stocks fall after House passes bill tightening AI export controls",
+    "url": "https://www.cnbc.com/2026/12/22/asml-us-export-chip-rules-match-act-china.html",
+    "source": "CNBC",
+    "time_wib": "2026-12-22 16:50 WIB",
+    "sentiment": "bearish"
+   },
+   {
+    "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+    "url": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-22 16:27 WIB",
+    "sentiment": "neutral"
+   },
+   {
+    "title": "10-year yield remains above 5% as investors look ahead to a key inflation gauge",
+    "url": "https://www.cnbc.com/2026/12/22/us-treasury-yields-investors-key-inflation-gauge.html",
+    "source": "CNBC",
+    "time_wib": "2026-12-22 15:42 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase",
     "url": "https://decrypt.co/385574/tom-lees-bitmine-hits-5-of-ethereum-supply-with-latest-eth-purchase",
@@ -78,27 +99,6 @@
     "url": "https://cointelegraph.com/news/aptos-approves-post-quantum-signatures-100-support?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "time_wib": "2026-12-21 20:51 WIB",
-    "sentiment": "bullish"
-   },
-   {
-    "title": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
-    "url": "https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move",
-    "source": "Decrypt",
-    "time_wib": "2026-12-21 20:35 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "Strategy triples Bitcoin buying to 1,500 BTC as stock sales raise $630M",
-    "url": "https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-21 20:28 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase",
-    "url": "https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase",
-    "source": "Decrypt",
-    "time_wib": "2026-12-21 20:27 WIB",
     "sentiment": "bullish"
    }
   ],
@@ -152,19 +152,19 @@
    "tone": "bearish",
    "counts": {
     "bullish": 1,
-    "bearish": 3,
-    "neutral": 2
+    "bearish": 2,
+    "neutral": 3
    },
-   "text": "Dari 6 berita sesi ini: 1 bullish, 3 bearish, 2 netral. Nada keseluruhan: Bearish. Sorotan — Bullish: “BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger”. Bearish: “Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more” | “US passes bill to ban prediction market bets on death and war”. Netral: “Here’s what happened in crypto today” | “BitGo wins $100M ruling against Galaxy Digital over failed merger”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 2 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bullish: “BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger”. Bearish: “Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more” | “US passes bill to ban prediction market bets on death and war”. Netral: “Ondo founder’s mother plans to hire new CEO after court victory” | “Here’s what happened in crypto today”."
   },
   "eropa": {
    "tone": "bullish",
    "counts": {
-    "bullish": 3,
-    "bearish": 0,
+    "bullish": 2,
+    "bearish": 1,
     "neutral": 3
    },
-   "text": "Dari 6 berita sesi ini: 3 bullish, 0 bearish, 3 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase” | “Aptos community approves post-quantum signatures with 100% support”. Netral: “MoonPay to roll out stablecoin-linked Visa debit cards in January, hires former Kulipa execs” | “Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?”."
+   "text": "Dari 6 berita sesi ini: 2 bullish, 1 bearish, 3 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase” | “Aptos community approves post-quantum signatures with 100% support”. Bearish: “Chip stocks fall after House passes bill tightening AI export controls”. Netral: “Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume” | “10-year yield remains above 5% as investors look ahead to a key inflation gauge”."
   },
   "as": {
    "tone": "bearish",
