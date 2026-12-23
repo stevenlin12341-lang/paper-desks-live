@@ -1,15 +1,15 @@
 {
  "ok": true,
- "updated": "2026-12-23 08:05 WIB",
- "fetched_ts": 1797987909,
+ "updated": "2026-12-23 11:06 WIB",
+ "fetched_ts": 1797998798,
  "sources_ok": [
   "Cointelegraph",
-  "Decrypt",
   "The Block",
   "CNBC",
   "BBC Business"
  ],
  "sources_failed": [
+  "Decrypt:TimeoutError",
   "CoinDesk:HTTPError"
  ],
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
@@ -81,13 +81,6 @@
     "sentiment": "neutral"
    },
    {
-    "title": "Morning Minute: Tom Lee’s Bitmine Hits 5% of Ethereum—Now What?",
-    "url": "https://decrypt.co/385603/morning-minute-tom-lees-bitmine-hits-5-of-ethereum-now-what",
-    "source": "Decrypt",
-    "time_wib": "2026-12-22 20:06 WIB",
-    "sentiment": "neutral"
-   },
-   {
     "title": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
     "url": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -95,10 +88,17 @@
     "sentiment": "neutral"
    },
    {
-    "title": "Galaxy Digital Must Pay BitGo $100M for Scrapping $1.2B Crypto Merger, Judge Rules",
-    "url": "https://decrypt.co/385602/galaxy-must-pay-bitgo-100m-for-scrapping-1-2b-crypto-merger-judge-rules",
-    "source": "Decrypt",
-    "time_wib": "2026-12-22 19:56 WIB",
+    "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
+    "url": "https://cointelegraph.com/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-22 19:21 WIB",
+    "sentiment": "neutral"
+   },
+   {
+    "title": "Banks vs crypto: Who is more resilient to AI and quantum threats?",
+    "url": "https://cointelegraph.com/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-22 19:01 WIB",
     "sentiment": "neutral"
    }
   ],
