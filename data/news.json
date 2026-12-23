@@ -1,20 +1,41 @@
 {
  "ok": true,
- "updated": "2026-12-23 11:06 WIB",
- "fetched_ts": 1797998798,
+ "updated": "2026-12-23 14:07 WIB",
+ "fetched_ts": 1798009630,
  "sources_ok": [
   "Cointelegraph",
+  "Decrypt",
   "The Block",
   "CNBC",
   "BBC Business"
  ],
  "sources_failed": [
-  "Decrypt:TimeoutError",
   "CoinDesk:HTTPError"
  ],
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 million on Variational, and more",
+    "url": "https://www.theblock.co/newsletters/the-daily/2026-12-23-zcash-bitcoin-jump-anthropic-cryptography-research-circle-300-million-variational-more-crypto-news-456621",
+    "source": "The Block",
+    "time_wib": "2026-12-23 13:00 WIB",
+    "sentiment": "bullish"
+   },
+   {
+    "title": "Here’s what happened in crypto today",
+    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-23 12:57 WIB",
+    "sentiment": "neutral"
+   },
+   {
+    "title": "Governments take services offline as AI hackers threaten Christmas",
+    "url": "https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-23 11:07 WIB",
+    "sentiment": "bearish"
+   },
    {
     "title": "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
     "url": "https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -34,27 +55,6 @@
     "url": "https://cointelegraph.com/news/ondo-founders-mother-seek-new-ceo-court-win?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "time_wib": "2026-12-22 14:55 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger",
-    "url": "https://www.theblock.co/news/regulation/2026-12-22-bitgo-court-orders-galaxy-pay-100-million-456490",
-    "source": "The Block",
-    "time_wib": "2026-12-22 14:43 WIB",
-    "sentiment": "bullish"
-   },
-   {
-    "title": "Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more",
-    "url": "https://www.theblock.co/newsletters/the-daily/2026-12-21-strategys-saylor-bitcoin-quantum-upgrade-ethereum-og-moves-152-million-more-crypto-news-456446",
-    "source": "The Block",
-    "time_wib": "2026-12-22 11:45 WIB",
-    "sentiment": "bearish"
-   },
-   {
-    "title": "BitGo wins $100M ruling against Galaxy Digital over failed merger",
-    "url": "https://cointelegraph.com/news/bitgo-wins-100m-ruling-against-galaxy-digital-over-failed-merger?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-22 10:36 WIB",
     "sentiment": "neutral"
    }
   ],
@@ -81,6 +81,13 @@
     "sentiment": "neutral"
    },
    {
+    "title": "Morning Minute: Tom Lee’s Bitmine Hits 5% of Ethereum—Now What?",
+    "url": "https://decrypt.co/385603/morning-minute-tom-lees-bitmine-hits-5-of-ethereum-now-what",
+    "source": "Decrypt",
+    "time_wib": "2026-12-22 20:06 WIB",
+    "sentiment": "neutral"
+   },
+   {
     "title": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
     "url": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
@@ -88,17 +95,10 @@
     "sentiment": "neutral"
    },
    {
-    "title": "Russia passes bill with up to 5 years in prison for illegal crypto mining",
-    "url": "https://cointelegraph.com/news/russia-pass-bill-prison-illegal-crypto-mining?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-22 19:21 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "Banks vs crypto: Who is more resilient to AI and quantum threats?",
-    "url": "https://cointelegraph.com/news/banks-vs-crypto-ai-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-22 19:01 WIB",
+    "title": "Galaxy Digital Must Pay BitGo $100M for Scrapping $1.2B Crypto Merger, Judge Rules",
+    "url": "https://decrypt.co/385602/galaxy-must-pay-bitgo-100m-for-scrapping-1-2b-crypto-merger-judge-rules",
+    "source": "Decrypt",
+    "time_wib": "2026-12-22 19:56 WIB",
     "sentiment": "neutral"
    }
   ],
@@ -118,18 +118,11 @@
     "sentiment": "neutral"
    },
    {
-    "title": "Crypto exchange Paribu halts withdrawals after hot wallet incident",
+    "title": "Crypto exchange Paribu to cover losses after hot wallet theft",
     "url": "https://cointelegraph.com/news/crypto-exchange-paribu-halts-withdrawals-after-hot-wallet-incident?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "time_wib": "2026-12-23 06:02 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "Here’s what happened in crypto today",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-23 05:41 WIB",
-    "sentiment": "neutral"
+    "sentiment": "bearish"
    },
    {
     "title": "Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes",
@@ -144,6 +137,13 @@
     "source": "CNBC",
     "time_wib": "2026-12-23 04:02 WIB",
     "sentiment": "neutral"
+   },
+   {
+    "title": "Gemini expands prediction market business as crypto trading slows",
+    "url": "https://cointelegraph.com/news/gemini-expands-prediction-market-business-crypto-trading-slows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-23 03:29 WIB",
+    "sentiment": "neutral"
    }
   ]
  },
@@ -155,7 +155,7 @@
     "bearish": 1,
     "neutral": 4
    },
-   "text": "Dari 6 berita sesi ini: 1 bullish, 1 bearish, 4 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger”. Bearish: “Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more”. Netral: “US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’” | “Why TV prices are beating inflation”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 1 bearish, 4 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 million on Variational, and more”. Bearish: “Governments take services offline as AI hackers threaten Christmas”. Netral: “Here’s what happened in crypto today” | “US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’”."
   },
   "eropa": {
    "tone": "neutral",
@@ -167,13 +167,13 @@
    "text": "Dari 6 berita sesi ini: 0 bullish, 0 bearish, 6 netral. Nada keseluruhan: Netral. Sorotan — Netral: “USDC issuer Circle commits $300M to Arc derivatives deal with Variational” | “Stacks moves up post-quantum upgrade target to Q1 2027”."
   },
   "as": {
-   "tone": "bullish",
+   "tone": "neutral",
    "counts": {
     "bullish": 1,
-    "bearish": 0,
-    "neutral": 5
+    "bearish": 1,
+    "neutral": 4
    },
-   "text": "Dari 6 berita sesi ini: 1 bullish, 0 bearish, 5 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes”. Netral: “Jim Cramer says these 5 stocks would make great Christmas gifts for your kids” | “Jim Cramer identifies 5 stock market ‘no-fly zones’ for investors to avoid”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 1 bearish, 4 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “Zcash surges 25%, bitcoin edges higher after Anthropic publishes post-quantum research notes”. Bearish: “Crypto exchange Paribu to cover losses after hot wallet theft”. Netral: “Jim Cramer says these 5 stocks would make great Christmas gifts for your kids” | “Jim Cramer identifies 5 stock market ‘no-fly zones’ for investors to avoid”."
   }
  }
 }
