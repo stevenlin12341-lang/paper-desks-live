@@ -1,7 +1,7 @@
 {
  "ok": true,
- "updated": "2026-12-23 07:49 WIB",
- "fetched_ts": 1797986993,
+ "updated": "2026-12-23 08:05 WIB",
+ "fetched_ts": 1797987909,
  "sources_ok": [
   "Cointelegraph",
   "Decrypt",
@@ -15,6 +15,13 @@
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’",
+    "url": "https://cointelegraph.com/news/us-lawmakers-urge-crypto-banks-to-go-post-quantum-in-no-fail-mission?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-23 07:55 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "Why TV prices are beating inflation",
     "url": "https://www.bbc.co.uk/news/articles/cw0740mk59ydo?at_medium=RSS&at_campaign=rss",
@@ -49,13 +56,6 @@
     "source": "Cointelegraph",
     "time_wib": "2026-12-22 10:36 WIB",
     "sentiment": "neutral"
-   },
-   {
-    "title": "US passes bill to ban prediction market bets on death and war",
-    "url": "https://www.bbc.co.uk/news/articles/c6y88941pj2vo?at_medium=RSS&at_campaign=rss",
-    "source": "BBC Business",
-    "time_wib": "2026-12-22 09:55 WIB",
-    "sentiment": "bearish"
    }
   ],
   "eropa": [
@@ -149,13 +149,13 @@
  },
  "summaries": {
   "asia": {
-   "tone": "bearish",
+   "tone": "neutral",
    "counts": {
     "bullish": 1,
-    "bearish": 2,
-    "neutral": 3
+    "bearish": 1,
+    "neutral": 4
    },
-   "text": "Dari 6 berita sesi ini: 1 bullish, 2 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bullish: “BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger”. Bearish: “Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more” | “US passes bill to ban prediction market bets on death and war”. Netral: “Why TV prices are beating inflation” | “Ondo founder’s mother plans to hire new CEO after court victory”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 1 bearish, 4 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “BitGo shares jump 8% after court orders Galaxy Digital to pay $100 million over failed merger”. Bearish: “Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more”. Netral: “US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’” | “Why TV prices are beating inflation”."
   },
   "eropa": {
    "tone": "neutral",
