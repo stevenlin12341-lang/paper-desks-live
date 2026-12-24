@@ -1,7 +1,7 @@
 {
  "ok": true,
- "updated": "2026-12-24 11:08 WIB",
- "fetched_ts": 1798085303,
+ "updated": "2026-12-24 12:27 WIB",
+ "fetched_ts": 1798090042,
  "sources_ok": [
   "Cointelegraph",
   "Decrypt",
@@ -15,6 +15,13 @@
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "Over 70% of surveyed Korean banks, brokers eye stablecoin deals",
+    "url": "https://cointelegraph.com/news/over-70-of-surveyed-korean-banks-brokers-eye-stablecoin-deals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-24 11:27 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "Singapore police, Tether recover $3.8M in stolen crypto in 6 hours",
     "url": "https://cointelegraph.com/news/singapore-police-tether-recover-38m-in-stolen-crypto-in-6-hours?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -49,13 +56,6 @@
     "source": "The Block",
     "time_wib": "2026-12-23 13:00 WIB",
     "sentiment": "bullish"
-   },
-   {
-    "title": "Governments take services offline as AI hackers threaten Christmas",
-    "url": "https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-23 11:07 WIB",
-    "sentiment": "bearish"
    }
   ],
   "eropa": [
@@ -125,13 +125,6 @@
     "sentiment": "neutral"
    },
    {
-    "title": "Here’s what happened in crypto today",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-24 04:19 WIB",
-    "sentiment": "neutral"
-   },
-   {
     "title": "Crypto inflows to sanctioned entities fell 32% to nearly $60 billion in 2026: TRM Labs",
     "url": "https://www.theblock.co/news/regulation/2026-12-23-crypto-inflows-to-sanctioned-entities-fell-32-to-nearly-60-billion-in-2026-trm-labs-456655",
     "source": "The Block",
@@ -144,18 +137,25 @@
     "source": "CNBC",
     "time_wib": "2026-12-24 04:10 WIB",
     "sentiment": "bullish"
+   },
+   {
+    "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
+    "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
+    "source": "CNBC",
+    "time_wib": "2026-12-24 04:02 WIB",
+    "sentiment": "bearish"
    }
   ]
  },
  "summaries": {
   "asia": {
-   "tone": "bearish",
+   "tone": "neutral",
    "counts": {
     "bullish": 1,
-    "bearish": 2,
-    "neutral": 3
+    "bearish": 1,
+    "neutral": 4
    },
-   "text": "Dari 6 berita sesi ini: 1 bullish, 2 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bullish: “Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 million on Variational, and more”. Bearish: “Evernode to shut down and relaunch after hack, warns against buying EVR” | “Governments take services offline as AI hackers threaten Christmas”. Netral: “Singapore police, Tether recover $3.8M in stolen crypto in 6 hours” | “5 unsettling ways AI could change privacy forever”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 1 bearish, 4 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 million on Variational, and more”. Bearish: “Evernode to shut down and relaunch after hack, warns against buying EVR”. Netral: “Over 70% of surveyed Korean banks, brokers eye stablecoin deals” | “Singapore police, Tether recover $3.8M in stolen crypto in 6 hours”."
   },
   "eropa": {
    "tone": "bearish",
@@ -167,13 +167,13 @@
    "text": "Dari 6 berita sesi ini: 0 bullish, 1 bearish, 5 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “Paribu puts hot wallet theft at $13.6M as withdrawals resume”. Netral: “Morning Minute: Claude Calls Zcash 'Most Sophisticated Cryptography Ever'” | “UAE investor exits 49% WLFI stake ahead of US probes: Report”."
   },
   "as": {
-   "tone": "bullish",
+   "tone": "neutral",
    "counts": {
     "bullish": 1,
-    "bearish": 0,
-    "neutral": 5
+    "bearish": 1,
+    "neutral": 4
    },
-   "text": "Dari 6 berita sesi ini: 1 bullish, 0 bearish, 5 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “10-year Treasury yield rises to 5.02% as inflation remains elevated”. Netral: “Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children” | “From CZ to Crypto Mom: 10 standout interviews from The Block in 2026”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 1 bearish, 4 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “10-year Treasury yield rises to 5.02% as inflation remains elevated”. Bearish: “Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand”. Netral: “Inside India newsletter: One of the world’s biggest digital markets moves to curb social media, AI use by children” | “From CZ to Crypto Mom: 10 standout interviews from The Block in 2026”."
   }
  }
 }
