@@ -1,7 +1,7 @@
 {
  "ok": true,
- "updated": "2026-12-25 11:02 WIB",
- "fetched_ts": 1798171365,
+ "updated": "2026-12-25 14:01 WIB",
+ "fetched_ts": 1798182104,
  "sources_ok": [
   "Cointelegraph",
   "Decrypt",
@@ -15,6 +15,13 @@
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "Here’s what happened in crypto today",
+    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-25 13:00 WIB",
+    "sentiment": "neutral"
+   },
    {
     "title": "Asia’s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way",
     "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-tokenization-push-2026-455761",
@@ -49,13 +56,6 @@
     "source": "Cointelegraph",
     "time_wib": "2026-12-24 09:53 WIB",
     "sentiment": "neutral"
-   },
-   {
-    "title": "Evernode to shut down and relaunch after hack, warns against buying EVR",
-    "url": "https://cointelegraph.com/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-24 08:28 WIB",
-    "sentiment": "bearish"
    }
   ],
   "eropa": [
@@ -71,13 +71,6 @@
     "url": "https://www.theblock.co/news/regulation/2026-12-24-asias-crypto-regulation-enters-new-phase-of-maturity-in-2026-as-stablecoins-take-center-stage-455121",
     "source": "The Block",
     "time_wib": "2026-12-24 21:01 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "Here’s what happened in crypto today",
-    "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-24 20:25 WIB",
     "sentiment": "neutral"
    },
    {
@@ -99,6 +92,13 @@
     "url": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
     "source": "Cointelegraph",
     "time_wib": "2026-12-24 16:08 WIB",
+    "sentiment": "neutral"
+   },
+   {
+    "title": "Ondo Finance and Mizuho affiliate to explore tokenization of Japanese ETFs",
+    "url": "https://www.theblock.co/news/business/2026-12-24-ondo-finance-mizuho-mou-456681",
+    "source": "The Block",
+    "time_wib": "2026-12-24 15:25 WIB",
     "sentiment": "neutral"
    }
   ],
@@ -149,13 +149,13 @@
  },
  "summaries": {
   "asia": {
-   "tone": "neutral",
+   "tone": "bullish",
    "counts": {
     "bullish": 1,
-    "bearish": 1,
-    "neutral": 4
+    "bearish": 0,
+    "neutral": 5
    },
-   "text": "Dari 6 berita sesi ini: 1 bullish, 1 bearish, 4 netral. Nada keseluruhan: Netral. Sorotan — Bullish: “Asia’s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way”. Bearish: “Evernode to shut down and relaunch after hack, warns against buying EVR”. Netral: “6 of the biggest crypto security questions this year” | “UAE ‘Spy Sheikh’ gives up 49% stake in Trump family’s proposed crypto bank, source says”."
+   "text": "Dari 6 berita sesi ini: 1 bullish, 0 bearish, 5 netral. Nada keseluruhan: Bullish. Sorotan — Bullish: “Asia’s tokenization push gains momentum in 2026 as Singapore and Hong Kong lead the way”. Netral: “Here’s what happened in crypto today” | “6 of the biggest crypto security questions this year”."
   },
   "eropa": {
    "tone": "neutral",
