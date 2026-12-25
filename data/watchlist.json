@@ -10,8 +10,8 @@
   "STX_SHORT",
   "VVV_LONG"
  ],
- "last_check": "2026-12-25 05:08 WIB",
- "skip_check": "2026-12-25 05:07 WIB",
+ "last_check": "2026-12-25 08:01 WIB",
+ "skip_check": "2026-12-25 08:01 WIB",
  "cadence": "dicek + auto-eksekusi tiap 5 menit oleh bot di komputer (read-only di situs)",
  "items": [
   {
@@ -32,9 +32,9 @@
    "tp1": 0.003,
    "tp2": 0.0033,
    "tp3": 0.003642,
-   "price_snapshot": 0.003039,
-   "close_4h": 0.002992,
-   "last_check": "2026-12-25 05:08 WIB",
+   "price_snapshot": 0.003225,
+   "close_4h": 0.003183,
+   "last_check": "2026-12-25 08:01 WIB",
    "added_at": "2026-12-14 22:50 WIB",
    "valid_at": "2026-12-18 20:31 WIB",
    "entered_at": "2026-12-20 21:05 WIB",
@@ -43,46 +43,42 @@
    "position_open": true,
    "thesis": {
     "available": true,
-    "price": 0.003032,
-    "price_source": "Bitget (cache)",
+    "price": 0.003225,
+    "price_source": "Bitget",
     "klines_source": "Bitget",
     "data_stale": false,
-    "data_at": "2026-12-25 05:06 WIB",
+    "data_at": "2026-12-25 08:01 WIB",
     "invalidation_level": 0.002265,
-    "last_4h_close": 0.002992,
+    "last_4h_close": 0.003185,
     "thesis_intact": true,
-    "dist_to_invalid_pct": 33.86,
+    "dist_to_invalid_pct": 42.38,
     "trend_4h": {
-     "label": "NAIK",
-     "score": 2,
-     "close": 0.003032,
-     "ema20": 0.00280026,
-     "ema50": 0.00269856,
-     "rsi14": 66.22714033,
-     "structure": "HH/LL",
-     "last_swing_high": 0.003125,
+     "label": "SIDEWAYS",
+     "score": 0,
+     "close": 0.003225,
+     "ema20": 0.00285389,
+     "ema50": 0.00272497,
+     "rsi14": 72.42530964,
+     "structure": "LH/LL",
+     "last_swing_high": 0.002796,
      "last_swing_low": 0.002463
     },
     "trend_1d": {
      "label": "NAIK",
      "score": 2,
-     "close": 0.003032,
-     "ema20": 0.00265885,
-     "ema50": 0.0029974,
-     "rsi14": 59.27459617,
+     "close": 0.003225,
+     "ema20": 0.00267723,
+     "ema50": 0.00300497,
+     "rsi14": 63.05226065,
      "structure": "HH/HL",
      "last_swing_high": 0.002936,
      "last_swing_low": 0.002463
     },
-    "ema50_1d": 0.002997397195549096,
+    "ema50_1d": 0.0030049658230000766,
     "daily_regime": "transisi",
     "atr14_1d": 0.0002639217772458488,
-    "atr14_1d_pct": 8.7,
+    "atr14_1d_pct": 8.18,
     "levels_ahead": [
-     {
-      "price": 0.003125,
-      "label": "high 30 hari (23 Dec)"
-     },
      {
       "price": 0.003688,
       "label": "swing high 10 Nov"
@@ -100,51 +96,41 @@
       "label": "swing high 29 Oct"
      }
     ],
-    "extreme_since": 0.003125,
+    "extreme_since": 0.003275,
     "tps": [
      {
       "label": "TP1",
       "price": 0.003,
       "user_tp": false,
-      "dist_pct": -1.06,
-      "atr_days": 0.12,
+      "dist_pct": -6.98,
+      "atr_days": 0.85,
       "resistances_between": [],
       "status": "SUDAH KENA",
-      "note": "level 0.003 sudah tersentuh (ekstrem sejak masuk 0.003125)."
+      "note": "level 0.003 sudah tersentuh (ekstrem sejak masuk 0.003275)."
      },
      {
       "label": "TP2",
       "price": 0.0033,
       "user_tp": false,
-      "dist_pct": 8.84,
-      "atr_days": 1.02,
-      "resistances_between": [
-       {
-        "price": 0.003125,
-        "label": "high 30 hari (23 Dec)"
-       }
-      ],
-      "status": "BUTUH BREAKOUT",
-      "note": "butuh naik 8.8% (~1.0x ATR harian); 1 resistance di jalan, terdekat 0.003125 (high 30 hari (23 Dec)); tren 4h+1d searah."
+      "dist_pct": 2.33,
+      "atr_days": 0.28,
+      "resistances_between": [],
+      "status": "MASIH POSSIBLE",
+      "note": "butuh naik 2.3% (~0.3x ATR harian); tidak ada resistance besar di jalan; tren 1d searah."
      },
      {
       "label": "TP3",
       "price": 0.003642,
       "user_tp": false,
-      "dist_pct": 20.12,
-      "atr_days": 2.31,
-      "resistances_between": [
-       {
-        "price": 0.003125,
-        "label": "high 30 hari (23 Dec)"
-       }
-      ],
-      "status": "BUTUH BREAKOUT",
-      "note": "butuh naik 20.1% (~2.3x ATR harian); 1 resistance di jalan, terdekat 0.003125 (high 30 hari (23 Dec)); tren 4h+1d searah."
+      "dist_pct": 12.93,
+      "atr_days": 1.58,
+      "resistances_between": [],
+      "status": "MASIH POSSIBLE",
+      "note": "butuh naik 12.9% (~1.6x ATR harian); tidak ada resistance besar di jalan; tren 1d searah."
      }
     ],
-    "thesis_verdict": "BUTUH BREAKOUT",
-    "thesis_summary": "Thesis masih utuh (harga 0.003032, 33.9% dari invalid 0.002265 di close 4h); tren 4h NAIK (HH/LL, RSI 66), 1d NAIK (HH/HL, RSI 59). Rezim harian transisi (EMA50 1d 0.0029974)."
+    "thesis_verdict": "MASIH POSSIBLE",
+    "thesis_summary": "Thesis masih utuh (harga 0.003225, 42.4% dari invalid 0.002265 di close 4h); tren 4h SIDEWAYS (LH/LL, RSI 72), 1d NAIK (HH/HL, RSI 63). Rezim harian transisi (EMA50 1d 0.00300497)."
    }
   },
   {
@@ -168,9 +154,9 @@
    "tp1": 0.0219,
    "tp2": 0.0185,
    "tp3": 0.01542,
-   "price_snapshot": 0.02841,
-   "close_4h": 0.02837,
-   "last_check": "2026-12-25 05:08 WIB",
+   "price_snapshot": 0.02848,
+   "close_4h": 0.02846,
+   "last_check": "2026-12-25 08:01 WIB",
    "added_at": "2026-12-23 08:50 WIB",
    "valid_at": "2026-12-23 17:01 WIB",
    "entered_at": "2026-12-23 17:02 WIB",
@@ -179,22 +165,22 @@
    "position_open": true,
    "thesis": {
     "available": true,
-    "price": 0.02843,
-    "price_source": "Bitget (cache)",
+    "price": 0.02845,
+    "price_source": "Bitget",
     "klines_source": "Bitget",
     "data_stale": false,
-    "data_at": "2026-12-25 05:06 WIB",
+    "data_at": "2026-12-25 08:01 WIB",
     "invalidation_level": 0.030262,
-    "last_4h_close": 0.02835,
+    "last_4h_close": 0.02844,
     "thesis_intact": true,
-    "dist_to_invalid_pct": 6.05,
+    "dist_to_invalid_pct": 5.99,
     "trend_4h": {
      "label": "NAIK",
      "score": 4,
-     "close": 0.02843,
-     "ema20": 0.02702556,
-     "ema50": 0.02630093,
-     "rsi14": 64.98848631,
+     "close": 0.02845,
+     "ema20": 0.02716208,
+     "ema50": 0.02638549,
+     "rsi14": 65.1121848,
      "structure": "HH/HL",
      "last_swing_high": 0.02914,
      "last_swing_low": 0.02515
@@ -202,18 +188,18 @@
     "trend_1d": {
      "label": "NAIK",
      "score": 4,
-     "close": 0.02843,
-     "ema20": 0.02546251,
-     "ema50": 0.0236925,
-     "rsi14": 61.65579843,
+     "close": 0.02845,
+     "ema20": 0.02546442,
+     "ema50": 0.02369329,
+     "rsi14": 61.70214275,
      "structure": "HH/HL",
      "last_swing_high": 0.02841,
      "last_swing_low": 0.02386
     },
-    "ema50_1d": 0.023692501267333244,
+    "ema50_1d": 0.023693285581058734,
     "daily_regime": "bullish",
     "atr14_1d": 0.002529362458327304,
-    "atr14_1d_pct": 8.9,
+    "atr14_1d_pct": 8.89,
     "levels_ahead": [
      {
       "price": 0.02386,
@@ -250,8 +236,8 @@
       "label": "TP1",
       "price": 0.0219,
       "user_tp": false,
-      "dist_pct": -22.97,
-      "atr_days": 2.58,
+      "dist_pct": -23.02,
+      "atr_days": 2.59,
       "resistances_between": [
        {
         "price": 0.02386,
@@ -269,7 +255,7 @@
       "label": "TP2",
       "price": 0.0185,
       "user_tp": false,
-      "dist_pct": -34.93,
+      "dist_pct": -34.97,
       "atr_days": 3.93,
       "resistances_between": [
        {
@@ -290,14 +276,14 @@
        }
       ],
       "status": "BERAT",
-      "note": "butuh turun 34.9% (~3.9x ATR harian); 4 support di jalan, terdekat 0.02386 (swing low 20 Dec); tren 4h+1d masih berlawanan."
+      "note": "butuh turun 35.0% (~3.9x ATR harian); 4 support di jalan, terdekat 0.02386 (swing low 20 Dec); tren 4h+1d masih berlawanan."
      },
      {
       "label": "TP3",
       "price": 0.01542,
       "user_tp": false,
-      "dist_pct": -45.76,
-      "atr_days": 5.14,
+      "dist_pct": -45.8,
+      "atr_days": 5.15,
       "resistances_between": [
        {
         "price": 0.02386,
@@ -325,11 +311,11 @@
        }
       ],
       "status": "BERAT",
-      "note": "butuh turun 45.8% (~5.1x ATR harian); 6 support di jalan, terdekat 0.02386 (swing low 20 Dec); tren 4h+1d masih berlawanan."
+      "note": "butuh turun 45.8% (~5.2x ATR harian); 6 support di jalan, terdekat 0.02386 (swing low 20 Dec); tren 4h+1d masih berlawanan."
      }
     ],
     "thesis_verdict": "BERAT",
-    "thesis_summary": "Thesis masih utuh (harga 0.02843, 6.1% dari invalid 0.030262 di close 4h); tren 4h NAIK (HH/HL, RSI 65), 1d NAIK (HH/HL, RSI 62). Rezim harian bullish (EMA50 1d 0.0236925)."
+    "thesis_summary": "Thesis masih utuh (harga 0.02845, 6.0% dari invalid 0.030262 di close 4h); tren 4h NAIK (HH/HL, RSI 65), 1d NAIK (HH/HL, RSI 62). Rezim harian bullish (EMA50 1d 0.02369329)."
    }
   },
   {
@@ -353,9 +339,9 @@
    "tp1": 0.8,
    "tp2": 0.876,
    "tp3": 1.11,
-   "price_snapshot": 0.7552,
-   "close_4h": 0.7493,
-   "last_check": "2026-12-25 05:08 WIB",
+   "price_snapshot": 0.7631,
+   "close_4h": 0.7677,
+   "last_check": "2026-12-25 08:01 WIB",
    "added_at": "2026-12-20 15:23 WIB",
    "valid_at": "2026-12-21 19:10 WIB",
    "entered_at": "2026-12-23 07:49 WIB",
@@ -364,22 +350,22 @@
    "position_open": true,
    "thesis": {
     "available": true,
-    "price": 0.7565,
-    "price_source": "Bitget (cache)",
+    "price": 0.7635,
+    "price_source": "Bitget",
     "klines_source": "Bitget",
     "data_stale": false,
-    "data_at": "2026-12-25 05:06 WIB",
+    "data_at": "2026-12-25 08:01 WIB",
     "invalidation_level": 0.678,
-    "last_4h_close": 0.7499,
+    "last_4h_close": 0.7678,
     "thesis_intact": true,
-    "dist_to_invalid_pct": 11.58,
+    "dist_to_invalid_pct": 12.61,
     "trend_4h": {
      "label": "NAIK",
      "score": 2,
-     "close": 0.7565,
-     "ema20": 0.75368067,
-     "ema50": 0.75497628,
-     "rsi14": 51.18415669,
+     "close": 0.7635,
+     "ema20": 0.75558954,
+     "ema50": 0.75574149,
+     "rsi14": 53.11018257,
      "structure": "HH/HL",
      "last_swing_high": 0.7835,
      "last_swing_low": 0.7544
@@ -387,18 +373,18 @@
     "trend_1d": {
      "label": "TURUN",
      "score": -4,
-     "close": 0.7565,
-     "ema20": 0.77450664,
-     "ema50": 0.96170379,
-     "rsi14": 45.79335122,
+     "close": 0.7635,
+     "ema20": 0.7751733,
+     "ema50": 0.9619783,
+     "rsi14": 46.34709138,
      "structure": "LH/LL",
      "last_swing_high": 0.8442,
      "last_swing_low": 0.6967
     },
-    "ema50_1d": 0.9617037888667792,
+    "ema50_1d": 0.9619782986707008,
     "daily_regime": "bearish",
     "atr14_1d": 0.07855545059135795,
-    "atr14_1d_pct": 10.38,
+    "atr14_1d_pct": 10.29,
     "levels_ahead": [
      {
       "price": 0.7827,
@@ -439,8 +425,8 @@
       "label": "TP1",
       "price": 0.8,
       "user_tp": false,
-      "dist_pct": 5.75,
-      "atr_days": 0.55,
+      "dist_pct": 4.78,
+      "atr_days": 0.46,
       "resistances_between": [
        {
         "price": 0.7827,
@@ -448,14 +434,14 @@
        }
       ],
       "status": "BUTUH BREAKOUT",
-      "note": "butuh naik 5.8% (~0.6x ATR harian); 1 resistance di jalan, terdekat 0.7827 (swing high 08 Dec); tren 1d masih berlawanan."
+      "note": "butuh naik 4.8% (~0.5x ATR harian); 1 resistance di jalan, terdekat 0.7827 (swing high 08 Dec); tren 1d masih berlawanan."
      },
      {
       "label": "TP2",
       "price": 0.876,
       "user_tp": false,
-      "dist_pct": 15.8,
-      "atr_days": 1.52,
+      "dist_pct": 14.73,
+      "atr_days": 1.43,
       "resistances_between": [
        {
         "price": 0.7827,
@@ -467,14 +453,14 @@
        }
       ],
       "status": "BUTUH BREAKOUT",
-      "note": "butuh naik 15.8% (~1.5x ATR harian); 2 resistance di jalan, terdekat 0.7827 (swing high 08 Dec); tren 1d masih berlawanan."
+      "note": "butuh naik 14.7% (~1.4x ATR harian); 2 resistance di jalan, terdekat 0.7827 (swing high 08 Dec); tren 1d masih berlawanan."
      },
      {
       "label": "TP3",
       "price": 1.11,
       "user_tp": false,
-      "dist_pct": 46.73,
-      "atr_days": 4.5,
+      "dist_pct": 45.38,
+      "atr_days": 4.41,
       "resistances_between": [
        {
         "price": 0.7827,
@@ -502,11 +488,11 @@
        }
       ],
       "status": "BERAT",
-      "note": "butuh naik 46.7% (~4.5x ATR harian); 6 resistance di jalan, terdekat 0.7827 (swing high 08 Dec); tren 1d masih berlawanan."
+      "note": "butuh naik 45.4% (~4.4x ATR harian); 6 resistance di jalan, terdekat 0.7827 (swing high 08 Dec); tren 1d masih berlawanan."
      }
     ],
     "thesis_verdict": "BUTUH BREAKOUT",
-    "thesis_summary": "Thesis masih utuh (harga 0.7565, 11.6% dari invalid 0.678 di close 4h); tren 4h NAIK (HH/HL, RSI 51), 1d TURUN (LH/LL, RSI 46). Rezim harian bearish (EMA50 1d 0.96170379)."
+    "thesis_summary": "Thesis masih utuh (harga 0.7635, 12.6% dari invalid 0.678 di close 4h); tren 4h NAIK (HH/HL, RSI 53), 1d TURUN (LH/LL, RSI 46). Rezim harian bearish (EMA50 1d 0.9619783)."
    }
   },
   {
@@ -516,7 +502,7 @@
    "side": "SHORT",
    "bias": "BEAR",
    "status": "VALID · SKIPPED",
-   "detail": "margin $8.00 at 15x > 90% of available $5.96",
+   "detail": "margin $8.00 at 15x > 90% of available $7.35",
    "archived": false,
    "trigger": "SHORT armed: harga masuk zona 0.1080–0.1125 (entry ~0.1090) dan close 4h ≤ 0.1150",
    "invalidation": "Close 4h > 0.1150",
@@ -530,9 +516,9 @@
    "tp1": 0.099,
    "tp2": 0.092,
    "tp3": 0.09,
-   "price_snapshot": 0.11197,
-   "close_4h": 0.11113,
-   "last_check": "2026-12-25 05:08 WIB",
+   "price_snapshot": 0.11077,
+   "close_4h": 0.11196,
+   "last_check": "2026-12-25 08:01 WIB",
    "added_at": "2026-12-23 11:52 WIB",
    "valid_at": "2026-12-23 11:51 WIB",
    "entered_at": null,
@@ -541,41 +527,41 @@
    "position_open": false,
    "thesis": {
     "available": true,
-    "price": 0.11194,
-    "price_source": "Bitget (cache)",
+    "price": 0.11076,
+    "price_source": "Bitget",
     "klines_source": "Bitget",
     "data_stale": false,
-    "data_at": "2026-12-25 05:06 WIB",
+    "data_at": "2026-12-25 08:02 WIB",
     "invalidation_level": 0.115,
-    "last_4h_close": 0.11114,
+    "last_4h_close": 0.11193,
     "thesis_intact": true,
-    "dist_to_invalid_pct": 2.66,
+    "dist_to_invalid_pct": 3.69,
     "trend_4h": {
      "label": "NAIK",
-     "score": 2,
-     "close": 0.11194,
-     "ema20": 0.10754567,
-     "ema50": 0.10462159,
-     "rsi14": 61.17807249,
-     "structure": "LH/HL",
-     "last_swing_high": 0.11134,
+     "score": 4,
+     "close": 0.11076,
+     "ema20": 0.10785094,
+     "ema50": 0.10486222,
+     "rsi14": 58.27552426,
+     "structure": "HH/HL",
+     "last_swing_high": 0.11459,
      "last_swing_low": 0.10547
     },
     "trend_1d": {
      "label": "NAIK",
      "score": 4,
-     "close": 0.11194,
-     "ema20": 0.1019158,
-     "ema50": 0.09962484,
-     "rsi14": 58.06388058,
+     "close": 0.11076,
+     "ema20": 0.10180342,
+     "ema50": 0.09957857,
+     "rsi14": 57.20363465,
      "structure": "HH/HL",
      "last_swing_high": 0.11602,
      "last_swing_low": 0.09396
     },
-    "ema50_1d": 0.09962484262088213,
+    "ema50_1d": 0.09957856811107821,
     "daily_regime": "bullish",
     "atr14_1d": 0.010364478847336763,
-    "atr14_1d_pct": 9.26,
+    "atr14_1d_pct": 9.36,
     "levels_ahead": [
      {
       "price": 0.09396,
@@ -608,18 +594,18 @@
       "label": "TP1",
       "price": 0.099,
       "user_tp": false,
-      "dist_pct": -11.56,
-      "atr_days": 1.25,
+      "dist_pct": -10.62,
+      "atr_days": 1.13,
       "resistances_between": [],
       "status": "BUTUH BREAKOUT",
-      "note": "butuh turun 11.6% (~1.2x ATR harian); tidak ada support besar di jalan; tren 4h+1d masih berlawanan."
+      "note": "butuh turun 10.6% (~1.1x ATR harian); tidak ada support besar di jalan; tren 4h+1d masih berlawanan."
      },
      {
       "label": "TP2",
       "price": 0.092,
       "user_tp": false,
-      "dist_pct": -17.81,
-      "atr_days": 1.92,
+      "dist_pct": -16.94,
+      "atr_days": 1.81,
       "resistances_between": [
        {
         "price": 0.09396,
@@ -627,14 +613,14 @@
        }
       ],
       "status": "BUTUH BREAKOUT",
-      "note": "butuh turun 17.8% (~1.9x ATR harian); 1 support di jalan, terdekat 0.09396 (swing low 21 Dec); tren 4h+1d masih berlawanan."
+      "note": "butuh turun 16.9% (~1.8x ATR harian); 1 support di jalan, terdekat 0.09396 (swing low 21 Dec); tren 4h+1d masih berlawanan."
      },
      {
       "label": "TP3",
       "price": 0.09,
       "user_tp": false,
-      "dist_pct": -19.6,
-      "atr_days": 2.12,
+      "dist_pct": -18.74,
+      "atr_days": 2.0,
       "resistances_between": [
        {
         "price": 0.09396,
@@ -646,11 +632,11 @@
        }
       ],
       "status": "BUTUH BREAKOUT",
-      "note": "butuh turun 19.6% (~2.1x ATR harian); 2 support di jalan, terdekat 0.09396 (swing low 21 Dec); tren 4h+1d masih berlawanan."
+      "note": "butuh turun 18.7% (~2.0x ATR harian); 2 support di jalan, terdekat 0.09396 (swing low 21 Dec); tren 4h+1d masih berlawanan."
      }
     ],
     "thesis_verdict": "BUTUH BREAKOUT",
-    "thesis_summary": "Thesis masih utuh (harga 0.11194, 2.7% dari invalid 0.115 di close 4h); tren 4h NAIK (LH/HL, RSI 61), 1d NAIK (HH/HL, RSI 58). Rezim harian bullish (EMA50 1d 0.09962484)."
+    "thesis_summary": "Thesis masih utuh (harga 0.11076, 3.7% dari invalid 0.115 di close 4h); tren 4h NAIK (HH/HL, RSI 58), 1d NAIK (HH/HL, RSI 57). Rezim harian bullish (EMA50 1d 0.09957857)."
    }
   },
   {
@@ -674,9 +660,9 @@
    "tp1": 31.8,
    "tp2": 34.6,
    "tp3": 38.0,
-   "price_snapshot": 33.241,
-   "close_4h": 33.001,
-   "last_check": "2026-12-25 05:08 WIB",
+   "price_snapshot": 33.409,
+   "close_4h": 33.474,
+   "last_check": "2026-12-25 08:01 WIB",
    "added_at": "2026-12-23 08:50 WIB",
    "valid_at": null,
    "entered_at": null,
@@ -685,41 +671,41 @@
    "position_open": false,
    "thesis": {
     "available": true,
-    "price": 33.263,
-    "price_source": "Bitget (cache)",
+    "price": 33.444,
+    "price_source": "Bitget",
     "klines_source": "Bitget",
     "data_stale": false,
-    "data_at": "2026-12-25 05:06 WIB",
+    "data_at": "2026-12-25 08:02 WIB",
     "invalidation_level": 26.4,
-    "last_4h_close": 32.976,
+    "last_4h_close": 33.458,
     "thesis_intact": true,
-    "dist_to_invalid_pct": 26.0,
+    "dist_to_invalid_pct": 26.68,
     "trend_4h": {
      "label": "NAIK",
      "score": 4,
-     "close": 33.263,
-     "ema20": 31.42423993,
-     "ema50": 29.34113079,
-     "rsi14": 65.36056582,
+     "close": 33.444,
+     "ema20": 31.63340075,
+     "ema50": 29.50949782,
+     "rsi14": 66.02837886,
      "structure": "HH/HL",
      "last_swing_high": 34.558,
-     "last_swing_low": 29.51
+     "last_swing_low": 32.915
     },
     "trend_1d": {
      "label": "NAIK",
      "score": 4,
-     "close": 33.263,
-     "ema20": 27.49453453,
-     "ema50": 25.55763264,
-     "rsi14": 66.6064826,
+     "close": 33.444,
+     "ema20": 27.51177263,
+     "ema50": 25.56473068,
+     "rsi14": 67.17653703,
      "structure": "HH/HL",
      "last_swing_high": 32.698,
      "last_swing_low": 28.25
     },
-    "ema50_1d": 25.557632640504064,
+    "ema50_1d": 25.56473067971975,
     "daily_regime": "bullish",
     "atr14_1d": 3.0495466296800737,
-    "atr14_1d_pct": 9.17,
+    "atr14_1d_pct": 9.12,
     "levels_ahead": [
      {
       "price": 34.558,
@@ -732,8 +718,8 @@
       "label": "TP1",
       "price": 31.8,
       "user_tp": false,
-      "dist_pct": -4.4,
-      "atr_days": 0.48,
+      "dist_pct": -4.92,
+      "atr_days": 0.54,
       "resistances_between": [],
       "status": "SUDAH KENA",
       "note": "level 31.8 sudah tersentuh (ekstrem sejak masuk 34.558)."
@@ -742,8 +728,8 @@
       "label": "TP2",
       "price": 34.6,
       "user_tp": false,
-      "dist_pct": 4.02,
-      "atr_days": 0.44,
+      "dist_pct": 3.46,
+      "atr_days": 0.38,
       "resistances_between": [
        {
         "price": 34.558,
@@ -751,14 +737,14 @@
        }
       ],
       "status": "BUTUH BREAKOUT",
-      "note": "butuh naik 4.0% (~0.4x ATR harian); 1 resistance di jalan, terdekat 34.558 (high 30 hari (23 Dec)); tren 4h+1d searah."
+      "note": "butuh naik 3.5% (~0.4x ATR harian); 1 resistance di jalan, terdekat 34.558 (high 30 hari (23 Dec)); tren 4h+1d searah."
      },
      {
       "label": "TP3",
       "price": 38.0,
       "user_tp": false,
-      "dist_pct": 14.24,
-      "atr_days": 1.55,
+      "dist_pct": 13.62,
+      "atr_days": 1.49,
       "resistances_between": [
        {
         "price": 34.558,
@@ -766,11 +752,11 @@
        }
       ],
       "status": "BUTUH BREAKOUT",
-      "note": "butuh naik 14.2% (~1.6x ATR harian); 1 resistance di jalan, terdekat 34.558 (high 30 hari (23 Dec)); tren 4h+1d searah."
+      "note": "butuh naik 13.6% (~1.5x ATR harian); 1 resistance di jalan, terdekat 34.558 (high 30 hari (23 Dec)); tren 4h+1d searah."
      }
     ],
     "thesis_verdict": "BUTUH BREAKOUT",
-    "thesis_summary": "Thesis masih utuh (harga 33.263, 26.0% dari invalid 26.4 di close 4h); tren 4h NAIK (HH/HL, RSI 65), 1d NAIK (HH/HL, RSI 67). Rezim harian bullish (EMA50 1d 25.5576)."
+    "thesis_summary": "Thesis masih utuh (harga 33.444, 26.7% dari invalid 26.4 di close 4h); tren 4h NAIK (HH/HL, RSI 66), 1d NAIK (HH/HL, RSI 67). Rezim harian bullish (EMA50 1d 25.5647)."
    }
   }
  ],
