@@ -1,7 +1,7 @@
 {
  "ok": true,
- "updated": "2026-12-30 10:06 WIB",
- "fetched_ts": 1798599967,
+ "updated": "2026-12-30 11:06 WIB",
+ "fetched_ts": 1798603589,
  "sources_ok": [
   "Cointelegraph",
   "Decrypt",
@@ -15,6 +15,13 @@
  "rule": "Dikelompokkan menurut sesi yang berjalan saat berita terbit (WIB): Asia 07:00-15:00, Eropa 15:00-21:30, AS 21:30-07:00.",
  "sessions": {
   "asia": [
+   {
+    "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+    "url": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source": "Cointelegraph",
+    "time_wib": "2026-12-30 10:58 WIB",
+    "sentiment": "bearish"
+   },
    {
     "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
     "url": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -48,13 +55,6 @@
     "url": "https://www.cnbc.com/2026/12/29/dubai-crypto-iran-war-bitcoin.html",
     "source": "CNBC",
     "time_wib": "2026-12-29 10:44 WIB",
-    "sentiment": "neutral"
-   },
-   {
-    "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
-    "url": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-    "source": "Cointelegraph",
-    "time_wib": "2026-12-29 07:20 WIB",
     "sentiment": "neutral"
    }
   ],
@@ -152,10 +152,10 @@
    "tone": "bearish",
    "counts": {
     "bullish": 0,
-    "bearish": 3,
-    "neutral": 3
+    "bearish": 4,
+    "neutral": 2
    },
-   "text": "Dari 6 berita sesi ini: 0 bullish, 3 bearish, 3 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents” | “Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit”. Netral: “Putin signs law imposing up to five years in prison for illegal crypto mining” | “The Iran war tested crypto. Here's how Dubai and bitcoin fared”."
+   "text": "Dari 6 berita sesi ini: 0 bullish, 4 bearish, 2 netral. Nada keseluruhan: Bearish. Sorotan — Bearish: “Coinbase confirms $87.5M loss from Christmas Day exploit” | “Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents”. Netral: “Putin signs law imposing up to five years in prison for illegal crypto mining” | “The Iran war tested crypto. Here's how Dubai and bitcoin fared”."
   },
   "eropa": {
    "tone": "neutral",
