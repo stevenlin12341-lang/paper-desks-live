@@ -657,7 +657,7 @@ body.ds-summary-view #tot,body.ds-summary-view #totsub,body.ds-summary-view #liv
 body.ds-summary-view .wrap>header>div:last-child{display:none}
 #summarysec{min-width:0;margin:16px 0 28px;font-size:15px;color:var(--tx)}
 #summarysec .ds-overview{background:var(--card);border-radius:16px;padding:12px 16px;margin-bottom:16px}
-#summarysec .ds-stats{display:grid;grid-template-columns:42px repeat(3,minmax(0,1fr));align-items:center;gap:8px 6px;text-align:center}
+#summarysec .ds-stats{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:8px 6px;text-align:center}
 #summarysec .ds-stats .ds-label{font-size:12px;line-height:1.3;color:var(--mu)}
 #summarysec .ds-stats .ds-cat{font-weight:700;text-align:left;font-size:14px}
 #summarysec .ds-stats strong{font-size:18px;line-height:1.2;font-weight:650}
@@ -671,7 +671,7 @@ body.ds-summary-view .wrap>header>div:last-child{display:none}
 #summarysec summary::-webkit-details-marker{display:none}
 #summarysec .ds-card>summary::after{content:"";grid-column:3;grid-row:1;width:7px;height:7px;border-right:1.5px solid var(--mu);border-bottom:1.5px solid var(--mu);transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
 #summarysec .ds-card[open]>summary::after{transform:rotate(225deg);margin-top:3px}
-#summarysec .ds-name{font-size:16px;font-weight:650;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#summarysec .ds-name{font-size:16px;font-weight:750;color:var(--tx);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #summarysec .ds-meta{color:#a1aabc;font-size:13px;white-space:nowrap}
 #summarysec .ds-headline{grid-column:1/-1;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#b8c0cf;font-size:14px;line-height:1.5}
 #summarysec .ds-body{padding:0 18px 18px}
@@ -717,7 +717,7 @@ body.ds-summary-view .wrap>header>div:last-child{display:none}
 @media(max-width:600px){
  #summarysec{margin-top:14px}
  #summarysec .ds-overview{padding:12px}
- #summarysec .ds-stats{grid-template-columns:38px repeat(3,minmax(0,1fr));gap:9px 4px}
+ #summarysec .ds-stats{grid-template-columns:36px minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:9px 4px}
  #summarysec .ds-card>summary{padding:16px}
  #summarysec .ds-body{padding:0 12px 12px}
  #summarysec .ds-setup{padding:14px 12px}
@@ -728,6 +728,13 @@ body.ds-summary-view .wrap>header>div:last-child{display:none}
  #summarysec .ds-status{margin-left:0}
 }
 #summarysec .ds-pair a{color:inherit}
+#summarysec .ds-headline.ds-has-signal{display:flex;align-items:center;gap:8px;min-width:0}
+#summarysec .ds-has-signal>.ds-pill{flex:0 0 auto;max-width:65%;overflow:hidden;text-overflow:ellipsis;display:inline-block;padding:3px 8px}
+#summarysec .ds-headline-text{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#summarysec .ds-direction-counts{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-top:4px}
+#summarysec .ds-direction-counts span{font-size:12px;line-height:1.3;font-weight:650;white-space:nowrap}
+#summarysec .ds-direction-counts .ds-count-long{color:#86efac}
+#summarysec .ds-direction-counts .ds-count-short{color:#fca5a5}
 /* DISCORD-SUMMARY-END */
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
@@ -2792,18 +2799,66 @@ function dsSetups(c){
    '</article>';
  }).join("")+'</div>';
 }
+function dsDetectSide(text){
+ text=String(text||"");
+ const re=/\b(long|short|buy|sell)\b/gi;
+ let m;
+ while((m=re.exec(text))){
+  const before=text.slice(Math.max(0,m.index-25),m.index);
+  const after=text.slice(m.index+m[0].length);
+  if(/^(?:[\s-]+(?:term|time|run|squeeze)|-)/i.test(after))continue;
+  if(/(?:\b(?:as|so)\s+)$/i.test(before)&&/^long$/i.test(m[0])&&/^\s+as\b/i.test(after))continue;
+  if(/\b(?:not|no|don't|dont|jangan|tidak|bukan|nggak|enggak|ga|gak)\s+(?:(?:mau|akan|a|the)\s+)?$/i.test(before))continue;
+  const side=/^(long|buy)$/i.test(m[1])?"LONG":"SHORT";
+  const ignored=new Set(["LONG","SHORT","BUY","SELL","TP","TP1","TP2","TP3","TP4","TP5","SL","H1","H4","D1","W1","M15","M5","USD","USDT","US","USDC","ETF","FED","CPI","DCA","EMA","RSI","ATH","NY","OK","TWX","AC","CEO","AI","SWING"]);
+  const aliases={bitcoin:"BTC",ethereum:"ETH",solana:"SOL"};
+  let pair="";
+  const known=[];
+  for(const g of (DS&&DS.categories)||[])for(const c of g.channels||[])for(const s of c.setups||[])if(s.pair)known.push(s.pair);
+  const candidates=[];
+  const cash=/\$([A-Za-z][A-Za-z0-9]{0,14})\b/g;
+  let k;
+  while((k=cash.exec(text)))candidates.push({pair:k[1].toUpperCase(),index:k.index});
+  const tokens=/\b[A-Za-z][A-Za-z0-9]{1,14}\b/g;
+  while((k=tokens.exec(text))){
+   const w=k[0],up=w.toUpperCase();
+   if(ignored.has(up))continue;
+   if(aliases[w.toLowerCase()])candidates.push({pair:aliases[w.toLowerCase()],index:k.index});
+   else if(known.includes(up)||(/^[A-Z][A-Z0-9]*$/.test(w)&&w.length>=2))candidates.push({pair:up,index:k.index});
+  }
+  if(candidates.length){
+   candidates.sort((a,b)=>Math.abs(a.index-m.index)-Math.abs(b.index-m.index));
+   pair=candidates[0].pair;
+  }
+  return {side,pair};
+ }
+ return null;
+}
+function dsChannelSignal(c){
+ const items=[];
+ for(const s of c.setups||[]){
+  if(s.side==="LONG"||s.side==="SHORT")items.push({time:s.posted_at,side:s.side,pair:s.pair,parsed:true,source:s});
+ }
+ for(const p of c.posts||[]){
+  const d=dsDetectSide(p.text);
+  if(d)items.push({time:p.time,...d});
+ }
+ items.sort((a,b)=>(Date.parse(b.time)||0)-(Date.parse(a.time)||0)||Number(!!b.parsed)-Number(!!a.parsed));
+ return items.find(x=>x.parsed||x.pair)||items[0]||null;
+}
 function dsCard(g,c){
  const key=g.id+":"+c.name,hasSetups=(c.setups||[]).length>0;
  const open=!!DS_OPEN.get(key);
+ const signal=dsChannelSignal(c);
  let body='<p class="ds-info">Terakhir diperbarui: '+esc(dsTime(c.last_updated))+' · '+esc(c.messages_7d||0)+' pesan dalam 7 hari</p>';
  if(hasSetups){
   body+=dsSetups(c);
   if((c.posts||[]).length)body+='<details class="ds-other" data-ds-key="'+esc(key+":other")+'" '+(DS_OPEN.get(key+":other")?"open":"")+'><summary>Postingan dan update lainnya</summary>'+dsPosts(c)+'</details>';
  }else body+=dsPosts(c);
  return '<details class="card ds-card" data-ds-key="'+esc(key)+'" '+(open?"open":"")+'>'+
-  '<summary><span class="ds-name">#'+esc(c.name)+'</span>'+
+  '<summary><span class="ds-name">'+esc(String(c.name||"").replace(/^#+\s*/,""))+'</span>'+
   '<span class="ds-meta" data-ds-ago="'+esc(c.last_updated||"")+'" title="'+esc(dsTime(c.last_updated))+'">'+esc(dsAgo(c.last_updated))+'</span>'+
-  '<span class="ds-headline">'+esc(dsHeadline(c))+'</span></summary>'+
+  '<span class="ds-headline'+(signal?" ds-has-signal":"")+'">'+(signal?'<span class="ds-pill '+(signal.side==="LONG"?"ds-long":"ds-short")+'" title="'+esc(dsTime(signal.time))+'">'+(signal.pair?esc(signal.pair)+" · ":"")+esc(signal.side)+'</span><span class="ds-headline-text">'+esc(dsHeadline(c))+'</span>':esc(dsHeadline(c)))+'</span></summary>'+
   '<div class="ds-body">'+body+'</div></details>';
 }
 function renderDiscordSummary(){
@@ -2829,7 +2884,9 @@ function renderDiscordSummary(){
   const cs=g.channels||[],ss=cs.flatMap(c=>c.setups||[]);
   const recent=cs.filter(c=>dsRecent(c.last_updated,24)).length;
   html+='<span class="ds-cat" role="rowheader">'+esc(g.id)+'</span><strong role="cell">'+recent+'</strong>'+
-   '<strong role="cell">'+ss.filter(s=>!dsBad(s)).length+'</strong><strong role="cell">'+ss.filter(dsHit).length+'</strong>';
+   '<div role="cell"><strong>'+ss.filter(s=>!dsBad(s)).length+'</strong><div class="ds-direction-counts" aria-label="Setup aktif">'+
+   '<span class="ds-count-long">Long '+ss.filter(s=>!dsBad(s)&&s.side==="LONG").length+'</span>'+
+   '<span class="ds-count-short">Short '+ss.filter(s=>!dsBad(s)&&s.side==="SHORT").length+'</span></div></div><strong role="cell">'+ss.filter(dsHit).length+'</strong>';
  }
  html+='</div></div>';
  html+='<div class="ds-nav" role="tablist" aria-label="Kategori Discord">'+groups.map(g=>'<button type="button" role="tab" data-ds-filter="'+esc(g.id)+'" aria-selected="'+(DS_FILTER===g.id)+'" aria-controls="ds-panel" class="'+(DS_FILTER===g.id?"on":"")+'">'+esc(g.id==="AC"?"AC · Akademi Crypto":g.title)+'</button>').join("")+'</div>';
