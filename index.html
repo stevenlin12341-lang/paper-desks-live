@@ -807,6 +807,22 @@ body.ds-summary-view .wrap>header>div:last-child{display:none}
  #summarysec .ds-pie-legend{gap:10px}
  #summarysec .ds-pie-legend b{margin-left:0}
 }
+#summarysec .ds-source-groups{display:grid;gap:14px}
+#summarysec .ds-source-group{margin:0;min-width:0}
+#summarysec .ds-source-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 8px}
+#summarysec .ds-source-head h3{margin:0;font-size:14px;font-weight:700;color:var(--tx);min-width:0}
+#summarysec .ds-source-head h3 span{font-size:12px;color:#a1aabc;font-weight:400;margin-left:5px;white-space:nowrap}
+#summarysec .ds-source-total{font-size:12px;color:#a1aabc;white-space:nowrap}
+#summarysec .ds-source-total b{font-size:14px;margin-left:4px}
+#summarysec .ds-source-empty .ds-source-head{margin:0;padding:10px 13px;background:rgba(18,23,34,.65);border-radius:12px}
+#summarysec .ds-bot-label,#summarysec .ds-manual-label{font-size:11px;line-height:1.2;border-radius:999px;padding:4px 7px;background:rgba(138,147,166,.13);color:#b8c0cf}
+#summarysec .ds-bot-label{background:rgba(96,165,250,.12);color:#93c5fd}
+@media(max-width:600px){
+ #summarysec .ds-source-group .ds-position-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:350px){
+ #summarysec .ds-source-head h3 span{display:block;margin-left:0}
+}
 /* DISCORD-SUMMARY-END */
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
@@ -2959,9 +2975,10 @@ function dsPositions(){
  const p=DS&&DS.open_positions;
  if(!p)return '<section class="ds-positions"><h2>Posisi Bot</h2><p class="ds-pos-note">Data posisi belum tersedia.</p></section>';
  const bot=p.bot||[],manual=p.manual||[];
- const card=(x,isManual)=>'<article class="ds-position '+(isManual?"ds-position-manual":"")+'">'+
+ const all=[...bot.map(x=>({x,manual:false})),...manual.map(x=>({x,manual:true}))];
+ const card=({x,manual:isManual})=>'<article class="ds-position '+(isManual?"ds-position-manual":"")+'">'+
   '<div class="ds-position-top"><b class="ds-position-pair">'+esc(x.pair)+'</b><span class="ds-pill '+(x.side==="LONG"?"ds-long":"ds-short")+'">'+esc(x.side)+'</span>'+
-  
+  (isManual?'<span class="ds-manual-label">Manual</span>':'<span class="ds-bot-label">Bot</span>')+
   '<div class="ds-position-pnl '+dsPnLColor(x.upnl)+'"><b>'+dsMoney(x.upnl)+'</b><span>'+dsPct(x.upnl_pct)+'</span></div></div>'+
   '<div class="ds-position-levels">'+[["Entry",x.entry],["Mark",x.mark],["SL",x.sl],["TP berikutnya",x.tp]].map(([k,v])=>'<div><span>'+k+'</span><b>'+dsPrice(v)+'</b></div>').join("")+'</div></article>';
  let h='<section class="ds-positions" aria-label="Posisi Bot"><div class="ds-positions-head"><h2>Posisi Bot <span class="ds-pos-count">'+bot.length+'</span></h2>'+
@@ -2969,9 +2986,18 @@ function dsPositions(){
  if(p.stale)h+='<p class="ds-pos-note">Data terbaru belum tersedia; menampilkan posisi sebelumnya.</p>';
  if(p.available===false)h+='<p class="ds-pos-note">Data posisi belum tersedia.</p>';
  else {
-  h+=bot.length?'<div class="ds-position-grid">'+bot.map(x=>card(x,false)).join("")+'</div>':'<p class="ds-pos-note ds-pos-empty">Tidak ada posisi bot yang terbuka.</p>';
-  if(manual.length)h+='<div class="ds-manual"><h3>Manual</h3><div class="ds-position-grid">'+manual.map(x=>card(x,true)).join("")+'</div></div>';
-  h+='<p class="ds-pos-note ds-pos-foot">P/L % = pergerakan harga dari entry, tanpa leverage.</p>';
+  h+='<div class="ds-source-groups">';
+  for(const source of ["TWX","AC","Lainnya"]){
+   const items=all.filter(({x})=>(x.source==="TWX"||x.source==="AC"?x.source:"Lainnya")===source);
+   const known=items.filter(({x})=>x.upnl!=null&&isFinite(Number(x.upnl)));
+   const subtotal=Math.round(known.reduce((n,{x})=>n+Number(x.upnl),0)*100)/100;
+   h+='<section class="ds-source-group'+(items.length?"":" ds-source-empty")+'" data-ds-source="'+source+'">'+
+    '<div class="ds-source-head"><h3>'+esc(source==="AC"?"AC · Akademi Crypto":source)+' <span>'+items.length+' posisi</span></h3>'+
+    '<div class="ds-source-total">uPnL <b class="'+dsPnLColor(items.length&&known.length?subtotal:null)+'">'+(items.length?(known.length?dsMoney(subtotal):"—"):dsMoney(0))+'</b></div></div>';
+   if(items.length)h+='<div class="ds-position-grid">'+items.map(card).join("")+'</div>';
+   h+='</section>';
+  }
+  h+='</div><p class="ds-pos-note ds-pos-foot">P/L % = pergerakan harga dari entry, tanpa leverage.</p>';
  }
  return h+'</section>';
 }
