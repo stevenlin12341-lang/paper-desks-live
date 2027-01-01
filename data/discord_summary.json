@@ -29,7 +29,25 @@
        "status": "TP1 hit",
        "status_at": "2026-12-29T10:52:33+07:00",
        "url": "https://discord.com/channels/1584212680401485910/1584212681068519477/1587273131163385866",
-       "status_note": "TP 1 hit untuk MAGMA, 20% drops captured."
+       "status_note": "TP 1 hit untuk MAGMA, 20% drops captured.",
+       "tp_hits": [
+        "TP1 hit"
+       ],
+       "signal_pnl": {
+        "pct": 10.31,
+        "status": "TP1 hit",
+        "entry_price": 1.115,
+        "exit_price": 1.0,
+        "entry_source": "stated"
+       },
+       "desk_pnl": [
+        {
+         "kind": "manual",
+         "open": false,
+         "realized": -0.03,
+         "pct": 0.04
+        }
+       ]
       }
      ],
      "posts": [
@@ -324,7 +342,16 @@
       }
      ]
     }
-   ]
+   ],
+   "pnl_summary": {
+    "wins": 1,
+    "losses": 0,
+    "average_pct": 10.31,
+    "desk_realized": -0.03,
+    "desk_unrealized": 0,
+    "desk_trades": 1,
+    "desk_open": 0
+   }
   },
   {
    "id": "AC",
@@ -509,7 +536,25 @@
        "status": "TP1 hit",
        "status_at": "2026-12-29T10:52:33+07:00",
        "url": "https://discord.com/channels/1584212680401485910/1585157528273027123/1587273161068519484",
-       "status_note": "TP 1 hit untuk MAGMA, 20% drops captured."
+       "status_note": "TP 1 hit untuk MAGMA, 20% drops captured.",
+       "tp_hits": [
+        "TP1 hit"
+       ],
+       "signal_pnl": {
+        "pct": 10.31,
+        "status": "TP1 hit",
+        "entry_price": 1.115,
+        "exit_price": 1.0,
+        "entry_source": "stated"
+       },
+       "desk_pnl": [
+        {
+         "kind": "manual",
+         "open": false,
+         "realized": -0.03,
+         "pct": 0.04
+        }
+       ]
       },
       {
        "pair": "HOME",
@@ -528,7 +573,18 @@
        "status": "TP1 hit",
        "status_at": "2026-12-26T20:29:01+07:00",
        "url": "https://discord.com/channels/1584212680401485910/1585157528273027123/1586375260372996166",
-       "status_note": "TP 1 hit, 5% drops for HOME."
+       "status_note": "TP 1 hit, 5% drops for HOME.",
+       "tp_hits": [
+        "TP1 hit"
+       ],
+       "signal_pnl": {
+        "pct": 4.31,
+        "status": "TP1 hit",
+        "entry_price": 0.00836,
+        "exit_price": 0.008,
+        "entry_source": "stated"
+       },
+       "desk_pnl": []
       },
       {
        "pair": "SKYAI",
@@ -545,7 +601,21 @@
        "status": "TP4 hit",
        "status_at": "2026-12-29T14:27:48+07:00",
        "url": "https://discord.com/channels/1584212680401485910/1585157528273027123/1585309941659476068",
-       "status_note": "TP 4 hit untuk SKYAI, 60% drops captured."
+       "status_note": "TP 4 hit untuk SKYAI, 60% drops captured.",
+       "tp_hits": [
+        "TP1 hit",
+        "TP3 hit",
+        "TP4 hit"
+       ],
+       "signal_pnl": {
+        "pct": 57.98,
+        "status": "TP4 hit",
+        "entry_price": 0.119,
+        "exit_price": 0.05,
+        "entry_source": "stated",
+        "note": "TP4 terkonfirmasi; memakai target terakhir yang tercantum."
+       },
+       "desk_pnl": []
       },
       {
        "pair": "ALGO",
@@ -561,7 +631,31 @@
        "status": "Target pertama tercapai",
        "status_at": "2026-12-23T15:58:02+07:00",
        "url": "https://discord.com/channels/1584212680401485910/1585157528273027123/1585157578151952524",
-       "status_note": "ALGO turun ~3%, first target area reached."
+       "status_note": "ALGO turun ~3%, first target area reached.",
+       "tp_hits": [
+        "Target pertama tercapai"
+       ],
+       "signal_pnl": {
+        "pct": 21.74,
+        "status": "TP1 hit",
+        "entry_price": 0.115,
+        "exit_price": 0.09,
+        "entry_source": "stated"
+       },
+       "desk_pnl": [
+        {
+         "kind": "bot",
+         "open": false,
+         "realized": -6.73,
+         "pct": -5.59
+        },
+        {
+         "kind": "manual",
+         "open": false,
+         "realized": -0.28,
+         "pct": -0.15
+        }
+       ]
       }
      ],
      "posts": [
@@ -625,7 +719,23 @@
        "posted_at": "2026-12-31T07:53:30+07:00",
        "status": "Belum ada update",
        "status_at": null,
-       "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1587997091181891635"
+       "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1587997091181891635",
+       "signal_pnl": {
+        "pct": -2.43,
+        "status": "berjalan",
+        "entry_price": 0.5641,
+        "exit_price": 0.5504,
+        "entry_source": "stated"
+       },
+       "desk_pnl": [
+        {
+         "kind": "manual",
+         "open": true,
+         "realized": 0,
+         "pct": -2.88,
+         "unrealized": -7.2
+        }
+       ]
       },
       {
        "pair": "STONK",
@@ -643,7 +753,22 @@
        "posted_at": "2026-12-29T10:52:27+07:00",
        "status": "Belum ada update",
        "status_at": null,
-       "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1587317352452849816"
+       "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1587317352452849816",
+       "signal_pnl": {
+        "pct": -8.14,
+        "status": "berjalan",
+        "entry_price": 0.069,
+        "exit_price": 0.06338,
+        "entry_source": "stated"
+       },
+       "desk_pnl": [
+        {
+         "kind": "manual",
+         "open": false,
+         "realized": 1.23,
+         "pct": 4.28
+        }
+       ]
       },
       {
        "pair": "ZEC",
@@ -661,7 +786,18 @@
        "status": "TP1 hit",
        "status_at": "2026-12-25T10:29:41+07:00",
        "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1585311083780898982",
-       "status_note": "Hit TP 1 untuk ZEC."
+       "status_note": "Hit TP 1 untuk ZEC.",
+       "tp_hits": [
+        "TP1 hit"
+       ],
+       "signal_pnl": {
+        "pct": 16.79,
+        "status": "TP1 hit",
+        "entry_price": 685.0,
+        "exit_price": 800.0,
+        "entry_source": "stated"
+       },
+       "desk_pnl": []
       }
      ],
      "posts": [
@@ -691,8 +827,17 @@
       }
      ]
     }
-   ]
+   ],
+   "pnl_summary": {
+    "wins": 5,
+    "losses": 2,
+    "average_pct": 14.37,
+    "desk_realized": -5.81,
+    "desk_unrealized": -7.2,
+    "desk_trades": 5,
+    "desk_open": 1
+   }
   }
  ],
- "updated_at": "2027-01-01T12:41:25+07:00"
+ "updated_at": "2027-01-01T12:42:29+07:00"
 }

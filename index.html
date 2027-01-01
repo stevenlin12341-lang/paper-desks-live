@@ -735,6 +735,18 @@ body.ds-summary-view .wrap>header>div:last-child{display:none}
 #summarysec .ds-direction-counts span{font-size:12px;line-height:1.3;font-weight:650;white-space:nowrap}
 #summarysec .ds-direction-counts .ds-count-long{color:#86efac}
 #summarysec .ds-direction-counts .ds-count-short{color:#fca5a5}
+#summarysec .ds-pnl{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);display:grid;gap:8px}
+#summarysec .ds-pnl-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:13px;line-height:1.4}
+#summarysec .ds-pnl-label{color:#b8c0cf;margin-right:auto}
+#summarysec .ds-pnl-row>strong{font-size:18px;font-weight:750}
+#summarysec .ds-pnl-state{border-radius:999px;background:rgba(138,147,166,.13);padding:3px 8px;font-size:12px}
+#summarysec .ds-pnl-up{color:#86efac}
+#summarysec .ds-pnl-down{color:#fca5a5}
+#summarysec .ds-pnl-na{color:#b8c0cf}
+#summarysec .ds-pnl-values{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 8px}
+#summarysec .ds-pnl-overview{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:10px}
+#summarysec .ds-pnl-total{display:grid;grid-template-columns:36px minmax(0,1fr);gap:9px;font-size:13px;line-height:1.45}
+#summarysec .ds-pnl-total>div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;color:#b8c0cf}
 /* DISCORD-SUMMARY-END */
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
@@ -2785,10 +2797,42 @@ function dsPosts(c){
  if(!posts.length)return (c.setups||[]).length?"":'<p class="ds-empty">Belum ada postingan penting di channel ini.</p>';
  return posts.map(p=>'<article class="ds-post"><div class="ds-post-meta" title="'+esc(dsTime(p.time))+'">'+dsLink(p.url,dsTime(p.time))+(p.author?" · "+esc(p.author):"")+(p.forwarded?" · Diteruskan":"")+'</div><p>'+esc(p.text)+'</p></article>').join("");
 }
+function dsPnLColor(v){return v==null||!isFinite(Number(v))?"ds-pnl-na":Number(v)>0?"ds-pnl-up":Number(v)<0?"ds-pnl-down":"ds-pnl-na";}
+function dsPct(v){if(v==null||!isFinite(Number(v)))return "—";const n=Number(v);return (n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(2)+"%";}
+function dsMoney(v){if(v==null||!isFinite(Number(v)))return "—";const n=Number(v);return (n>0?"+":n<0?"−":"")+"$"+Math.abs(n).toFixed(2);}
+function dsPnL(s){
+ const p=s.signal_pnl||{};
+ const title=[p.note||"",p.entry_price!=null?"Entry perhitungan: "+p.entry_price:"" ,p.exit_price!=null?"Harga perhitungan: "+p.exit_price:"",p.entry_source==="post_time"?"Harga Bitget saat sinyal diposting":""].filter(Boolean).join(" · ");
+ let h='<div class="ds-pnl"><div class="ds-pnl-row"><span class="ds-pnl-label">P/L sinyal</span><strong class="'+dsPnLColor(p.pct)+'" title="'+esc(title)+'">'+dsPct(p.pct)+'</strong><span class="ds-pnl-state">'+esc(p.status||"berjalan")+'</span></div>';
+ for(const t of s.desk_pnl||[]){
+  const label="Desk · "+(t.kind==="manual"?"manual":"bot");
+  h+='<div class="ds-pnl-row ds-pnl-desk"><span class="ds-pnl-label">'+label+'</span><span class="ds-pnl-values">';
+  if(t.open){
+   if(t.realized)h+='<span>Realized <b class="'+dsPnLColor(t.realized)+'">'+dsMoney(t.realized)+'</b></span>';
+   h+='<span>Unrealized <b class="'+dsPnLColor(t.unrealized)+'">'+dsMoney(t.unrealized)+'</b></span>';
+  }else{
+   h+='<span>Realized <b class="'+dsPnLColor(t.realized)+'" title="P/L bersih termasuk biaya dan funding">'+dsMoney(t.realized)+'</b></span>';
+  }
+  if(t.pct!=null)h+='<span class="'+dsPnLColor(t.pct)+'" title="Pergerakan harga dari entry transaksi">'+(dsPct(t.pct))+'</span>';
+  h+='</span></div>';
+ }
+ return h+'</div>';
+}
+function dsPnLOverview(groups){
+ const gs=groups.filter(g=>(g.id==="TWX"||g.id==="AC")&&g.pnl_summary);
+ if(!gs.length)return "";
+ return '<div class="ds-pnl-overview">'+gs.map(g=>{
+  const p=g.pnl_summary;
+  return '<div class="ds-pnl-total"><b>'+esc(g.id)+'</b><div>'+
+   '<span>Sinyal: <span class="ds-pnl-up">'+esc(p.wins)+' menang</span> · <span class="ds-pnl-down">'+esc(p.losses)+' kalah</span> · rata-rata <b class="'+dsPnLColor(p.average_pct)+'">'+dsPct(p.average_pct)+'</b></span>'+
+   '<span>Desk realized: <b class="'+dsPnLColor(p.desk_realized)+'">'+dsMoney(p.desk_realized)+'</b>'+
+   (p.desk_open?' · unrealized <b class="'+dsPnLColor(p.desk_unrealized)+'">'+dsMoney(p.desk_unrealized)+'</b>':'')+'</span></div></div>';
+ }).join("")+'</div>';
+}
 function dsSetups(c){
  return '<div class="ds-setups">'+(c.setups||[]).map(s=>{
-  const status=dsStatus(s);
-  const cls=dsBad(s)?"ds-bad":dsHit(s)?"ds-hit":/^aktif$/i.test(status)?"ds-active":"";
+  const status=s.signal_pnl?.status==="SL"?"SL":dsStatus(s);
+  const cls=dsBad(s)||s.signal_pnl?.status==="SL"?"ds-bad":dsHit(s)?"ds-hit":/^aktif$/i.test(status)?"ds-active":"";
   return '<article class="ds-setup">'+
    '<div class="ds-setup-top"><span class="ds-pair">'+dsLink(s.url,s.pair||"—")+'</span>'+
    '<span class="ds-pill '+(s.side==="LONG"?"ds-long":"ds-short")+'">'+esc(s.side||"—")+'</span>'+
@@ -2796,7 +2840,7 @@ function dsSetups(c){
    '<span class="ds-status '+cls+'" title="'+esc(s.status_note||dsTime(s.posted_at))+'">'+esc(status)+'</span></div>'+
    '<div class="ds-levels"><div><span>Entry</span><b>'+esc(s.entry||"—")+'</b></div><div><span>Invalidation</span><b>'+esc(s.invalidation||"—")+'</b></div></div>'+
    '<div class="ds-targets"><span>Target</span><span>'+((s.targets||[]).length?s.targets.map(esc).join(" → "):"—")+'</span></div>'+
-   '</article>';
+   dsPnL(s)+'</article>';
  }).join("")+'</div>';
 }
 function dsDetectSide(text){
@@ -2888,7 +2932,7 @@ function renderDiscordSummary(){
    '<span class="ds-count-long">Long '+ss.filter(s=>!dsBad(s)&&s.side==="LONG").length+'</span>'+
    '<span class="ds-count-short">Short '+ss.filter(s=>!dsBad(s)&&s.side==="SHORT").length+'</span></div></div><strong role="cell">'+ss.filter(dsHit).length+'</strong>';
  }
- html+='</div></div>';
+ html+='</div>'+dsPnLOverview(groups)+'</div>';
  html+='<div class="ds-nav" role="tablist" aria-label="Kategori Discord">'+groups.map(g=>'<button type="button" role="tab" data-ds-filter="'+esc(g.id)+'" aria-selected="'+(DS_FILTER===g.id)+'" aria-controls="ds-panel" class="'+(DS_FILTER===g.id?"on":"")+'">'+esc(g.id==="AC"?"AC · Akademi Crypto":g.title)+'</button>').join("")+'</div>';
  if(DS_ERR)html+='<p class="note">'+esc(DS_ERR)+' Data sebelumnya tetap ditampilkan.</p>';
  const g=groups.find(g=>g.id===DS_FILTER);
