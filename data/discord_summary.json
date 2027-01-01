@@ -1,7 +1,7 @@
 {
  "ok": true,
  "timezone": "Asia/Jakarta",
- "refresh_minutes": 30,
+ "refresh_minutes": 10,
  "categories": [
   {
    "id": "TWX",
@@ -734,9 +734,9 @@
     {
      "name": "🟢-bullish-update",
      "mapping": "discord_category",
-     "last_updated": "2026-12-31T07:53:30+07:00",
-     "messages_7d": 2,
-     "fetched_messages": 20,
+     "last_updated": "2027-01-01T19:07:14+07:00",
+     "messages_7d": 3,
+     "fetched_messages": 21,
      "setups": [
       {
        "pair": "SUI",
@@ -756,19 +756,18 @@
        "status_at": null,
        "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1587997091181891635",
        "signal_pnl": {
-        "pct": -1.84,
+        "pct": -0.9,
         "status": "berjalan",
         "entry_price": 0.5641,
-        "exit_price": 0.5537,
+        "exit_price": 0.559,
         "entry_source": "stated"
        },
        "desk_pnl": [
         {
          "kind": "manual",
-         "open": true,
-         "realized": 0,
-         "pct": -2.29,
-         "unrealized": -5.74
+         "open": false,
+         "realized": -3.72,
+         "pct": -1.34
         }
        ]
       },
@@ -790,10 +789,10 @@
        "status_at": null,
        "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1587317352452849816",
        "signal_pnl": {
-        "pct": -6.36,
+        "pct": -4.64,
         "status": "berjalan",
         "entry_price": 0.069,
-        "exit_price": 0.06461,
+        "exit_price": 0.0658,
         "entry_source": "stated"
        },
        "desk_pnl": [
@@ -837,6 +836,13 @@
      ],
      "posts": [
       {
+       "time": "2027-01-01T19:07:14+07:00",
+       "text": "SUI kembali ke entry, sementara idea saya cancel dulu karena perubahan outlook Bitcoin.",
+       "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1588529029412028601",
+       "author": "D3de3",
+       "forwarded": true
+      },
+      {
        "time": "2026-12-23T22:05:13+07:00",
        "text": "tapi krna blom amsuk gold pocket",
        "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1585312330630172674",
@@ -866,11 +872,11 @@
    "pnl_summary": {
     "wins": 5,
     "losses": 2,
-    "average_pct": 14.7,
-    "desk_realized": -5.81,
-    "desk_unrealized": -5.74,
+    "average_pct": 15.08,
+    "desk_realized": -9.53,
+    "desk_unrealized": 0,
     "desk_trades": 5,
-    "desk_open": 1
+    "desk_open": 0
    }
   }
  ],
@@ -882,11 +888,11 @@
     "symbol": "SENTUSDT",
     "side": "SHORT",
     "entry": 0.02728,
-    "mark": 0.02512,
+    "mark": 0.02544,
     "sl": 0.03026,
     "tp": 0.02273,
-    "upnl": 3.8,
-    "upnl_pct": 7.92,
+    "upnl": 3.23,
+    "upnl_pct": 6.74,
     "opened_at": "2026-12-23T17:02:05+07:00",
     "source": "Lainnya",
     "source_note": "Watchlist dari chart pengguna"
@@ -896,35 +902,18 @@
     "symbol": "OPUSDT",
     "side": "SHORT",
     "entry": 0.067220954008,
-    "mark": 0.06374,
+    "mark": 0.0652,
     "sl": 0.06722,
     "tp": 0.06,
-    "upnl": 3.11,
-    "upnl_pct": 5.18,
+    "upnl": 1.8,
+    "upnl_pct": 3.01,
     "opened_at": "2026-12-31T07:55:52+07:00",
     "source": "Lainnya",
     "source_note": "Watchlist dari chart pengguna"
    }
   ],
-  "manual": [
-   {
-    "pair": "SUI",
-    "symbol": "SUIUSDT",
-    "side": "LONG",
-    "entry": 0.5667,
-    "mark": 0.5537,
-    "sl": 0.5226,
-    "tp": 0.6,
-    "upnl": -5.74,
-    "upnl_pct": -2.29,
-    "opened_at": "2026-12-31T07:54:30+07:00",
-    "source": "AC",
-    "source_note": "Catatan watchlist",
-    "source_channel": "🟢-bullish-update",
-    "source_time": "2026-12-31T07:53:30+07:00"
-   }
-  ],
-  "updated_at": "2027-01-01T16:09:21+07:00",
+  "manual": [],
+  "updated_at": "2027-01-01T19:31:30+07:00",
   "groups": [
    {
     "id": "TWX",
@@ -933,15 +922,15 @@
    },
    {
     "id": "AC",
-    "count": 1,
-    "upnl": -5.74
+    "count": 0,
+    "upnl": 0
    },
    {
     "id": "Lainnya",
     "count": 2,
-    "upnl": 6.91
+    "upnl": 5.03
    }
   ]
  },
- "updated_at": "2027-01-01T16:09:22+07:00"
+ "updated_at": "2027-01-01T19:31:31+07:00"
 }

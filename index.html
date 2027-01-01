@@ -823,6 +823,7 @@ body.ds-summary-view .wrap>header>div:last-child{display:none}
 @media(max-width:350px){
  #summarysec .ds-source-head h3 span{display:block;margin-left:0}
 }
+#summarysec .ds-top-updated{margin:8px 0 12px;padding:10px 14px;border:1px solid rgba(96,165,250,.4);border-radius:10px;background:rgba(96,165,250,.12);color:inherit;font-size:15px;font-weight:700;line-height:1.4}
 /* DISCORD-SUMMARY-END */
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
@@ -3072,7 +3073,10 @@ function renderDiscordSummary(){
  }
  const groups=DS.categories||[];
  if(!groups.some(g=>g.id===DS_FILTER))DS_FILTER=groups.length?groups[0].id:"TWX";
- let html=dsPositions()+'<div class="ds-overview"><div class="ds-stats" role="table" aria-label="Ringkasan Discord">'+
+ const updated=new Date(DS.updated_at||"");
+ const updatedTime=isNaN(updated.getTime())?"Belum ada":(()=>{const p=Object.fromEntries(new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(updated).map(x=>[x.type,x.value]));return p.hour+":"+p.minute;})();
+ const topUpdated='<div class="ds-top-updated"><time datetime="'+esc(DS.updated_at||"")+'" title="'+esc(dsTime(DS.updated_at))+'">Diperbarui '+esc(updatedTime)+(isNaN(updated.getTime())?"":" WIB")+'</time></div>';
+ let html=topUpdated+dsPositions()+'<div class="ds-overview"><div class="ds-stats" role="table" aria-label="Ringkasan Discord">'+
   '<span role="columnheader"></span><span class="ds-label" role="columnheader">Channel baru<br>24 jam</span>'+
   '<span class="ds-label" role="columnheader">Setup aktif</span><span class="ds-label" role="columnheader">Setup kena TP</span>';
  for(const g of groups.filter(g=>g.id==="TWX"||g.id==="AC")){
@@ -3121,7 +3125,7 @@ document.addEventListener("toggle",e=>{
  if(d&&d.matches&&d.matches("#summarysec details[data-ds-key]")&&d.isConnected)DS_OPEN.set(d.getAttribute("data-ds-key"),d.open);
 },true);
 $("v-summary").addEventListener("click",()=>{setView("summary");fetchDiscordSummary()});
-setInterval(()=>{if(VIEW==="summary")fetchDiscordSummary()},300000);
+setInterval(()=>{if(VIEW==="summary")fetchDiscordSummary()},60000);
 setInterval(()=>{if(VIEW==="summary"&&DS&&DS.ok!==false)renderDiscordSummary()},60000);
 /* DISCORD-SUMMARY-VIEW-END */
 
