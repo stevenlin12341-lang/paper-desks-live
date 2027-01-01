@@ -142,7 +142,42 @@
        "author": "ransel",
        "forwarded": true
       }
-     ]
+     ],
+     "portfolio": {
+      "time": "2026-12-29T10:54:44+07:00",
+      "url": "https://discord.com/channels/1584212680401485910/1585172709120278600/1587317927642661025",
+      "kind": "chart",
+      "groups": [
+       {
+        "title": "TWX Portfolio",
+        "holdings": [
+         {
+          "name": "BTC (Spot)",
+          "weight": 45.0
+         },
+         {
+          "name": "USDT (Cash)",
+          "weight": 45.0
+         },
+         {
+          "name": "TWX Strategy",
+          "weight": 10.0
+         }
+        ],
+        "reported_total": 100.0
+       },
+       {
+        "title": "RSPS Portfolio",
+        "holdings": [
+         {
+          "name": "USDT (Cash)",
+          "weight": 100.0
+         }
+        ],
+        "reported_total": 100.0
+       }
+      ]
+     }
     },
     {
      "name": "premium-crypto-research",
@@ -721,10 +756,10 @@
        "status_at": null,
        "url": "https://discord.com/channels/1584212680401485910/1585157620208238672/1587997091181891635",
        "signal_pnl": {
-        "pct": -2.43,
+        "pct": -2.45,
         "status": "berjalan",
         "entry_price": 0.5641,
-        "exit_price": 0.5504,
+        "exit_price": 0.5503,
         "entry_source": "stated"
        },
        "desk_pnl": [
@@ -732,8 +767,8 @@
          "kind": "manual",
          "open": true,
          "realized": 0,
-         "pct": -2.88,
-         "unrealized": -7.2
+         "pct": -2.89,
+         "unrealized": -7.24
         }
        ]
       },
@@ -831,13 +866,54 @@
    "pnl_summary": {
     "wins": 5,
     "losses": 2,
-    "average_pct": 14.37,
+    "average_pct": 14.36,
     "desk_realized": -5.81,
-    "desk_unrealized": -7.2,
+    "desk_unrealized": -7.24,
     "desk_trades": 5,
     "desk_open": 1
    }
   }
  ],
- "updated_at": "2027-01-01T12:42:29+07:00"
+ "open_positions": {
+  "available": true,
+  "bot": [
+   {
+    "pair": "SENT",
+    "symbol": "SENTUSDT",
+    "side": "SHORT",
+    "entry": 0.02728,
+    "mark": 0.0252,
+    "sl": 0.03026,
+    "tp": 0.02273,
+    "upnl": 3.66,
+    "upnl_pct": 7.62
+   },
+   {
+    "pair": "OP",
+    "symbol": "OPUSDT",
+    "side": "SHORT",
+    "entry": 0.067220954008,
+    "mark": 0.06284,
+    "sl": 0.06722,
+    "tp": 0.06,
+    "upnl": 3.91,
+    "upnl_pct": 6.52
+   }
+  ],
+  "manual": [
+   {
+    "pair": "SUI",
+    "symbol": "SUIUSDT",
+    "side": "LONG",
+    "entry": 0.5667,
+    "mark": 0.5503,
+    "sl": 0.5226,
+    "tp": 0.6,
+    "upnl": -7.24,
+    "upnl_pct": -2.89
+   }
+  ],
+  "updated_at": "2027-01-01T12:52:26+07:00"
+ },
+ "updated_at": "2027-01-01T12:52:26+07:00"
 }
