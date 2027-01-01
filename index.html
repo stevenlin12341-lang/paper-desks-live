@@ -652,41 +652,82 @@ footer{font-size:11px}
 .sn-sum .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;margin-bottom:3px}
 
 /* DISCORD-SUMMARY-START */
-#summarysec{min-width:0;overflow-wrap:anywhere}
-#summarysec .ds-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-#summarysec .ds-nav button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;font:inherit;font-size:13px}
-#summarysec .ds-nav button.on{border-color:var(--ac);background:#152238}
-#summarysec h2.ds-title{font-size:18px;margin:22px 0 12px}
+body.ds-summary-view .wrap>header{padding:2px 0 0;border:0}
+body.ds-summary-view #tot,body.ds-summary-view #totsub,body.ds-summary-view #livest{display:none!important}
+body.ds-summary-view .wrap>header>div:last-child{display:none}
+#summarysec{min-width:0;margin:16px 0 28px;font-size:15px;color:var(--tx)}
+#summarysec .ds-overview{background:var(--card);border-radius:16px;padding:12px 16px;margin-bottom:16px}
+#summarysec .ds-stats{display:grid;grid-template-columns:42px repeat(3,minmax(0,1fr));align-items:center;gap:8px 6px;text-align:center}
+#summarysec .ds-stats .ds-label{font-size:12px;line-height:1.3;color:var(--mu)}
+#summarysec .ds-stats .ds-cat{font-weight:700;text-align:left;font-size:14px}
+#summarysec .ds-stats strong{font-size:18px;line-height:1.2;font-weight:650}
+#summarysec .ds-nav{display:flex;gap:4px;padding:4px;margin:0 0 18px;background:var(--card);border-radius:14px}
+#summarysec .ds-nav button{flex:1;min-width:0;background:transparent;color:var(--mu);border:0;border-radius:10px;padding:10px 8px;min-height:46px;cursor:pointer;font:inherit;font-size:15px;font-weight:600}
+#summarysec .ds-nav button.on{background:#203451;color:#fff}
+#summarysec button:focus-visible,#summarysec summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #summarysec .ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-#summarysec .ds-card{min-width:0;margin:0;padding:0}
-#summarysec .ds-wide{grid-column:1/-1}
-#summarysec .ds-card>summary{cursor:pointer;padding:14px;list-style:revert}
-#summarysec .ds-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
-#summarysec .ds-meta{display:block;color:var(--mu);font-size:12px;margin-top:5px;line-height:1.5}
-#summarysec .ds-body{padding:0 14px 14px}
-#summarysec .ds-post{border-top:1px solid var(--line);padding:11px 0 0;margin-top:11px}
-#summarysec .ds-post p{font-size:13px;line-height:1.55;margin:5px 0 0}
-#summarysec a{color:inherit;text-underline-offset:3px}
-#summarysec .ds-tablewrap{overflow-x:auto;max-width:100%}
-#summarysec table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}
-#summarysec th,#summarysec td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
-#summarysec th{color:var(--mu);font-weight:600;white-space:nowrap}
-#summarysec .ds-long{color:#86efac;font-weight:700}
-#summarysec .ds-short{color:#fca5a5;font-weight:700}
-#summarysec .ds-hit{color:#86efac;font-weight:600}
-#summarysec .ds-other{margin-top:12px}
-#summarysec .ds-other>summary{cursor:pointer;color:var(--mu);font-size:12px;padding:6px 0}
+#summarysec .ds-card{min-width:0;margin:0;padding:0;border:0;border-radius:16px;background:var(--card)}
+#summarysec .ds-card>summary{cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:8px 10px;align-items:center;list-style:none}
+#summarysec summary::-webkit-details-marker{display:none}
+#summarysec .ds-card>summary::after{content:"";grid-column:3;grid-row:1;width:7px;height:7px;border-right:1.5px solid var(--mu);border-bottom:1.5px solid var(--mu);transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+#summarysec .ds-card[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+#summarysec .ds-name{font-size:16px;font-weight:650;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#summarysec .ds-meta{color:#a1aabc;font-size:13px;white-space:nowrap}
+#summarysec .ds-headline{grid-column:1/-1;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#b8c0cf;font-size:14px;line-height:1.5}
+#summarysec .ds-body{padding:0 18px 18px}
+#summarysec .ds-info{color:#a1aabc;font-size:13px;margin:0 0 18px;line-height:1.5}
+#summarysec .ds-post+.ds-post{margin-top:20px}
+#summarysec .ds-post-meta{color:#a1aabc;font-size:13px;line-height:1.5}
+#summarysec .ds-post p{font-size:15px;line-height:1.65;margin:6px 0 0;overflow-wrap:anywhere}
+#summarysec a{color:var(--ac)}
+#summarysec .ds-post-meta a{color:inherit}
+#summarysec .ds-setups{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+#summarysec .ds-card:has(.ds-setups)[open]{grid-column:1/-1}
+#summarysec .ds-setup{background:var(--bg);border-radius:12px;padding:16px;min-width:0}
+#summarysec .ds-setup-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#summarysec .ds-pair{font-size:22px;line-height:1.15;font-weight:750;color:var(--tx);letter-spacing:-.02em}
+#summarysec .ds-pill,#summarysec .ds-status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:12px;line-height:1.2;font-weight:700;white-space:nowrap}
+#summarysec .ds-long{color:#86efac;background:rgba(34,197,94,.14)}
+#summarysec .ds-short{color:#fca5a5;background:rgba(239,68,68,.14)}
+#summarysec .ds-tf{color:#a1aabc;font-size:13px;font-weight:600}
+#summarysec .ds-status{margin-left:auto;color:#b8c0cf;background:rgba(138,147,166,.13);font-weight:600}
+#summarysec .ds-status.ds-hit{color:#86efac;background:rgba(34,197,94,.14)}
+#summarysec .ds-status.ds-bad{color:#fca5a5;background:rgba(239,68,68,.14)}
+#summarysec .ds-status.ds-active{color:#93c5fd;background:rgba(96,165,250,.14)}
+#summarysec .ds-levels{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+#summarysec .ds-levels>div{min-width:0}
+#summarysec .ds-levels span{display:block;color:#a1aabc;font-size:13px;margin-bottom:3px}
+#summarysec .ds-levels b{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+#summarysec .ds-targets{display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow-x:auto;font-size:14px;line-height:1.5;scrollbar-width:none}
+#summarysec .ds-targets::-webkit-scrollbar{display:none}
+#summarysec .ds-targets span:first-child{color:#a1aabc;font-size:13px}
+#summarysec .ds-other{margin-top:16px}
+#summarysec .ds-other>summary{cursor:pointer;color:#b8c0cf;font-size:14px;padding:12px 0;list-style:none}
+#summarysec .ds-other>summary::after{content:" +"}
+#summarysec .ds-other[open]>summary::after{content:" −"}
+#summarysec .ds-other[open]>summary{margin-bottom:6px}
+#summarysec .ds-quiet{display:block;width:100%;margin:18px auto 0;padding:13px 16px;min-height:46px;border:0;background:transparent;color:#b8c0cf;font:inherit;font-size:14px;cursor:pointer;border-radius:12px}
+#summarysec .ds-quiet:hover{background:var(--card)}
+#summarysec .ds-footer{text-align:center;color:var(--mu);font-size:13px;margin:12px 0 0}
+#summarysec .ds-empty{color:#b8c0cf;padding:16px;font-size:15px}
 #summarysec [hidden]{display:none!important}
+@media(min-width:701px){#summarysec .ds-setups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px) and (min-width:701px){#summarysec .ds-setups{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){#summarysec .ds-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
- #summarysec .ds-tablewrap{overflow:visible}
- #summarysec table,#summarysec tbody{display:block;width:100%}
- #summarysec thead{display:none}
- #summarysec tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:10px}
- #summarysec td{display:block;border:0;padding:6px 4px;min-width:0;overflow-wrap:anywhere}
- #summarysec td::before{content:attr(data-label);display:block;color:var(--mu);font-size:11px;margin-bottom:2px}
- #summarysec td.ds-mobile-wide{grid-column:1/-1}
+ #summarysec{margin-top:14px}
+ #summarysec .ds-overview{padding:12px}
+ #summarysec .ds-stats{grid-template-columns:38px repeat(3,minmax(0,1fr));gap:9px 4px}
+ #summarysec .ds-card>summary{padding:16px}
+ #summarysec .ds-body{padding:0 12px 12px}
+ #summarysec .ds-setup{padding:14px 12px}
+ #summarysec .ds-targets{gap:6px;font-size:13px}
 }
+@media(max-width:350px){
+ #summarysec .ds-targets{font-size:12px;gap:4px}
+ #summarysec .ds-status{margin-left:0}
+}
+#summarysec .ds-pair a{color:inherit}
 /* DISCORD-SUMMARY-END */
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
@@ -2679,18 +2720,49 @@ setInterval(()=>wlChartsRefresh(true),5*60*1000);
 /* WATCHLIST-VIEW-END */
 
 /* DISCORD-SUMMARY-VIEW-START */
-let DS=null,DS_ERR="",DS_BUSY=false,DS_FILTER="all",DS_HTML="";
-const DS_OPEN=new Map();
+let DS=null,DS_ERR="",DS_BUSY=false,DS_FILTER="TWX",DS_HTML="";
+const DS_OPEN=new Map(),DS_QUIET=new Set();
 function dsTime(t){
  if(!t)return "Belum ada";
  const d=new Date(t);if(isNaN(d.getTime()))return "N/A";
  const p=Object.fromEntries(new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(x=>[x.type,x.value]));
  return p.day+" "+p.month+" "+p.year+", "+p.hour+":"+p.minute+" WIB";
 }
+function dsAgo(t){
+ if(!t)return "Belum ada pesan";
+ const ms=Date.now()-new Date(t).getTime();if(!isFinite(ms))return "N/A";
+ const m=Math.max(0,Math.floor(ms/60000));
+ if(m<1)return "baru saja";
+ if(m<60)return m+" menit lalu";
+ const h=Math.floor(m/60);if(h<24)return h+" jam lalu";
+ return Math.floor(h/24)+" hari lalu";
+}
+function dsRecent(t,hours){
+ if(!t)return false;
+ const age=Date.now()-new Date(t).getTime();
+ return isFinite(age)&&age<=hours*3600000;
+}
 function dsLink(url,label){
  return typeof url==="string"&&url.startsWith("https://discord.com/channels/")?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':esc(label);
 }
-function dsSub(t){return '<div class="sub" style="font-size:11px;margin-top:3px">'+esc(t)+'</div>';}
+function dsBad(s){return /SL hit|Invalid/i.test(s.status||"");}
+function dsHit(s){return !dsBad(s)&&/hit|tercapai/i.test(s.status||"");}
+function dsStatus(s){
+ if(dsBad(s))return s.status;
+ if(dsHit(s))return /target pertama/i.test(s.status||"")?"TP1 hit":s.status;
+ const status=(s.status||"").trim();
+ return !status||/belum ada update/i.test(status)?"belum ada update":status;
+}
+function dsHeadline(c){
+ const items=[];
+ for(const p of c.posts||[])items.push({time:p.time,text:p.text});
+ for(const s of c.setups||[])items.push({time:s.posted_at,text:s.pair+" "+s.side+" · Entry "+(s.entry||"—")+" · "+dsStatus(s)});
+ items.sort((a,b)=>(Date.parse(b.time)||0)-(Date.parse(a.time)||0));
+ return items.length?items[0].text:(c.fetched_messages?"Belum ada postingan penting.":"Belum ada postingan di channel ini.");
+}
+function dsQuiet(c){
+ return (!(c.posts||[]).length&&!(c.setups||[]).length)||!dsRecent(c.last_updated,24*7);
+}
 async function fetchDiscordSummary(){
  if(DS_BUSY)return;DS_BUSY=true;
  try{
@@ -2703,76 +2775,94 @@ async function fetchDiscordSummary(){
 }
 function dsPosts(c){
  const posts=c.posts||[];
- if(!posts.length)return (c.setups||[]).length?"":'<p class="sub">Belum ada postingan penting di channel ini.</p>';
- return posts.map(p=>'<article class="ds-post"><div class="sub">'+dsLink(p.url,dsTime(p.time))+(p.author?" · "+esc(p.author):"")+(p.forwarded?" · Diteruskan":"")+'</div><p>'+esc(p.text)+'</p></article>').join("");
+ if(!posts.length)return (c.setups||[]).length?"":'<p class="ds-empty">Belum ada postingan penting di channel ini.</p>';
+ return posts.map(p=>'<article class="ds-post"><div class="ds-post-meta" title="'+esc(dsTime(p.time))+'">'+dsLink(p.url,dsTime(p.time))+(p.author?" · "+esc(p.author):"")+(p.forwarded?" · Diteruskan":"")+'</div><p>'+esc(p.text)+'</p></article>').join("");
 }
 function dsSetups(c){
- const cell=(label,html,wide)=>'<td data-label="'+label+'"'+(wide?' class="ds-mobile-wide"':'')+'>'+html+'</td>';
- const rows=(c.setups||[]).map(s=>{
-  const bad=/SL hit|Invalid/i.test(s.status||"");
-  const hit=!bad&&/hit|tercapai/i.test(s.status||"");
-  return '<tr>'+
-   cell("Pair",'<strong>'+dsLink(s.url,s.pair||"—")+'</strong>'+dsSub(dsTime(s.posted_at)))+
-   cell("TF",esc(s.timeframe||"—"))+
-   cell("Arah",'<span class="'+(s.side==="LONG"?"ds-long":"ds-short")+'">'+esc(s.side||"—")+'</span>'+(s.risk?dsSub("Risiko "+s.risk):""))+
-   cell("Entry",esc(s.entry||"—"))+
-   cell("Invalidation",esc(s.invalidation||"—"))+
-   cell("Target",(s.targets||[]).length?s.targets.map(esc).join(" → "):"—",true)+
-   cell("Status",'<span class="'+(bad?"ds-short":hit?"ds-hit":"")+'" title="'+esc(s.status_note||"")+'">'+esc(s.status||"Belum ada update")+'</span>'+(s.status_at?dsSub(dsTime(s.status_at)):""),true)+
-   '</tr>';
- }).join("");
- return '<div class="ds-tablewrap"><table><thead><tr><th>Pair</th><th>TF</th><th>Arah</th><th>Entry</th><th>Invalidation</th><th>Target</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+ return '<div class="ds-setups">'+(c.setups||[]).map(s=>{
+  const status=dsStatus(s);
+  const cls=dsBad(s)?"ds-bad":dsHit(s)?"ds-hit":/^aktif$/i.test(status)?"ds-active":"";
+  return '<article class="ds-setup">'+
+   '<div class="ds-setup-top"><span class="ds-pair">'+dsLink(s.url,s.pair||"—")+'</span>'+
+   '<span class="ds-pill '+(s.side==="LONG"?"ds-long":"ds-short")+'">'+esc(s.side||"—")+'</span>'+
+   '<span class="ds-tf">'+esc(s.timeframe||"—")+'</span>'+
+   '<span class="ds-status '+cls+'" title="'+esc(s.status_note||dsTime(s.posted_at))+'">'+esc(status)+'</span></div>'+
+   '<div class="ds-levels"><div><span>Entry</span><b>'+esc(s.entry||"—")+'</b></div><div><span>Invalidation</span><b>'+esc(s.invalidation||"—")+'</b></div></div>'+
+   '<div class="ds-targets"><span>Target</span><span>'+((s.targets||[]).length?s.targets.map(esc).join(" → "):"—")+'</span></div>'+
+   '</article>';
+ }).join("")+'</div>';
+}
+function dsCard(g,c){
+ const key=g.id+":"+c.name,hasSetups=(c.setups||[]).length>0;
+ const open=!!DS_OPEN.get(key);
+ let body='<p class="ds-info">Terakhir diperbarui: '+esc(dsTime(c.last_updated))+' · '+esc(c.messages_7d||0)+' pesan dalam 7 hari</p>';
+ if(hasSetups){
+  body+=dsSetups(c);
+  if((c.posts||[]).length)body+='<details class="ds-other" data-ds-key="'+esc(key+":other")+'" '+(DS_OPEN.get(key+":other")?"open":"")+'><summary>Postingan dan update lainnya</summary>'+dsPosts(c)+'</details>';
+ }else body+=dsPosts(c);
+ return '<details class="card ds-card" data-ds-key="'+esc(key)+'" '+(open?"open":"")+'>'+
+  '<summary><span class="ds-name">#'+esc(c.name)+'</span>'+
+  '<span class="ds-meta" data-ds-ago="'+esc(c.last_updated||"")+'" title="'+esc(dsTime(c.last_updated))+'">'+esc(dsAgo(c.last_updated))+'</span>'+
+  '<span class="ds-headline">'+esc(dsHeadline(c))+'</span></summary>'+
+  '<div class="ds-body">'+body+'</div></details>';
 }
 function renderDiscordSummary(){
  const sec=$("summarysec");if(!sec)return;
  ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","tpisec","ideasec","watchlistsec","ot","desksec","twosec","cdstrip"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
  sec.hidden=false;
+ document.body.classList.add("ds-summary-view");
  document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-summary"));
  if(typeof syncTabVisibility==="function")syncTabVisibility();
- $("htitle").innerHTML='Summary <span class="badge b-live">Cek tiap 30 menit</span>';
+ $("htitle").innerHTML="Ringkasan Discord";
  if($("foot"))$("foot").innerHTML="Ringkasan otomatis dari channel Discord. Halaman ini hanya menampilkan data.";
- if($("tot"))$("tot").hidden=false;if($("totsub"))$("totsub").hidden=false;
- const head=$("upd")&&$("upd").parentElement;if(head)head.hidden=false;
  if(!DS&&!DS_BUSY)fetchDiscordSummary();
  if(!DS||DS.ok===false){
-  $("tot").textContent="—";$("totsub").textContent=DS_ERR||"Memuat ringkasan Discord…";
-  if($("upd"))$("upd").textContent="";
   sec.innerHTML='<div class="card"><p class="sub">'+esc(DS_ERR||"Memuat ringkasan Discord…")+'</p></div>';
   DS_HTML="";return;
  }
  const groups=DS.categories||[];
- const channels=groups.flatMap(g=>g.channels||[]);
- $("tot").textContent=channels.length+" channel";
- $("totsub").textContent=channels.reduce((n,c)=>n+(c.messages_7d||0),0)+" pesan dalam 7 hari terakhir";
- if($("upd"))$("upd").textContent="Diperbarui "+dsTime(DS.updated_at);
- let html='<p class="note">Ringkasan otomatis dari 50 pesan terakhir di setiap channel Discord. Dicek tiap 30 menit. Semua waktu dalam WIB.</p>';
- if(DS_ERR)html+='<p class="note">'+esc(DS_ERR)+' Data sebelumnya tetap ditampilkan.</p>';
- html+='<div class="ds-nav" aria-label="Filter kategori">'+[["all","Semua"],...groups.map(g=>[g.id,g.title])].map(([id,title])=>'<button type="button" data-ds-filter="'+esc(id)+'" aria-pressed="'+(DS_FILTER===id)+'" class="'+(DS_FILTER===id?"on":"")+'">'+esc(title)+'</button>').join("")+'</div>';
- for(const g of groups){
-  if(DS_FILTER!=="all"&&DS_FILTER!==g.id)continue;
-  html+='<section><h2 class="ds-title">'+esc(g.title)+' <span class="badge">'+(g.channels||[]).length+'</span></h2><div class="ds-grid">';
-  if(!(g.channels||[]).length)html+='<p class="sub">Belum ada channel di kategori ini.</p>';
-  const ordered=[...(g.channels||[])].sort((a,b)=>Number(!((a.setups||[]).length||(a.posts||[]).length))-Number(!((b.setups||[]).length||(b.posts||[]).length)));
-  for(const c of ordered){
-   const key=g.id+":"+c.name,hasSetups=(c.setups||[]).length>0;
-   const active=hasSetups||(c.posts||[]).length>0;
-   const open=DS_OPEN.has(key)?DS_OPEN.get(key):active;
-   let body="";
-   if(hasSetups){
-    body=dsSetups(c);
-    if((c.posts||[]).length)body+='<details class="ds-other" data-ds-key="'+esc(key+":other")+'" '+(DS_OPEN.get(key+":other")?"open":"")+'><summary>Postingan dan update lainnya</summary>'+dsPosts(c)+'</details>';
-   }else body=dsPosts(c);
-   html+='<details class="card ds-card '+(hasSetups?"ds-wide":"")+'" data-ds-key="'+esc(key)+'" '+(open?"open":"")+'><summary><span class="ds-name">#'+esc(c.name)+'</span><span class="ds-meta">Terakhir diperbarui: '+esc(dsTime(c.last_updated))+' · '+esc(c.messages_7d||0)+' pesan dalam 7 hari</span></summary><div class="ds-body">'+body+'</div></details>';
-  }
-  html+="</div></section>";
+ if(!groups.some(g=>g.id===DS_FILTER))DS_FILTER=groups.length?groups[0].id:"TWX";
+ let html='<div class="ds-overview"><div class="ds-stats" role="table" aria-label="Ringkasan Discord">'+
+  '<span role="columnheader"></span><span class="ds-label" role="columnheader">Channel baru<br>24 jam</span>'+
+  '<span class="ds-label" role="columnheader">Setup aktif</span><span class="ds-label" role="columnheader">Setup kena TP</span>';
+ for(const g of groups.filter(g=>g.id==="TWX"||g.id==="AC")){
+  const cs=g.channels||[],ss=cs.flatMap(c=>c.setups||[]);
+  const recent=cs.filter(c=>dsRecent(c.last_updated,24)).length;
+  html+='<span class="ds-cat" role="rowheader">'+esc(g.id)+'</span><strong role="cell">'+recent+'</strong>'+
+   '<strong role="cell">'+ss.filter(s=>!dsBad(s)).length+'</strong><strong role="cell">'+ss.filter(dsHit).length+'</strong>';
  }
- // Preserve current disclosure states and avoid replacing unchanged markup after toggling.
- const canonical=html.replace(/(<details[^>]*data-ds-key="[^"]*") (?:open)?>/g,"$1>");
+ html+='</div></div>';
+ html+='<div class="ds-nav" role="tablist" aria-label="Kategori Discord">'+groups.map(g=>'<button type="button" role="tab" data-ds-filter="'+esc(g.id)+'" aria-selected="'+(DS_FILTER===g.id)+'" aria-controls="ds-panel" class="'+(DS_FILTER===g.id?"on":"")+'">'+esc(g.id==="AC"?"AC · Akademi Crypto":g.title)+'</button>').join("")+'</div>';
+ if(DS_ERR)html+='<p class="note">'+esc(DS_ERR)+' Data sebelumnya tetap ditampilkan.</p>';
+ const g=groups.find(g=>g.id===DS_FILTER);
+ html+='<div id="ds-panel" role="tabpanel" aria-label="'+esc(g?g.title:"Ringkasan")+'">';
+ if(g){
+  const ordered=[...(g.channels||[])].sort((a,b)=>(Date.parse(b.last_updated)||0)-(Date.parse(a.last_updated)||0));
+  const visible=ordered.filter(c=>!dsQuiet(c)),quiet=ordered.filter(dsQuiet);
+  const show=DS_QUIET.has(g.id);
+  html+='<div class="ds-grid">'+[...visible,...(show?quiet:[])].map(c=>dsCard(g,c)).join("")+'</div>';
+  if(!visible.length&&!show)html+='<p class="ds-empty">Tidak ada channel yang baru-baru ini aktif.</p>';
+  if(quiet.length)html+='<button type="button" class="ds-quiet" data-ds-quiet aria-expanded="'+show+'">'+(show?"Sembunyikan channel sepi":"Tampilkan channel sepi")+' ('+quiet.length+')</button>';
+ }
+ html+='</div><p class="ds-footer">Diperbarui '+esc(dsTime(DS.updated_at))+'</p>';
+ // Keep existing disclosure elements when only relative timestamps change.
+ const canonical=html.replace(/(<details[^>]*data-ds-key="[^"]*") (?:open)?>/g,"$1>")
+  .replace(/(<span class="ds-meta" data-ds-ago="[^"]*"[^>]*>)[^<]*(<\/span>)/g,"$1$2");
  if(canonical!==DS_HTML){sec.innerHTML=html;DS_HTML=canonical;}
+ sec.querySelectorAll("[data-ds-ago]").forEach(e=>{e.textContent=dsAgo(e.getAttribute("data-ds-ago"));});
 }
 document.addEventListener("click",e=>{
- const b=e.target&&e.target.closest&&e.target.closest("[data-ds-filter]");
- if(b){DS_FILTER=b.getAttribute("data-ds-filter");renderDiscordSummary();}
+ if(!e.target||!e.target.closest)return;
+ const b=e.target.closest("[data-ds-filter]");
+ if(b){DS_FILTER=b.getAttribute("data-ds-filter");renderDiscordSummary();return;}
+ if(e.target.closest("[data-ds-quiet]")){
+  if(DS_QUIET.has(DS_FILTER)){
+   DS_QUIET.delete(DS_FILTER);
+   const g=(DS.categories||[]).find(g=>g.id===DS_FILTER);
+   for(const c of (g&&g.channels)||[])if(dsQuiet(c)){DS_OPEN.delete(g.id+":"+c.name);DS_OPEN.delete(g.id+":"+c.name+":other");}
+  }else DS_QUIET.add(DS_FILTER);
+  renderDiscordSummary();
+ }
 });
 document.addEventListener("toggle",e=>{
  const d=e.target;
@@ -2780,10 +2870,11 @@ document.addEventListener("toggle",e=>{
 },true);
 $("v-summary").addEventListener("click",()=>{setView("summary");fetchDiscordSummary()});
 setInterval(()=>{if(VIEW==="summary")fetchDiscordSummary()},300000);
+setInterval(()=>{if(VIEW==="summary"&&DS&&DS.ok!==false)renderDiscordSummary()},60000);
 /* DISCORD-SUMMARY-VIEW-END */
 
 function render(opt){
- if(VIEW!=="summary"){$("summarysec")&&($("summarysec").hidden=true);$("v-summary")&&$("v-summary").classList.remove("on");}
+ if(VIEW!=="summary"){document.body.classList.remove("ds-summary-view");$("summarysec")&&($("summarysec").hidden=true);$("v-summary")&&$("v-summary").classList.remove("on");}
  if(VIEW==="summary"){renderDiscordSummary();return}
  if(!D)return;
  const snap=(opt&&opt.skipSnap)?(function(){let saved;try{saved=JSON.parse(sessionStorage.getItem("deskUi")||"null")}catch(e){saved=null}return{open:(saved&&saved.open)||[],y:UI_SCROLL[VIEW]||0,view:VIEW,scroll:Object.assign({},UI_SCROLL,saved&&saved.scroll)}}()):snapUi();
