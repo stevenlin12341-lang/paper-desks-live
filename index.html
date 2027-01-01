@@ -650,12 +650,51 @@ footer{font-size:11px}
 .sn-sent.neutral{color:#aab2c3;border-color:#2a3242;background:#171c27}
 .sn-sum{margin-top:8px;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:#121722;font-size:12px;line-height:1.4}
 .sn-sum .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600;margin-bottom:3px}
+
+/* DISCORD-SUMMARY-START */
+#summarysec{min-width:0;overflow-wrap:anywhere}
+#summarysec .ds-nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#summarysec .ds-nav button{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;font:inherit;font-size:13px}
+#summarysec .ds-nav button.on{border-color:var(--ac);background:#152238}
+#summarysec h2.ds-title{font-size:18px;margin:22px 0 12px}
+#summarysec .ds-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#summarysec .ds-card{min-width:0;margin:0;padding:0}
+#summarysec .ds-wide{grid-column:1/-1}
+#summarysec .ds-card>summary{cursor:pointer;padding:14px;list-style:revert}
+#summarysec .ds-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+#summarysec .ds-meta{display:block;color:var(--mu);font-size:12px;margin-top:5px;line-height:1.5}
+#summarysec .ds-body{padding:0 14px 14px}
+#summarysec .ds-post{border-top:1px solid var(--line);padding:11px 0 0;margin-top:11px}
+#summarysec .ds-post p{font-size:13px;line-height:1.55;margin:5px 0 0}
+#summarysec a{color:inherit;text-underline-offset:3px}
+#summarysec .ds-tablewrap{overflow-x:auto;max-width:100%}
+#summarysec table{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}
+#summarysec th,#summarysec td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+#summarysec th{color:var(--mu);font-weight:600;white-space:nowrap}
+#summarysec .ds-long{color:#86efac;font-weight:700}
+#summarysec .ds-short{color:#fca5a5;font-weight:700}
+#summarysec .ds-hit{color:#86efac;font-weight:600}
+#summarysec .ds-other{margin-top:12px}
+#summarysec .ds-other>summary{cursor:pointer;color:var(--mu);font-size:12px;padding:6px 0}
+#summarysec [hidden]{display:none!important}
+@media(max-width:800px){#summarysec .ds-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ #summarysec .ds-tablewrap{overflow:visible}
+ #summarysec table,#summarysec tbody{display:block;width:100%}
+ #summarysec thead{display:none}
+ #summarysec tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:10px}
+ #summarysec td{display:block;border:0;padding:6px 4px;min-width:0;overflow-wrap:anywhere}
+ #summarysec td::before{content:attr(data-label);display:block;color:var(--mu);font-size:11px;margin-bottom:2px}
+ #summarysec td.ds-mobile-wide{grid-column:1/-1}
+}
+/* DISCORD-SUMMARY-END */
 </style></head><body><div class="wrap">
 <nav class="brand-switch" aria-label="Dashboard copy"><span class="brand-label">Paper Desks</span><a href="./" aria-current="page">GROK BOT</a><a href="./v2.html">V2</a></nav>
 
 <nav class="views" id="views" aria-label="Tampilan">
  <button type="button" id="v-home" class="on">Beranda</button>
  <button type="button" id="v-watchlist">Watchlist</button>
+ <button type="button" id="v-summary">Summary</button>
  <button type="button" id="v-paper">Paper</button>
  <button type="button" id="v-dca">Cicilan BTC</button>
  <button type="button" id="v-bitget">🔐 Bitget</button>
@@ -691,6 +730,7 @@ footer{font-size:11px}
 <section id="tpisec" hidden></section>
 
 <section id="watchlistsec" hidden></section>
+<section id="summarysec" hidden></section>
 <footer id="foot">Simulasi, bukan uang sungguhan. Tidak ada kunci, tidak ada order dari halaman ini.</footer>
 </div>
 <div id="lb" class="lb"><a class="lbopen" id="lbnew" href="#" target="_blank" rel="noopener">Buka ↗</a><button type="button" class="lbx" id="lbx" aria-label="Close">×</button><img class="lbimg" id="lbi" alt="Analisis"></div>
@@ -702,7 +742,7 @@ const WALLETS_FALLBACK=[{name:"Steven",address:"0x74e44d14C66F407278d4B1E5e8453c
 const WALLET_FALLBACK=WALLETS_FALLBACK[0].address;
 let D=null,TWX=null,OWN=null,LIVE={},HLMIDS={},WALLET_LIVE=null,WALLETS_LIVE={},dfilter="all";
 let marksAt=0,walletAt=0,marksSrc="",marksN=0,liveFail=false,marksBusy=false,walletBusy=false;
-let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi","ideas","watchlist"];
+let VIEW=(()=>{try{const ok=["home","paper","meme","real","signals","trend","steven","russel","dca","bitget","tpi","ideas","watchlist","summary"];
   let q=(new URLSearchParams(location.search).get("tab")||"").toLowerCase();if(q==="institusi")q="tpi";
   if(q==="ideas"||q==="meme")q="home";
   if(ok.indexOf(q)>=0){localStorage.setItem("deskHomeV1","1");localStorage.setItem("deskView",q);return q}
@@ -792,6 +832,7 @@ function chart(pts,start){start=start==null?START:start;if(!pts||pts.length<2)re
  return`<svg class="ch" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><line x1="0" x2="${W}" y1="${Y(start)}" y2="${Y(start)}" stroke="#2a3242" stroke-dasharray="3 3"/><path d="${d} L${X(x1)} ${H} L${X(x0)} ${H} Z" fill="${c}" opacity=".08"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
 function setView(v){if(!SHOW_HL_WALLETS&&(v==="steven"||v==="russel"))v="home";if(D)snapUi();VIEW=v;try{localStorage.setItem("deskView",v)}catch(e){}render({skipSnap:true})}
 function uiKey(d){if(!d||d.tagName!=="DETAILS")return"";
+ if(d.hasAttribute("data-ds-key"))return"";
  if(d.id)return"#"+d.id;
  if(d.getAttribute("data-ui"))return"ui:"+d.getAttribute("data-ui");
  const card=d.closest("[data-a]"),sum=((d.querySelector("summary")||{}).textContent||"").replace(/\s+/g," ").trim();
@@ -2637,7 +2678,114 @@ setInterval(()=>wlChartsRefresh(true),5*60*1000);
 /* WL-CHART-END */
 /* WATCHLIST-VIEW-END */
 
-function render(opt){if(!D)return;
+/* DISCORD-SUMMARY-VIEW-START */
+let DS=null,DS_ERR="",DS_BUSY=false,DS_FILTER="all",DS_HTML="";
+const DS_OPEN=new Map();
+function dsTime(t){
+ if(!t)return "Belum ada";
+ const d=new Date(t);if(isNaN(d.getTime()))return "N/A";
+ const p=Object.fromEntries(new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).map(x=>[x.type,x.value]));
+ return p.day+" "+p.month+" "+p.year+", "+p.hour+":"+p.minute+" WIB";
+}
+function dsLink(url,label){
+ return typeof url==="string"&&url.startsWith("https://discord.com/channels/")?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>':esc(label);
+}
+function dsSub(t){return '<div class="sub" style="font-size:11px;margin-top:3px">'+esc(t)+'</div>';}
+async function fetchDiscordSummary(){
+ if(DS_BUSY)return;DS_BUSY=true;
+ try{
+  const r=await fetch("data/discord_summary.json?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("http "+r.status);
+  const d=await r.json();if(!d||!Array.isArray(d.categories))throw new Error("invalid data");
+  DS=d;DS_ERR="";
+ }catch(e){DS_ERR="Gagal memuat ringkasan Discord.";if(!DS)DS={ok:false,categories:[]}}
+ finally{DS_BUSY=false;if(VIEW==="summary")renderDiscordSummary()}
+}
+function dsPosts(c){
+ const posts=c.posts||[];
+ if(!posts.length)return (c.setups||[]).length?"":'<p class="sub">Belum ada postingan penting di channel ini.</p>';
+ return posts.map(p=>'<article class="ds-post"><div class="sub">'+dsLink(p.url,dsTime(p.time))+(p.author?" · "+esc(p.author):"")+(p.forwarded?" · Diteruskan":"")+'</div><p>'+esc(p.text)+'</p></article>').join("");
+}
+function dsSetups(c){
+ const cell=(label,html,wide)=>'<td data-label="'+label+'"'+(wide?' class="ds-mobile-wide"':'')+'>'+html+'</td>';
+ const rows=(c.setups||[]).map(s=>{
+  const bad=/SL hit|Invalid/i.test(s.status||"");
+  const hit=!bad&&/hit|tercapai/i.test(s.status||"");
+  return '<tr>'+
+   cell("Pair",'<strong>'+dsLink(s.url,s.pair||"—")+'</strong>'+dsSub(dsTime(s.posted_at)))+
+   cell("TF",esc(s.timeframe||"—"))+
+   cell("Arah",'<span class="'+(s.side==="LONG"?"ds-long":"ds-short")+'">'+esc(s.side||"—")+'</span>'+(s.risk?dsSub("Risiko "+s.risk):""))+
+   cell("Entry",esc(s.entry||"—"))+
+   cell("Invalidation",esc(s.invalidation||"—"))+
+   cell("Target",(s.targets||[]).length?s.targets.map(esc).join(" → "):"—",true)+
+   cell("Status",'<span class="'+(bad?"ds-short":hit?"ds-hit":"")+'" title="'+esc(s.status_note||"")+'">'+esc(s.status||"Belum ada update")+'</span>'+(s.status_at?dsSub(dsTime(s.status_at)):""),true)+
+   '</tr>';
+ }).join("");
+ return '<div class="ds-tablewrap"><table><thead><tr><th>Pair</th><th>TF</th><th>Arah</th><th>Entry</th><th>Invalidation</th><th>Target</th><th>Status</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function renderDiscordSummary(){
+ const sec=$("summarysec");if(!sec)return;
+ ["banner","wallet","shadowsec","trendsec","learnsec","homesec","dcasec","memesec","bitgetsec","tpisec","ideasec","watchlistsec","ot","desksec","twosec","cdstrip"].forEach(id=>{const e=$(id);if(e)e.hidden=true});
+ sec.hidden=false;
+ document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-summary"));
+ if(typeof syncTabVisibility==="function")syncTabVisibility();
+ $("htitle").innerHTML='Summary <span class="badge b-live">Cek tiap 30 menit</span>';
+ if($("foot"))$("foot").innerHTML="Ringkasan otomatis dari channel Discord. Halaman ini hanya menampilkan data.";
+ if($("tot"))$("tot").hidden=false;if($("totsub"))$("totsub").hidden=false;
+ const head=$("upd")&&$("upd").parentElement;if(head)head.hidden=false;
+ if(!DS&&!DS_BUSY)fetchDiscordSummary();
+ if(!DS||DS.ok===false){
+  $("tot").textContent="—";$("totsub").textContent=DS_ERR||"Memuat ringkasan Discord…";
+  if($("upd"))$("upd").textContent="";
+  sec.innerHTML='<div class="card"><p class="sub">'+esc(DS_ERR||"Memuat ringkasan Discord…")+'</p></div>';
+  DS_HTML="";return;
+ }
+ const groups=DS.categories||[];
+ const channels=groups.flatMap(g=>g.channels||[]);
+ $("tot").textContent=channels.length+" channel";
+ $("totsub").textContent=channels.reduce((n,c)=>n+(c.messages_7d||0),0)+" pesan dalam 7 hari terakhir";
+ if($("upd"))$("upd").textContent="Diperbarui "+dsTime(DS.updated_at);
+ let html='<p class="note">Ringkasan otomatis dari 50 pesan terakhir di setiap channel Discord. Dicek tiap 30 menit. Semua waktu dalam WIB.</p>';
+ if(DS_ERR)html+='<p class="note">'+esc(DS_ERR)+' Data sebelumnya tetap ditampilkan.</p>';
+ html+='<div class="ds-nav" aria-label="Filter kategori">'+[["all","Semua"],...groups.map(g=>[g.id,g.title])].map(([id,title])=>'<button type="button" data-ds-filter="'+esc(id)+'" aria-pressed="'+(DS_FILTER===id)+'" class="'+(DS_FILTER===id?"on":"")+'">'+esc(title)+'</button>').join("")+'</div>';
+ for(const g of groups){
+  if(DS_FILTER!=="all"&&DS_FILTER!==g.id)continue;
+  html+='<section><h2 class="ds-title">'+esc(g.title)+' <span class="badge">'+(g.channels||[]).length+'</span></h2><div class="ds-grid">';
+  if(!(g.channels||[]).length)html+='<p class="sub">Belum ada channel di kategori ini.</p>';
+  const ordered=[...(g.channels||[])].sort((a,b)=>Number(!((a.setups||[]).length||(a.posts||[]).length))-Number(!((b.setups||[]).length||(b.posts||[]).length)));
+  for(const c of ordered){
+   const key=g.id+":"+c.name,hasSetups=(c.setups||[]).length>0;
+   const active=hasSetups||(c.posts||[]).length>0;
+   const open=DS_OPEN.has(key)?DS_OPEN.get(key):active;
+   let body="";
+   if(hasSetups){
+    body=dsSetups(c);
+    if((c.posts||[]).length)body+='<details class="ds-other" data-ds-key="'+esc(key+":other")+'" '+(DS_OPEN.get(key+":other")?"open":"")+'><summary>Postingan dan update lainnya</summary>'+dsPosts(c)+'</details>';
+   }else body=dsPosts(c);
+   html+='<details class="card ds-card '+(hasSetups?"ds-wide":"")+'" data-ds-key="'+esc(key)+'" '+(open?"open":"")+'><summary><span class="ds-name">#'+esc(c.name)+'</span><span class="ds-meta">Terakhir diperbarui: '+esc(dsTime(c.last_updated))+' · '+esc(c.messages_7d||0)+' pesan dalam 7 hari</span></summary><div class="ds-body">'+body+'</div></details>';
+  }
+  html+="</div></section>";
+ }
+ // Preserve current disclosure states and avoid replacing unchanged markup after toggling.
+ const canonical=html.replace(/(<details[^>]*data-ds-key="[^"]*") (?:open)?>/g,"$1>");
+ if(canonical!==DS_HTML){sec.innerHTML=html;DS_HTML=canonical;}
+}
+document.addEventListener("click",e=>{
+ const b=e.target&&e.target.closest&&e.target.closest("[data-ds-filter]");
+ if(b){DS_FILTER=b.getAttribute("data-ds-filter");renderDiscordSummary();}
+});
+document.addEventListener("toggle",e=>{
+ const d=e.target;
+ if(d&&d.matches&&d.matches("#summarysec details[data-ds-key]")&&d.isConnected)DS_OPEN.set(d.getAttribute("data-ds-key"),d.open);
+},true);
+$("v-summary").addEventListener("click",()=>{setView("summary");fetchDiscordSummary()});
+setInterval(()=>{if(VIEW==="summary")fetchDiscordSummary()},300000);
+/* DISCORD-SUMMARY-VIEW-END */
+
+function render(opt){
+ if(VIEW!=="summary"){$("summarysec")&&($("summarysec").hidden=true);$("v-summary")&&$("v-summary").classList.remove("on");}
+ if(VIEW==="summary"){renderDiscordSummary();return}
+ if(!D)return;
  const snap=(opt&&opt.skipSnap)?(function(){let saved;try{saved=JSON.parse(sessionStorage.getItem("deskUi")||"null")}catch(e){saved=null}return{open:(saved&&saved.open)||[],y:UI_SCROLL[VIEW]||0,view:VIEW,scroll:Object.assign({},UI_SCROLL,saved&&saved.scroll)}}()):snapUi();
  if(VIEW==="watchlist"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-watchlist"));if(typeof syncTabVisibility==="function")syncTabVisibility();renderWatchlist();if(typeof restoreUi==="function")restoreUi(snap);wlChartsRefresh(false);return}
  if(VIEW==="ideas"){document.querySelectorAll("#views button").forEach(b=>b.classList.toggle("on",b.id==="v-ideas"));$("v-ideas")&&$("v-ideas").classList.add("on");if(typeof syncTabVisibility==="function")syncTabVisibility();renderIdeas();if(typeof restoreUi==="function")restoreUi(typeof snap!=="undefined"?snap:null);return}
